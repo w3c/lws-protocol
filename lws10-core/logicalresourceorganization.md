@@ -11,8 +11,9 @@ Every LWS <a>storage</a> has a **<a>storage root</a>** that serves as the top-le
 
 Resources in LWS are classified as either:
 
-- **<a>Container</a>** — a resource that contains other resources.
+- **<a>Container</a>** — a resource that contains other containers and data resources.
 - **<a>Data resource</a>** — a data-bearing resource (e.g., a document, image, or structured data file).
+- **<a>Auxiliary resource</a>** — a resource whose lifetime is bound to another [=storage resource=], called its [=primary resource=].
 
 ### Containment
 
@@ -31,7 +32,7 @@ The server MUST maintain <a>containment</a> integrity at all times:
 - **Creation**: When a new resource is created in a <a>container</a>, the server MUST atomically add the resource to the <a>container</a>'s `items` list.
 - **Deletion**: When a resource is deleted, the server MUST atomically remove it from its parent <a>container</a>'s `items` list. Deleting a <a>container</a> requires the <a>container</a> to be empty, unless recursive deletion is explicitly requested.
 - **Move**: When the `up` link of a resource is changed, the server MUST atomically remove the resource from the `items` list of its former parent <a>container</a> and add it to the `items` list of the destination <a>container</a>. Support for changing the `up` link is OPTIONAL, and the resulting requirements are defined in [](#moving-resources).
-- **No orphans**: Every non-root resource MUST be reachable from the <a>storage root</a> through the <a>containment</a> hierarchy.
+- **No orphans**: Every non-root container and data resource MUST be reachable from the <a>storage root</a> through the <a>containment</a> hierarchy.
 - **No cycles**: A <a>container</a> MUST NOT directly or indirectly contain itself.
 
 ### Resource Identification
