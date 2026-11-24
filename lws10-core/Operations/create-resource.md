@@ -10,7 +10,7 @@ The **create resource** operation adds a new [served resource](#dfn-served-resou
 
 * **Identity generation:** The server determines the final identifier (URI) for the new resource. If an identity hint was provided, the server attempts to incorporate it while ensuring uniqueness and validity within the <a>container</a>. If no hint is provided, the server generates a unique identifier.
 * **Container membership update:** The server atomically adds the new resource to the membership listing of the target <a>container</a>.
-* **Metadata initialization:** The server initializes system metadata for the new resource. If the resource has an associated <a>metadata resource</a> it is also initialized.
+* **Metadata initialization:** The server initializes system metadata for the new resource, including its [=linkset resource=] and potentially additional [=auxiliary resources=].
 
 **Possible Responses:**
 
