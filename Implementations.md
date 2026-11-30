@@ -110,7 +110,7 @@
 
 #### ODRL Access Profile
 
-* https://w3c.github.io/lws-protocol/lws10-access-profile/
+* https://w3c.github.io/lws-protocol/lws10-odrl-profile/
 
 | Name | Client | Server | Notes |
 |------|--------|--------|-------|

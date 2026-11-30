@@ -12,7 +12,7 @@ To see the most recent HTML rendered version of the specification from this repo
 - [`vocab`](lws10-vocab/): Vocabulary
 - [`oauth`](lws10-oauth/): OAuth Profile
 - [`access`](lws10-access/): Access Requests and Grants
-- [`access-profile`](lws10-access-profile/): ODRL Access Profile
+- [`odrl-profile`](lws10-odrl-profile/): ODRL Access Profile
 - [`authn-openid`](lws10-authn-openid/): OpenID Connect Authentication Suite
 - [`authn-saml`](lws10-authn-saml/): SAML 2.0 Authentication Suite
 - [`authn-ssi-cid`](lws10-authn-ssi-cid): Self-signed Controlled Identifier Authentication Suite
