@@ -1,20 +1,30 @@
 ### LWS Media Type
 
-An LWS <a>storage description</a> MUST be serializable with the media type `application/lws+cid`.
-The `application/lws+cid` media type identifies a document that is a specialization of a W3C Controlled Identifier document [[!CID-1.0]], extended with the LWS vocabulary.
+An LWS <a>storage description</a> MUST be serializable with the media type `application/cid` [[!CID-1.0]].
+A <a>storage description</a> is a W3C Controlled Identifier document that describes an LWS storage with terms from the LWS vocabulary as defined in the [LWS context](#jsonld-context).
 
-An LWS <a>container representation</a> MUST support the media type `application/lws+json`.
+An LWS <a>container representation</a> MUST support the media type `application/ld+json` [[!JSON-LD11]] with the <a>LWS profile</a>, that is, `application/ld+json; profile="https://www.w3.org/ns/lws/v1"`.
 
-While LWS container representations use JSON-LD conventions, the constraints and requirements for LWS justify the use of a specific media type. Because LWS containers can be considered a restricted profile of JSON-LD, implementations SHOULD consider the `application/ld+json; profile="https://www.w3.org/ns/lws/v1"` media type as equivalent to `application/lws+json`.
+#### LWS Profile
 
-#### Media Type Equivalence
+The URI `https://www.w3.org/ns/lws/v1` identifies the <dfn>LWS profile</dfn> [[RFC6906]]. A JSON-LD document [[!JSON-LD11]] conforms to the <a>LWS profile</a> if it is in compacted document form using the LWS JSON-LD context (`https://www.w3.org/ns/lws/v1`) and it satisfies all applicable requirements of this specification, such as those defined for a <a>container representation</a> in [](#container-representation).
 
-For <a>container representations</a>, the media types `application/lws+json`, `application/ld+json`, and `application/json` are equivalent: the response body is the same JSON-LD document conforming to the <a>container representation</a> structure defined in [](#container-representation), and only the `Content-Type` response header varies. Servers MUST honor a request for any of these media types and MUST set the `Content-Type` response header to the requested media type.
+A representation of a <a>container</a> in any other RDF media type conforms to the <a>LWS profile</a> if it is RDF isomorphic to the JSON-LD representation in the <a>LWS profile</a> of the same <a>container</a> state and page; that is, if the RDF it encodes is isomorphic, as defined in [RDF Dataset Comparison](https://www.w3.org/TR/rdf12-concepts/#section-dataset-isomorphism) [[!RDF12-CONCEPTS]], to the RDF that the JSON-LD representation encodes.
 
-Because the `Content-Type` of a container response depends on the request's `Accept` header, these responses SHOULD include a `Vary: Accept` header [[!RFC9110]].
+#### Content Negotiation
 
-**Note (non-normative):** This equivalence applies only to the three media types above. As with any HTTP resource, a server can offer additional representations of a container (for example, `text/turtle`) through standard content negotiation [[RFC9110]]; this specification neither requires nor precludes such support.
+Servers MUST honor requests for `application/ld+json; profile="https://www.w3.org/ns/lws/v1"` on <a>containers</a>, and MUST set the `Content-Type` response header to the media type of the selected representation, including any `profile` parameter.
 
+A client requests a representation in the <a>LWS profile</a> by including the <a>LWS profile</a> URI in the `profile` parameter of an RDF media type. RDF media types that define this parameter include `application/ld+json` [[JSON-LD11]], `text/turtle` [[RDF12-TURTLE]], `application/trig` [[RDF12-TRIG]], `application/n-triples` [[RDF12-N-TRIPLES]], and `application/n-quads` [[RDF12-N-QUADS]]. If the server selects such a media type, the response MUST conform to the <a>LWS profile</a>, and its `Content-Type` MUST include the same `profile` parameter. A server MUST NOT select such a media type if it cannot produce a representation in the <a>LWS profile</a> in it.
+<div class="note">
+A request for an RDF media type without the <a>LWS profile</a> is not required to return isomorphic content. Clients depending on isomorphic content need to include <a>LWS profile</a> in the request.
+</div>
+
+<div class="note">
+Because a `profile` parameter makes the `Accept` and `Content-Type` header values non-CORS-safelisted, browsers send a CORS preflight request before a cross-origin request that uses the <a>LWS profile</a> media type [[FETCH]]. Servers that support browser-based clients need to respond correctly to such preflight requests.
+</div>
+
+When the selected representation depends on the request's `Accept` header, responses SHOULD include a `Vary: Accept` header [[!RFC9110]].
 
 #### Pagination
 
@@ -60,13 +70,13 @@ Request:
 ```
 GET /alice/photos/ HTTP/1.1
 Authorization: Bearer <token>
-Accept: application/lws+json
+Accept: application/ld+json; profile="https://www.w3.org/ns/lws/v1"
 ```
 
 Response (first page):
 ```
 HTTP/1.1 200 OK
-Content-Type: application/lws+json
+Content-Type: application/ld+json; profile="https://www.w3.org/ns/lws/v1"
 ETag: "photos-page1-etag"
 Link: </alice/photos/.meta>; rel="linkset"; type="application/linkset+json"
 Link: </alice/>; rel="up"
@@ -84,15 +94,19 @@ Link: </alice/photos/?page=2>; rel="next"
     {
       "type": "DataResource",
       "id": "/alice/photos/vacation.jpg",
-      "mediaType": "image/jpeg",
-      "size": 248392,
+      "representations": [{
+        "format": "image/jpeg",
+        "size": 248392
+      }],
       "modified": "2025-11-20T10:30:00Z"
     },
     {
       "type": "DataResource",
       "id": "/alice/photos/portrait.png",
-      "mediaType": "image/png",
-      "size": 102400,
+      "representations": [{
+        "format": "image/png",
+        "size": 102400
+      }],
       "modified": "2025-11-21T14:15:00Z"
     }
   ]
@@ -103,13 +117,13 @@ Request (next page):
 ```
 GET /alice/photos/?page=2 HTTP/1.1
 Authorization: Bearer <token>
-Accept: application/lws+json
+Accept: application/ld+json; profile="https://www.w3.org/ns/lws/v1"
 ```
 
 Response (middle page):
 ```
 HTTP/1.1 200 OK
-Content-Type: application/lws+json
+Content-Type: application/ld+json; profile="https://www.w3.org/ns/lws/v1"
 ETag: "photos-page2-etag"
 Link: </alice/photos/.meta>; rel="linkset"; type="application/linkset+json"
 Link: </alice/>; rel="up"
@@ -128,8 +142,10 @@ Link: </alice/photos/?page=3>; rel="last"
     {
       "type": "DataResource",
       "id": "/alice/photos/sunset.jpg",
-      "mediaType": "image/jpeg",
-      "size": 315000,
+      "representations": [{
+        "format": "image/jpeg",
+        "size": 315000
+      }],
       "modified": "2025-11-22T09:00:00Z"
     }
   ]

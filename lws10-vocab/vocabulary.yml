@@ -6,10 +6,10 @@ vocab:
 prefix:
   - id: as
     value: https://www.w3.org/ns/activitystreams#
-  - id: as2
-    value: https://www.w3.org/ns/activitystreams#
   - id: schema
     value: https://schema.org/
+  - id: dct
+    value: http://purl.org/dc/terms/
   - id: dcterms
     value: http://purl.org/dc/terms/
   - id: ldp
@@ -25,16 +25,28 @@ ontology:
     value: RDFS [[RDF-SCHEMA]] vocabulary used by the Linked Web Storage Protocol [[lws-core]]
 
   - property: rdfs:seeAlso
-    value: https://www.w3.org/TR/lws-protocol/
+    value: https://www.w3.org/TR/lws10-core/
 
 class:
+  - id: StorageResource
+    label: Storage Resource
+    comment: An HTTP resource that supports the read operations defined by the Linked Web Storage Protocol.
+    defined_by: https://www.w3.org/TR/lws10-core/#dfn-storage-resources
+
   - id: Container
     label: Container
     comment: A resource that contains other resources.
+    upper_value: StorageResource
 
   - id: DataResource
     label: Data Resource
     comment: A data-bearing resource such as a document, image, or structured data file.
+    upper_value: StorageResource
+
+  - id: Representation
+    label: Representation
+    comment: A representation of a data resource, such as the one most recently stored by a client or one produced through content negotiation.
+    context: none
 
   - id: Storage
     label: Storage
@@ -47,22 +59,22 @@ class:
   - id: OpenIdProvider
     label: OpenID Provider
     comment: An OpenID Connect identity provider service.
-    defined_by: https://www.w3.org/TR/lws-authn-openid/
+    defined_by: https://www.w3.org/TR/lws10-authn-openid/
 
   - id: Notification
     label: Notification
     comment: A notification envelope describing an event that occurred on a resource.
-    defined_by: https://www.w3.org/TR/lws-core/
+    defined_by: https://www.w3.org/TR/lws10-core/
 
   - id: NotificationService
     label: Notification Service
     comment: A service through which clients subscribe to resource change notifications.
-    defined_by: https://www.w3.org/TR/lws-core/
+    defined_by: https://www.w3.org/TR/lws10-core/
 
   - id: WebhookSubscription
     label: Webhook Subscription
     comment: A subscription type that delivers notifications via HTTP POST to a subscriber-provided inbox URL.
-    defined_by: https://www.w3.org/TR/lws-core/
+    defined_by: https://www.w3.org/TR/lws10-core/
 
   - id: AccessProfile
     label: Access Profile
@@ -80,75 +92,23 @@ class:
     label: Access Grant Service
     comment: A service endpoint for managing access grants.
 
+  - id: AccessRequest
+    label: Access Request
+    comment: An request by an agent to access to resources.
+
   - id: AccessRequestService
     label: Access Request Service
     comment: A service endpoint for managing access requests.
 
-property:
-  - id: items
-    label: items
-    domain: lws:Container
-    comment: The list of resources contained in a container.
-
-  - id: as:totalItems
-    label: total items
-    domain: lws:Container
-    comment: The total number of items in a container.
-
-  - id: as:mediaType
-    label: media type
-    domain: lws:DataResource
-    comment: The media type of a data resource.
-
-  - id: as:updated
-    label: modified
-    domain: lws:DataResource
-    range: xsd:dateTime
-    comment: The date and time the resource was last modified.
-
-  - id: schema:size
-    label: size
-    domain: lws:DataResource
-    range: xsd:long
-    comment: The size of the resource in bytes.
-
-  - id: capability
-    label: capability
-    domain: lws:Storage
-    comment: A capability supported by the storage.
-
-  - id: PreferLinkRelations
-    label: Prefer Link Relations
-    comment: A preference URI for including or omitting specific link relations in responses.
-
-  - id: subscriptionType
-    label: subscription type
-    domain: lws:NotificationService
-    comment: The subscription types supported by a notification service.
+  - id: MoveResource
+    label: Move Resource
+    comment: A capability indicating that clients are allowed to change the up link of a resource, and thereby to move resources between containers.
     defined_by: https://www.w3.org/TR/lws-core/
-
-  - id: subscription
-    label: subscription
-    range: xsd:anyURI
-    comment: The URL of the subscription resource or connection endpoint.
-    defined_by: https://www.w3.org/TR/lws-core/
-
-  - id: activity
-    label: activity
-    domain: lws:Notification
-    comment: The Activity Streams 2.0 activity payload within a notification.
-    defined_by: https://www.w3.org/TR/lws-core/
-
-  - id: topic
-    label: topic
-    range: xsd:anyURI
-    comment: An array of resource URIs covered by a subscription.
-    defined_by: https://www.w3.org/TR/lws-core/
-
-  - id: storage
-    label: storage
-    range: xsd:anyURI
-    comment: The canonical URI identifying an LWS storage.
+    
+  - id: as:Activity
+    label: Activity
+    comment: Superclass of all activites.
+    context: none
 
   - id: as:Create
     label: Create
@@ -162,39 +122,152 @@ property:
     label: Delete
     comment: An activity representing the deletion of a resource.
 
+property:
+  - id: items
+    label: items
+    domain: lws:Container
+    comment: The list of resources contained in a container.
+
+  - id: totalItems
+    label: total items
+    domain: lws:Container
+    comment: The total number of items in a container.
+
+  - id: representations
+    label: representations
+    domain: lws:DataResource
+    range: lws:Representation
+    property_scope: lws:Representation
+    comment: The representations of a data resource, each described by its media type and size.
+
+  - id: dct:format
+    label: format
+    domain: lws:Representation
+    comment: The media type of a representation.
+
+  - id: dcterms:modified
+    label: modified
+    domain: lws:DataResource
+    range: xsd:dateTime
+    comment: The date and time the resource was last modified.
+
+  - id: schema:size
+    label: size
+    domain: lws:Representation
+    range: xsd:long
+    comment: The size of a representation in bytes.
+
+  - id: capability
+    label: capability
+    domain: lws:Storage
+    comment: A capability supported by the storage.
+
+  - id: appliesTo
+    label: applies to
+    domain: lws:MoveResource
+    comment: The types of LWS resource a capability applies to.
+    defined_by: https://www.w3.org/TR/lws-core/
+
+  - id: preservesIdentifier
+    label: preserves identifier
+    domain: lws:MoveResource
+    range: xsd:boolean
+    comment: Whether a storage preserves the identifier of a moved resource.
+    defined_by: https://www.w3.org/TR/lws-core/
+
+  - id: PreferLinkRelations
+    label: Prefer Link Relations
+    comment: A preference URI for including or omitting specific link relations in responses.
+
+  - id: subscriptionType
+    label: subscription type
+    domain: lws:NotificationService
+    comment: The subscription types supported by a notification service.
+    defined_by: https://www.w3.org/TR/lws10-core/
+
+  - id: subscription
+    label: subscription
+    range: IRI
+    scope: WebhookSubscription
+    comment: The URI of the subscription resource or connection endpoint.
+    defined_by: https://www.w3.org/TR/lws10-core/
+
+  - id: activity
+    label: activity
+    domain: lws:Notification
+    range: as:Activity
+    property_scope: as:Activity
+    comment: The Activity Streams 2.0 activity payload within a notification.
+    defined_by: https://www.w3.org/TR/lws10-core/
+
+  - id: topic
+    label: topic
+    range: IRI
+    comment: One or more resource URIs covered by a subscription.
+    defined_by: https://www.w3.org/TR/lws10-core/
+
+  - id: storage
+    label: storage
+    range: IRI
+    comment: The canonical URI identifying an LWS storage.
+    scope:
+      - AccessGrant
+      - AccessRequest
+      - Notification
+
+  - id: as:Move
+    label: Move
+    comment: An activity representing the move of a resource from one container to another.
+
   - id: as:object
     label: object
+    range: IRI
+    scope: as:Activity
     comment: The primary object of an activity.
 
   - id: as:actor
     label: actor
+    range: IRI
+    scope: as:Activity
     comment: The agent that performed the activity.
 
   - id: as:target
     label: target
+    range: IRI
+    scope: as:Activity
     comment: The target of the activity.
 
   - id: as:origin
     label: origin
+    range: IRI
+    scope: as:Activity
     comment: The origin of a Move activity.
 
   - id: as:published
     label: published
     range: xsd:dateTime
+    scope: as:Activity
     comment: The date and time the activity was published.
 
   - id: ldp:inbox
     label: inbox
-    range: xsd:anyURI
-    comment: A URL to which notifications are delivered via HTTP POST.
+    range: IRI
+    scope:
+      - AccessGrant
+      - AccessRequest
+    comment: A URI to which notifications are delivered via HTTP POST.
 
   - id: schema:expires
     label: expires
     range: xsd:dateTime
+    scope: WebhookSubscription
     comment: The date and time at which a subscription expires.
 
   - id: access
     label: access
+    scope:
+      - AccessGrant
+      - AccessRequest
     comment: The access policies associated with an access request or grant.
 
   - id: dcterms:conformsTo
@@ -241,7 +314,7 @@ property:
       - odrl:dateTime
       - client
       - dcterms:type
-      - as2:mediaType
+      - dcterms:format
 
   - id: odrl:operator
     label: operator

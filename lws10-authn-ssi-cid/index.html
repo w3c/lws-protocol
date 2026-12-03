@@ -32,6 +32,12 @@
             publisher: "W3C",
             status: "FPWD",
           },
+          "LWS10-OAUTH": {
+            title: "Linked Web Storage OAuth Profile 1.0",
+            href: "https://w3c.github.io/lws-protocol/lws10-oauth/",
+            publisher: "W3C",
+            status: "ED",
+          },
         },
       };
     </script>
@@ -52,9 +58,15 @@
       <h2>Introduction</h2>
       <p>
         Self-issued identity is important for cases where applications act on their own behalf. This includes autonomous bots as well as server-side scripts, among others.
-        In these cases, the <a>agent</a> is able to securely manage the private portion of a keypair, which it uses to generate signed JSON Web Tokens (JWT).
+        In these cases, the <a>agent</a> is able to securely manage the private portion of a key pair, which it uses to generate signed JSON Web Tokens (JWT).
         This specification describes how this class of <a>agents</a> can generate <a>authentication credentials</a> that can be used with a Linked Web Storage.
       </p>
+
+      <div class="note">
+        <p>
+          This authentication suite is designed to work with subject identifiers that use HTTPS URIs as well as DID URIs. Since DID documents, as defined in Decentralized Identifiers (DIDs) 1.1 [[DID-1.1]] Section 5.1.2, extend controlled identifier documents [[CID-1.0]], they are compatible with the validation process described in this specification.
+        </p>
+      </div>
     </section>
     <section id="conformance"></section>
 
@@ -74,7 +86,11 @@
       </p>
 
       <p>
-        The terms "<dfn data-cite="LWS10-CORE#dfn-agent">agent</dfn>", "<dfn data-cite="LWS10-CORE#dfn-authentication-credential">authentication credential</dfn>", and "<dfn data-cite="LWS10-CORE#dfn-authentication-suite">authentication suite</dfn>" are defined by Linked Web Storage Protocol [[!LWS10-CORE]]
+        The term "<dfn data-cite="LWS10-CORE#dfn-agent">agent</dfn>" is defined by Linked Web Storage Protocol [[!LWS10-CORE]].
+      </p>
+
+      <p>
+        The terms "<dfn data-cite="LWS10-OAUTH#dfn-authentication-credential">authentication credential</dfn>" and "<dfn data-cite="LWS10-OAUTH#dfn-authentication-suite">authentication suite</dfn>" are defined by Linked Web Storage OAuth Profile [[!LWS10-OAUTH]].
       </p>
     </section>
 
@@ -106,7 +122,7 @@
       </p>
 
       <p>
-        Any audience restriction in the ID Token MUST use the <code>aud</code> (audience) claim. The <code>aud</code> claim MUST include the target authorization server.
+        Any audience restriction in the JWT MUST use the <code>aud</code> (audience) claim. The <code>aud</code> claim MUST include the target authorization server.
       </p>
 
       <p>
@@ -164,7 +180,7 @@ signature
       </p>
 
       <p>
-        The verifier MUST use the <code>kid</code> (key id) value from the signed JWT header to identify a verification method from the subject's controlled identifier document.
+        The verifier MUST use the <code>kid</code> (key ID) value from the signed JWT header to identify a verification method from the subject's controlled identifier document.
         This process is described in [[!CID-1.0]] Section 3.3.
         Using the selected verification method from the controlled identifier document, the signature of the JWT MUST be validated as described in [[!RFC7515]], Section 5.2.
       </p>
@@ -212,7 +228,8 @@ signature
       <h2>Security Considerations</h2>
 
       <p>
-        All security considerations described in "Best Current Practice for OAuth 2.0 Security" [[RFC9700]] and "OpenID Connect Core 1.0" Section 16 [[OPENID-CONNECT-CORE]] apply to this specification.
+        As authorization in the Linked Web Storage Protocol [[LWS10-CORE]] is based on the OAuth framework, this authentication suite is applied within the OAuth framework.
+        Therefore, all security considerations described in "Best Current Practice for OAuth 2.0 Security" [[RFC9700]] and "OpenID Connect Core 1.0" Section 16 [[OPENID-CONNECT-CORE]] apply to this specification.
       </p>
     </section>
     <section id="privacy-considerations" class="informative">

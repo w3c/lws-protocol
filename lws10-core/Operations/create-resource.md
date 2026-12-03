@@ -15,18 +15,18 @@ The **create resource** operation adds a new [served resource](#dfn-served-resou
 **Possible Responses:**
 
 * <strong id="dfn-created">Created:</strong> The operation succeeded. The server returns the final identifier of the newly created resource.
-* **Target Not Found:** The specified target <a>container</a> does not exist.
+* <strong id="dfn-target-not-found">Target Not Found:</strong> The specified target <a>container</a> does not exist.
 * **Not Permitted:** The client's identity is known, but they do not have permission to create resources in this <a>container</a>.
 * **Unknown Requester:** The server does not recognize the client's identity and requires authentication.
 * **Conflict:** A resource with the generated identifier already exists, or there is another state conflict.
 * **Unknown Error:** An unexpected internal error occurred.
 
-New resources are created using POST to a target <a>container</a> URI, with the server assigning the final identifier. Clients MAY suggest a name via the `Slug` header. Clients MAY provide initial user-managed metadata for the new resource by including one or more `Link` headers in the POST request, following the syntax of Web Linking in [[RFC8288]]. Server-managed metadata MUST be generated automatically by the server upon creation and MUST NOT be overridden by client-provided links.
+New resources are created using POST to a target <a>container</a> URI, with the server assigning the final identifier. Clients MAY provide initial user-managed metadata for the new resource by including one or more `Link` headers in the POST request, following the syntax of Web Linking in [[RFC8288]]. Server-managed metadata MUST be generated automatically by the server upon creation and MUST NOT be overridden by client-provided links.
 
 On success, the server MUST return the 201 status code with the new URI in the `Location` header. The server MUST include `Link` headers for key server-managed metadata, including a link to the parent <a>container</a> (`rel="up"`), and a link to the created resource's dedicated <a>linkset resource</a> (`rel="linkset"; type="application/linkset+json"`). Additional links SHOULD include `rel="type"` (indicating `https://www.w3.org/ns/lws#Container` or `https://www.w3.org/ns/lws#DataResource`). The body MAY be empty or include a minimal representation of the resource. All metadata creation and linking MUST be atomic with the resource creation to maintain consistency.
 
 **POST (to a container URI)** – *Create with server-assigned name:*
-Use POST to add a new resource inside an existing <a>container</a>. The server assigns an identifier to the resource, optionally suggested via the `Slug` header. The server MAY honor the Slug header if it does not conflict with naming rules or existing resources. Clients indicate the type of resource to create as follows:
+Use POST to add a new resource inside an existing <a>container</a>. The server assigns the identifier for the resource. Clients indicate the type of resource to create as follows:
 
 - To create a **<a>Container</a>**, the client MUST include a `Link` header with `rel="type"` pointing to the Container type: `Link: <https://www.w3.org/ns/lws#Container>; rel="type"`.
 - To create a **<a>Data resource</a>**, the client includes the resource content in the request body with the appropriate `Content-Type` header.
@@ -38,7 +38,6 @@ Host: example.com
 Authorization: Bearer <token>
 Content-Type: text/plain
 Content-Length: 47
-Slug: shoppinglist.txt
 
 milk
 eggs
@@ -47,7 +46,7 @@ butter
 apples
 orange juice
 ```
-In this example, the client is posting to the <a>container</a> `/alice/notes/`. It provides `text/plain` content (a grocery list) and suggests the name `shoppinglist.txt` for the new resource. If `/alice/notes/` exists and the client is authorized, the server will create a new <a>data resource</a> and add it to the <a>container</a>'s membership.
+In this example, the client is posting to the <a>container</a> `/alice/notes/`. It provides `text/plain` content (a grocery list). If `/alice/notes/` exists and the client is authorized, the server will create a new <a>data resource</a> and add it to the <a>container</a>'s membership.
 
 **Example (Response to POST — Data Resource):**
 ```
@@ -59,8 +58,23 @@ Link: </alice/notes/>; rel="up"
 Link: <https://www.w3.org/ns/lws#DataResource>; rel="type"
 Content-Length: 0
 ```
-On success, return 201 Created with the new URI in the `Location` header. The body may be empty or a minimal representation.
-If the target <a>container</a> `/alice/notes/` does not exist, the server MUST return a 404 error status unless another status code is more appropriate.
+
+**Example (POST to a container that does not exist):**
+```
+POST /alice/notes/ HTTP/1.1
+Host: example.com
+Authorization: Bearer <token>
+Content-Type: text/plain
+Content-Length: 4
+
+test
+```
+If `/alice/notes/` does not exist, the server reports the [Target Not Found](#dfn-target-not-found) outcome:
+```
+HTTP/1.1 404 Not Found
+```
+
+**Note:** The create resource operation adds a resource to a single existing <a>container</a>. Because <a>containment</a> is expressed through metadata rather than URI path structure (see [](#logical-resource-organization)), this specification does not define creating multiple levels of <a>containers</a> in one operation; clients create each <a>container</a> with its own create resource operation.
 
 **Creating <a>Containers</a>:** To create a new <a>container</a>, a client uses POST to an existing parent <a>container</a> with a `Link` header indicating the Container type. For example:
 ```
@@ -68,7 +82,6 @@ POST /alice/ HTTP/1.1
 Host: example.com
 Authorization: Bearer <token>
 Content-Length: 0
-Slug: notes
 Link: <https://www.w3.org/ns/lws#Container>; rel="type"
 ```
 
@@ -86,7 +99,6 @@ This creates a new <a>container</a> at `/alice/notes/`, with server-generated me
 **Additional notes on Create (HTTP binding):**
 * POST is not idempotent. Repeating it may create duplicates; clients SHOULD avoid unintentional retries or use unique identifiers/checks to prevent this.
 * Metadata updates are atomic; servers MUST ensure the <a>linkset resource</a> is created and populated with mandatory server-managed fields before returning success.
-* For discoverability, servers SHOULD include a `Link` header with `rel="https://www.w3.org/ns/lws#storage"` on 401 responses to guide clients without hardcoded URIs.
 
 **Managing and Retrieving Metadata (Related to Creation):**
 While metadata is primarily retrieved via read operations, it is generated during creation. Clients can immediately retrieve it post-creation using GET or HEAD on the new resource URI. Clients can use the `Prefer` header to request inclusion of specific metadata links (via relation types) and attributes.

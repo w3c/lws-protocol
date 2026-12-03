@@ -149,11 +149,11 @@
       </li>
       <li>
         <code>target</code> &mdash; a URI identifying the container into which the
-        resource was added. Used with <code>Create</code> activities.
+        resource was added. Used with <code>Create</code> and <code>Move</code> activities.
       </li>
       <li>
         <code>origin</code> &mdash; a URI identifying the container from which the
-        resource was removed. Used with <code>Delete</code> activities.
+        resource was removed. Used with <code>Delete</code> and <code>Move</code> activities.
       </li>
     </ul>
   </section>
@@ -163,7 +163,7 @@
 
     <p>
       A server MUST support the following Activity Streams 2.0 activity types to
-      indicate LWS resource changes:
+      indicate <a>Storage Resource</a> changes:
     </p>
 
     <ul>
@@ -177,6 +177,20 @@
       <li>
         <code>Delete</code> &mdash; a resource was removed. The <code>origin</code> field
         indicates the container from which the resource was removed.
+      </li>
+    </ul>
+
+    <p>
+      A server that allows clients to move resources between containers, as described in
+      <a href="#moving-resources"></a>, MUST support the following activity type:
+    </p>
+
+    <ul>
+      <li>
+        <code>Move</code> &mdash; a resource was moved from one container to another. The
+        <code>origin</code> field indicates the container from which the resource was removed,
+        and the <code>target</code> field indicates the container into which it was added. The
+        <code>object</code> field describes the resource as it exists after the move.
       </li>
     </ul>
 
@@ -234,8 +248,8 @@
   <p>
     To receive notifications, a <a>subscriber</a> creates a <a>subscription</a> by sending
     an authenticated <code>POST</code> request to the <code>serviceEndpoint</code> of the
-    <code>NotificationService</code>. The request body MUST conform to the
-    <code>application/lws+json</code> media type.
+    <code>NotificationService</code>. The request body MUST use the
+    <code>application/ld+json; profile="https://www.w3.org/ns/lws/v1"</code> media type [[!JSON-LD11]] and conform to the <a>LWS profile</a>.
   </p>
 
   <section id="subscription-request">
@@ -266,7 +280,7 @@
 POST /subscriptions HTTP/2
 Host: notification.example
 Authorization: Bearer &lt;access-token&gt;
-Content-Type: application/lws+json
+Content-Type: application/ld+json; profile="https://www.w3.org/ns/lws/v1"
 
 {
   "@context": ["https://www.w3.org/ns/lws/v1"],
@@ -329,8 +343,8 @@ Content-Type: application/lws+json
     <h4>Subscription Response</h4>
 
     <p>
-      The response to a successful subscription creation request MUST conform to the
-      <code>application/lws+json</code> media type and MUST contain the following fields:
+      The response to a successful subscription creation request MUST use the
+      <code>application/ld+json; profile="https://www.w3.org/ns/lws/v1"</code> media type, conform to the <a>LWS profile</a>, and MUST contain the following fields:
     </p>
 
     <ul>
