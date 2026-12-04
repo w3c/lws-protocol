@@ -297,6 +297,17 @@
         This specification defines the following terms:
       </p>
       <ul>
+        <li><dfn>access grant</dfn> &mdash; a data object created by a <a>storage controller</a>, expressing
+        an ability for an <a>agent</a> to perform specific actions on <a>Storage Resources</a> within certain
+        defined constraints.</li>
+        <li><dfn data-lt="access profiles">access profile</dfn> &mdash; an access profile describes the
+        requirements for expressing a valid access policy. Every access profile is identified
+        with a URI, and a server indicates support for one or more access profiles by
+        referencing them in the <code>conformsTo</code> property of a service object in its
+        <a>storage description</a> resource.</li>
+        <li><dfn>access request</dfn> &mdash; a data object submitted by an <a>agent</a>, expressing a
+        request to perform specific actions on <a>Storage Resources</a>, including the desired scope
+        and constraints.</li>
         <li><dfn data-lt="agents">agent</dfn> &mdash; a person, social entity, or software identified by a URI.</li>
         <li><dfn>auxiliary resource</dfn> &mdash; a <a>Storage Resource</a> that plays a particular role with respect to a <a>Storage Resource</a>, called its <dfn>primary resource</dfn>,
         and whose lifetime is bound to the primary resource.
@@ -312,8 +323,10 @@
         <li><dfn data-lt="containers">container</dfn> &mdash; a <a>Storage Resource</a> that is able to enumerate a collection of <a>Storage Resources</a>, conforming to the conventions described in Section <a href="#containers"></a>. The ability to create new resources in a container or to delete an existing container follows the requirements outlined in Section <a href="#operations"></a>.</li>
         <li><dfn data-lt="data resources">data resource</dfn> &mdash; a data-bearing <a>Storage Resource</a> such as a document, image, or structured information whose support for update and delete operations follows the requirements outlined in Section <a href="#operations"></a>.</li>
         <li><dfn>containment</dfn> &mdash; the relationship between a <a>container</a> and the <a>Storage Resources</a> whose lifecycle the <a>container</a> manages.</li>
-        <li><dfn>linkset resource</dfn> &mdash; a type of <a>auxiliary resource</a> whose representation conforms to [[[RFC9264]]]. Update operations for linkset resources follow the requirements outlined in Section <a href="#operations"></a>.</li>
-        <li><dfn data-lt="description resource">auxiliary description resource</dfn> &mdash; an <a>auxiliary resource</a>, managed by a <a>storage</a>, that describes a <a>Storage Resource</a> and conforms to the conventions described in <span class="TODO">TBD</span>. Sometimes simply called "description resource", but not to be confused with the [=storage description resource=].</li>
+        <li><dfn>linkset resource</dfn> &mdash; a type of <a>auxiliary resource</a> whose representation conforms to [[[RFC9264]]] [[RFC9264]]. See Section [[[#linkset-resource]]].</li>
+        <li><dfn data-lt="description resource">auxiliary description resource</dfn> &mdash; an <a>auxiliary resource</a>, managed by a <a>storage</a>, that describes its [=primary resource=]. Sometimes simply called "description resource", but not to be confused with the [=storage description resource=].
+          See Section [[[#auxiliary-description-resource]]].
+        </li>
         <li><dfn data-cite="webarch#def-resource">resource</dfn> &mdash; a resource is, as described by [[WebArch]] and [[RFC3986]], "whatever might be identified by a URI". Resources whose essential characteristics can be conveyed in a message (such as web pages, images, structured data objects...) are called <dfn data-cite="webarch#def-information-resource">information resources</dfn> [[WebArch]].
         <li><dfn>storage</dfn> &mdash; a set of hierarchically organized HTTP resources whose lifecycle is managed by the conventions described by the Linked Web Storage Protocol. A storage is described by a <a>storage description resource</a> which references a collection of services that provide affordances over those resources.</li>
         <li><dfn>storage controller</dfn> &mdash; an <a>agent</a> that controls all resources in a <a>storage</a>.</li>
@@ -381,6 +394,11 @@
 	  <div data-include="container-representation.md" data-include-format="markdown" data-include-replace="true"></div>
     </section>
 
+    <section id="metadata" class="introductory">
+      <h2>Metadata</h2>
+	  <div data-include="metadata.md" data-include-format="markdown" data-include-replace="true"></div>
+    </section>
+
     <section id="operations">
       <h2>Operations</h2>
 	  <div data-include="operations.md" data-include-format="markdown" data-include-replace="true"></div>
@@ -388,8 +406,8 @@
 	  <div data-include="Operations/restbinding.md" data-include-format="markdown" data-include-replace="true"></div>
 
       <section id="metadata">
-        <h2>Resource metadata</h2>
-		<div data-include="Operations/metadata.md" data-include-format="markdown" data-include-replace="true"></div>
+        <h2>Resource metadata THIS SECTION WAS REMOVED</h2>
+        <!-- kept here temporarily to avoid cluttering the diff -->
       </section>
 
       <section id="create-resource">

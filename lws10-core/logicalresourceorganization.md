@@ -15,6 +15,12 @@ Resources in LWS are classified as either:
 - **<a>Data resource</a>** — a data-bearing resource (e.g., a document, image, or structured data file).
 - **<a>Auxiliary resource</a>** — a resource whose lifetime is bound to another [=storage resource=], called its [=primary resource=].
 
+<div class=issue>
+We actually have a fourth category: the [=storage description resource=] is defined as a [=storage resource=], but it does not quite fall under one of the 3 categories above (it is neither in a container nor the auxiliary of another resource...).
+If this is an isolated case, maybe we can just be silent about it here?
+Or we could add a 4th category "Special resources", as bucket for this exception and possibly others that I can't think of or would emerge later?...
+</div>
+
 ### Containment
 
 The <a>containment</a> relationship between a resource and its parent <a>container</a> is expressed via the `rel="up"` link relation. Servers MUST include a `Link` header with `rel="up"` pointing to the parent container in responses to GET and HEAD requests on any non-root resource.
