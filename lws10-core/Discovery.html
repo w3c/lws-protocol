@@ -84,6 +84,8 @@
       A <a>storage description</a> may contain descriptions of additional capabilities supported by the <a>storage</a>.
     </p>
 
+    <section>
+    <h4>Capability `MoveResource`</h4>
     <p>
       A <a>storage</a> that allows clients to change the <code>up</code> link of a <a>Storage Resource</a>,
       and thereby to move resources between <a>containers</a> as described in
@@ -128,6 +130,27 @@
   }]
 }
     </pre>
+    </section>
+
+    <section>
+    <h4>Capability `ExposedMetadata`</h4>
+
+    <p>
+      A <a>storage</a> that exposes some properties from the [=auxiliary description resource=] in <a href="#container-representation">container representations</a> MUST describe a capability whose <code>type</code> equals
+      <code>ExposedMetadata</code>. The following properties are defined for an
+      <code>ExposedMetadata</code> capability:
+    </p>
+
+    <ul>
+      <li>
+        <strong>`properties`</strong> - the <code>properties</code> property is REQUIRED. Its value MUST be a set of IRIs.
+      </li>
+    </ul>
+
+    <div class=issue>
+      Maybe include an example here?
+    </div>
+    </section>
   </section>
 
   <section id="storage-description-services">
