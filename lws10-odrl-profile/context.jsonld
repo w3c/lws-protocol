@@ -1,0 +1,75 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@protected": true,
+    "id": "@id",
+    "type": "@type",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "Request": "http://www.w3.org/ns/odrl/2/Request",
+    "Agreement": "http://www.w3.org/ns/odrl/2/Agreement",
+    "AssetCollection": "http://www.w3.org/ns/odrl/2/AssetCollection",
+    "profile": {
+      "@id": "http://www.w3.org/ns/odrl/2/profile",
+      "@type": "@id"
+    },
+    "permission": "http://www.w3.org/ns/odrl/2/permission",
+    "assigner": {
+      "@id": "http://www.w3.org/ns/odrl/2/assigner",
+      "@type": "@id"
+    },
+    "assignee": {
+      "@id": "http://www.w3.org/ns/odrl/2/assignee",
+      "@type": "@id"
+    },
+    "target": {
+      "@id": "http://www.w3.org/ns/odrl/2/target",
+      "@type": "@id"
+    },
+    "source": {
+      "@id": "http://www.w3.org/ns/odrl/2/source",
+      "@type": "@id"
+    },
+    "refinement": "http://www.w3.org/ns/odrl/2/refinement",
+    "action": {
+      "@id": "http://www.w3.org/ns/odrl/2/action",
+      "@type": "@vocab",
+      "@context": {
+        "read": "http://www.w3.org/ns/odrl/2/read",
+        "modify": "http://www.w3.org/ns/odrl/2/modify",
+        "delete": "http://www.w3.org/ns/odrl/2/delete",
+        "create": "https://www.w3.org/ns/lws#create",
+        "@vocab": "https://www.w3.org/ns/lws#INVALID_VALUE:"
+      }
+    },
+    "constraint": "http://www.w3.org/ns/odrl/2/constraint",
+    "leftOperand": {
+      "@id": "http://www.w3.org/ns/odrl/2/leftOperand",
+      "@type": "@vocab",
+      "@context": {
+        "purpose": "http://www.w3.org/ns/odrl/2/purpose",
+        "dateTime": "http://www.w3.org/ns/odrl/2/dateTime",
+        "client": "https://www.w3.org/ns/lws#client",
+        "type": "http://purl.org/dc/terms/type",
+        "format": "http://purl.org/dc/terms/format",
+        "@vocab": "https://www.w3.org/ns/lws#INVALID_VALUE:"
+      }
+    },
+    "operator": {
+      "@id": "http://www.w3.org/ns/odrl/2/operator",
+      "@type": "@vocab",
+      "@context": {
+        "eq": "http://www.w3.org/ns/odrl/2/eq",
+        "neq": "http://www.w3.org/ns/odrl/2/neq",
+        "lt": "http://www.w3.org/ns/odrl/2/lt",
+        "gt": "http://www.w3.org/ns/odrl/2/gt",
+        "lteq": "http://www.w3.org/ns/odrl/2/lteq",
+        "gteq": "http://www.w3.org/ns/odrl/2/gteq",
+        "isAnyOf": "http://www.w3.org/ns/odrl/2/isAnyOf",
+        "isAllOf": "http://www.w3.org/ns/odrl/2/isAllOf",
+        "isNoneOf": "http://www.w3.org/ns/odrl/2/isNoneOf",
+        "@vocab": "https://www.w3.org/ns/lws#INVALID_VALUE:"
+      }
+    },
+    "rightOperand": "http://www.w3.org/ns/odrl/2/rightOperand"
+  }
+}
