@@ -149,12 +149,12 @@
     {
       "type": "AccessRequestService",
       "serviceEndpoint": "https://access.example/request/",
-      "conformsTo": ["https://www.w3.org/ns/lws#AccessProfile"]
+      "conformsTo": ["https://www.w3.org/TR/lws10-odrl-profile/"]
     },
     {
       "type": "AccessGrantService",
       "serviceEndpoint": "https://access.example/grant/",
-      "conformsTo": ["https://www.w3.org/ns/lws#AccessProfile"]
+      "conformsTo": ["https://www.w3.org/TR/lws10-odrl-profile/"]
     }
   ]
 }
@@ -179,31 +179,36 @@
       <pre class="example" title="Access Request">
 {
   "@context": [
-    "https://www.w3.org/ns/lws/v1"
+    "https://www.w3.org/ns/lws/v1",
+    "https://www.w3.org/ns/lws/odrl/v1"
   ],
   "type": ["AccessRequest"],
   "inbox": "https://id.example/agent/inbox/",
   "storage": "https://storage.example/",
   "access": [{
-    "type": ["AccessPolicy"],
-    "action": ["read", "create"],
-    "assignee": "https://id.example/agent",
-    "target": {
-      "type": "StorageResource",
-      "value": ["https://storage.example/root/projects/"]
-    },
-    "constraint": [
-      {
+    "type": ["Request"],
+    "id": "https://access.example/request/1",
+    "profile": "https://www.w3.org/TR/lws10-odrl-profile/",
+    "permission": [{
+      "action": ["read", "create"],
+      "assignee": "https://id.example/agent",
+      "target": {
+        "type": "AssetCollection",
+        "source": "https://storage.example/root/projects/"
+      },
+      "constraint": [{
         "leftOperand": "purpose",
         "operator": "eq",
-        "rightOperand": "https://purpose.example/collaboration"
-      },
-      {
+        "rightOperand": { "id": "https://purpose.example/collaboration" }
+      }, {
         "leftOperand": "dateTime",
         "operator": "lteq",
-        "rightOperand": "2026-06-09T10:00:00Z"
-      }
-    ]
+        "rightOperand": {
+          "@value": "2026-06-09T10:00:00Z",
+          "type": "xsd:dateTime"
+        }
+      }]
+    }]
   }]
 }
   </pre>
@@ -216,30 +221,36 @@
       <pre class="example" title="Access Grant">
 {
   "@context": [
-    "https://www.w3.org/ns/lws/v1"
+    "https://www.w3.org/ns/lws/v1",
+    "https://www.w3.org/ns/lws/odrl/v1"
   ],
   "type": ["AccessGrant"],
   "storage": "https://storage.example/",
   "access": [{
-    "type": ["AccessPolicy"],
-    "action": ["read"],
-    "assignee": "https://id.example/agent",
-    "target": {
-      "type": "StorageResource",
-      "value": ["https://storage.example/root/projects/"]
-    },
-    "constraint": [
-      {
+    "type": ["Agreement"],
+    "id": "https://access.example/grant/1",
+    "profile": "https://www.w3.org/TR/lws10-odrl-profile/",
+    "permission": [{
+      "action": ["read"],
+      "assigner": "https://id.example/owner",
+      "assignee": "https://id.example/agent",
+      "target": {
+        "type": "AssetCollection",
+        "source": "https://storage.example/root/projects/"
+      },
+      "constraint": [{
         "leftOperand": "purpose",
         "operator": "eq",
-        "rightOperand": "https://purpose.example/collaboration"
-      },
-      {
+        "rightOperand": { "id": "https://purpose.example/collaboration" }
+      }, {
         "leftOperand": "dateTime",
         "operator": "lteq",
-        "rightOperand": "2026-06-09T10:00:00Z"
-      }
-    ]
+        "rightOperand": {
+          "@value": "2026-06-09T10:00:00Z",
+          "type": "xsd:dateTime"
+        }
+      }]
+    }]
   }]
 }
   </pre>
@@ -373,9 +384,11 @@
         <p>
           This specification defines a JSON-LD serialization for <a>access requests</a> and
           <a>access grants</a>. Documents using this serialization MUST include an
-          <code>@context</code> property whose value is an ordered set that includes
+          <code>@context</code> property whose value includes
           <code>https://www.w3.org/ns/lws/v1</code>. Additional context entries MAY be
-          included to define extension terms.
+          included to define extension terms. An <a>access profile</a> MAY define its own context;
+          the context for the profile
+          defined in [[LWS10-ODRL-PROFILE]] is <code>https://www.w3.org/ns/lws/odrl/v1</code>.
         </p>
 
         <p>
