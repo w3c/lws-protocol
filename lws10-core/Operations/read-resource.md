@@ -6,7 +6,10 @@ Retrieves the representation of an existing resource or the listing of a <a>cont
     * For <a>containers</a>, the server returns a listing of member resources which MAY be filtered based on <a href="#container-membership-and-authorization">authorization</a>. Listings must include core metadata for each member.
 * **Outcome**: The requested representation or a notification of failure.
 
-The read resource operation requests a resource representation with HTTP GET requests (and HEAD for header-only requests). The behavior differs depending on whether the target URL is a <a>container</a> or a non-container resource (<a>data resource</a>). Servers MUST distinguish resource types via metadata. All responses MUST integrate with metadata as defined in Section [](#metadata), including `Link` headers for key relations such as `rel="linkset"`, `rel="up"`, and `rel="type"`. Servers MUST ensure atomicity between the resource state and its metadata during reads.
+The read resource operation requests a resource representation with HTTP GET requests (and HEAD for header-only requests). The behavior differs depending on whether the target URL is a <a>container</a> or a non-container resource (<a>data resource</a>). Servers MUST distinguish resource types via metadata. All responses MUST include all the links described in the associated [=linkset resource=], as HTTP `Link` headers. This includes in particular links with `rel="linkset"`, `rel="up"`, and `rel="type"`.
+`Link` headers whose anchor is the resource itself MAY omit the `anchor` attribute (as per [[[RFC8288#section-3.2|Section 3.2]]] of [[RFC8288]]).
+Clients MAY use the Prefer header [[!RFC7240]] with the URI `https://www.w3.org/ns/lws#PreferLinkRelations` to include or omit specific relations.
+Servers MUST ensure atomicity between the resource state and its metadata during reads.
 
 **GET (non-container resource)** – *Retrieve a resource's content:*
 Send GET to the resource URI for full content (if authorized). Respond with 200 OK, body containing the data, and Content-Type matching the stored media type. Servers MUST support range requests per [[!RFC7233]] for partial retrieval. Responses MUST include an `ETag` header as defined in [[RFC9110]].

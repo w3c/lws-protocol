@@ -104,6 +104,11 @@ class:
     label: Move Resource
     comment: A capability indicating that clients are allowed to change the up link of a resource, and thereby to move resources between containers.
     defined_by: https://www.w3.org/TR/lws-core/
+
+  - id: ExposedMetadata
+    label: Exposed Metadata
+    comment: A capability indicating that some properties from a resource's auxiliary description are exposed in that resource's parent container's representation.
+    defined_by: https://www.w3.org/TR/lws-core/
     
   - id: as:Activity
     label: Activity
@@ -173,6 +178,13 @@ property:
     domain: lws:MoveResource
     range: xsd:boolean
     comment: Whether a storage preserves the identifier of a moved resource.
+    defined_by: https://www.w3.org/TR/lws-core/
+
+  - id: properties
+    label: exposed properties
+    domain: lws:ExposedMetadata
+    range: xsd:boolean
+    comment: The list of properties from a resource's auxiliary description that are exposed in that resource's parent container's description.
     defined_by: https://www.w3.org/TR/lws-core/
 
   - id: PreferLinkRelations
