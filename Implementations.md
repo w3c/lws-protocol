@@ -15,6 +15,7 @@
 | [Community Solid Server](https://communitysolidserver.github.io/CommunitySolidServer/) | TypeScript | [@jeswr](https://github.com/jeswr) | MIT | ○ | ● |
 | [sai-js](https://sai.js.org) | TypeScript | [@elf-pavlik](https://github.com/elf-pavlik) | MIT | ● | ◐ [^1] |
 | [lws-client](https://github.com/ebremer/lws-client) | Java, JavaScript/TypeScript, C++, Rust, Go, Python | [@ebremer](https://github.com/ebremer) | MIT | ● | ○ |
+| [Hypersona](https://hypersona.org) | Java | [@laurensdeb](https://github.com/laurensdeb) | Proprietary | ○ | ● |
 |      |          |         |         |        |        |
 |      |          |         |         |        |        |
 
@@ -41,6 +42,7 @@
 | Halcyon | | 🚧| [branch](https://github.com/halcyon-project/Halcyon/tree/next) · [conformance](https://ebremer.com/lws/conformance) |
 | CommunitySolidServer | | 🚧| [branch](https://github.com/jeswr/CommunitySolidServer/tree/feat/lws) |
 | lws-client | 🚧 | | [repo](https://github.com/ebremer/lws-client) |
+| Hypersona | | 🚧 | [conformance](https://developer.hypersona.org/reference/lws-conformance/) |
 |  |  |  |  |
 
 
@@ -57,6 +59,7 @@
 | Halcyon | | 🚧| [branch](https://github.com/halcyon-project/Halcyon/tree/next) · [conformance](https://ebremer.com/lws/conformance) |
 | lws-authn  | | 🚧|
 | lws-client | 🚧 | | [repo](https://github.com/ebremer/lws-client) |
+| Hypersona | | 🚧 | [conformance](https://developer.hypersona.org/reference/lws-conformance/) |
 |  |  |  |  |
 
 
@@ -71,6 +74,7 @@
 | lws-authn  | | 🚧|
 | sai-js | | 💡|
 | lws-client | 🚧 | | [repo](https://github.com/ebremer/lws-client) |
+| Hypersona | | 🚧 | [conformance](https://developer.hypersona.org/reference/lws-conformance/) |
 |  |  |  |  |
 
 #### SAML 2.0
@@ -130,6 +134,7 @@
 | Halcyon | | 🚧| [branch](https://github.com/halcyon-project/Halcyon/tree/next) · [conformance](https://ebremer.com/lws/conformance) |
 | sai-js | | 🚧|
 | lws-client | 🚧 | | [repo](https://github.com/ebremer/lws-client) |
+| Hypersona | | 🚧 | [conformance](https://developer.hypersona.org/reference/lws-conformance/) |
 |  |  |  |  |
 
 #### Webhook
@@ -142,6 +147,7 @@
 | Halcyon | | 🚧| [branch](https://github.com/halcyon-project/Halcyon/tree/next) · [conformance](https://ebremer.com/lws/conformance) |
 | sai-js | | 🚧|
 | lws-client | 🚧 | | [repo](https://github.com/ebremer/lws-client) |
+| Hypersona | | 🚧 | [conformance](https://developer.hypersona.org/reference/lws-conformance/) |
 |  |  |  |  |
 
 #### Streaming HTTP
@@ -173,6 +179,7 @@
 | Halcyon | | 🚧| [branch](https://github.com/halcyon-project/Halcyon/tree/next) · [conformance](https://ebremer.com/lws/conformance) |
 | sai-js | 💡| 💡|
 | lws-client | 🚧 | | [repo](https://github.com/ebremer/lws-client) |
+| Hypersona | | 🚧 | [conformance](https://developer.hypersona.org/reference/lws-conformance/) |
 |  |  |  |  |
 
 ## Notes
