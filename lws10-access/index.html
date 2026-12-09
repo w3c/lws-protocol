@@ -182,12 +182,13 @@
     "https://www.w3.org/ns/lws/v1",
     "https://www.w3.org/ns/lws/odrl/v1"
   ],
+  "id": "https://access.example/request/1",
   "type": ["AccessRequest"],
   "inbox": "https://id.example/agent/inbox/",
   "storage": "https://storage.example/",
   "access": [{
     "type": ["Request"],
-    "id": "https://access.example/request/1",
+    "uid": "https://access.example/request/1#policy",
     "profile": "https://www.w3.org/TR/lws10-odrl-profile/",
     "permission": [{
       "action": ["read", "create"],
@@ -224,11 +225,12 @@
     "https://www.w3.org/ns/lws/v1",
     "https://www.w3.org/ns/lws/odrl/v1"
   ],
+  "id": "https://access.example/grant/1",
   "type": ["AccessGrant"],
   "storage": "https://storage.example/",
   "access": [{
     "type": ["Agreement"],
-    "id": "https://access.example/grant/1",
+    "uid": "https://access.example/grant/1#policy",
     "profile": "https://www.w3.org/TR/lws10-odrl-profile/",
     "permission": [{
       "action": ["read"],

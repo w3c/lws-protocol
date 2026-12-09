@@ -76,12 +76,13 @@
     "https://www.w3.org/ns/lws/v1",
     "https://www.w3.org/ns/lws/odrl/v1"
   ],
+  "id": "https://access.example/request/1",
   "type": ["AccessRequest"],
   "inbox": "https://id.example/agent/inbox",
   "storage": "https://storage.example/",
   "access": [{
     "type": ["Request"],
-    "id": "https://access.example/request/1",
+    "uid": "https://access.example/request/1#policy",
     "profile": "https://www.w3.org/TR/lws10-odrl-profile/",
     "permission": [{
       "action": ["read", "create"],
@@ -177,24 +178,14 @@
         <h3>Identifier</h3>
 
         <p>
-          The <code>id</code> property identifies the policy. This property expresses the ODRL
-          <a href="https://www.w3.org/TR/odrl-vocab/#term-uid">uid</a> property, which this
-          profile represents with the <code>id</code> term used throughout LWS.
+          The <code>uid</code> property identifies the policy. Its value is subject to the
+          requirements of the <a data-cite="ODRL-MODEL#policy">Policy</a> class in [[ODRL-MODEL]].
         </p>
 
-        <p>
-          The value of the <code>id</code> property MUST be a URI that uniquely identifies the
-          policy.
-        </p>
-
-        <p>
-          This property is REQUIRED.
-        </p>
-
-        <pre class="example" title="id property">
+        <pre class="example" title="uid property">
 {
   "access": [{
-    "id": "https://access.example/request/1"
+    "uid": "https://access.example/request/1#policy"
   }]
 }
         </pre>
@@ -666,7 +657,7 @@
 {
   "access": [{
     "type": ["Agreement"],
-    "id": "https://access.example/grant/1",
+    "uid": "https://access.example/grant/1#policy",
     "profile": "https://www.w3.org/TR/lws10-odrl-profile/",
     "permission": [{
       "action": ["read"],

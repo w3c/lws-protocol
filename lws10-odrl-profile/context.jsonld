@@ -3,6 +3,7 @@
     "@version": 1.1,
     "@protected": true,
     "id": "@id",
+    "uid": "@id",
     "type": "@type",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "Request": "http://www.w3.org/ns/odrl/2/Request",
