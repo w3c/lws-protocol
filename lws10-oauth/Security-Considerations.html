@@ -62,10 +62,10 @@
       Realm Binding: A client obtains the <a>realm URI</a> from a challenge in a response from the resource server.
       A malicious server can supply the realm of a different resource server, or relay a challenge from one, hoping
       that the client will obtain an access token for that realm and present it to the malicious server, which can
-      then replay it. Two checks together prevent this. A client requests an access token for the URI that produced
-      the challenge, and an authorization server rejects that request unless the URI belongs to a realm for which it
-      issues access tokens, as described in <a href="#authorization-token-exchange-request"></a>. A client also
-      confirms that the audience of the issued access token includes the <a>realm URI</a> from the challenge, as
+      then replay it. Two checks together prevent this: (1) A client requests an access token for the URI that produced
+      the challenge (in the <code>resource</code> parameter) and the authorization server rejects that request unless the URI belongs to a realm for which it 
+      issues access tokens, as described in <a href="#authorization-token-exchange-request"></a>. And (2), a client also
+      confirms that the audience of the issued access token (in the <code>aud</code> field of the JWT) includes the <a>realm URI</a> from the challenge, as
       described in <a href="#authorization-discovery-validation"></a>. Neither check alone is sufficient.
     </li>
     <li>
