@@ -20,7 +20,7 @@ sequenceDiagram
     Note over Client: check resource_metadata has<br/>same scheme and authority as uri
     Client->>RS: GET resource_metadata
     RS-->>Client: 200 OK (resource, authorization_servers)
-    Note over Client: check resource = uri,<br/>select AS from authorization_servers
+    Note over Client: select AS from authorization_servers
 
     Client->>AS: GET /.well-known/lws-configuration
     AS-->>Client: 200 OK (issuer, token_endpoint, jwks_uri, ...)
