@@ -169,15 +169,15 @@
     </p>
 
     <p>
-      A <a>storage</a> MAY implement more than one version of a specification. A service or capability
-      that does so MUST list the URI of each version it implements; a URI for a later version is added
-      alongside the URI for an earlier version rather than replacing it.
+      A <a>storage</a> MAY implement more than one version of a specification. When a service or
+      capability that does so includes a <code>conformsTo</code> property, that property MUST contain the
+      URI of each version it implements; a URI for a later version is added alongside the URI for an
+      earlier version rather than replacing it.
     </p>
 
     <p>
-      Clients MUST compare <code>conformsTo</code> URIs as whole strings, and MUST NOT derive a version
-      by parsing the URI. Clients MUST ignore URIs they do not recognize, as well as services and
-      capabilities whose types they do not recognize.
+      Clients MUST process valid <code>conformsTo</code> values as URIs. Clients MUST ignore URIs they do
+      not recognize, as well as services and capabilities whose types they do not recognize.
     </p>
 
     <p>
