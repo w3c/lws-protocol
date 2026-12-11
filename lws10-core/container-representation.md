@@ -31,11 +31,14 @@ Each entry in the `items` array describes a resource contained in the <a>contain
 
 The description of a <a>data resource</a> MUST also include:
 
-- **`representations`**: An array of one or more representation descriptions (see below).
+- **`representations`**: An array of one or more representation descriptions (see Section [](#representation-description) below).
 
 A contained resource description SHOULD include:
 
 - **`modified`**: The date and time the resource was last modified, expressed as an ISO 8601 date-time string.
+
+A contained resource description MAY include additional properties extracted from the contained resource's [=auxiliary description resource=], such as a human-friendly label, a list of keywords... See Section [](#enriching-contained-resource-descriptions).
+
 
 #### Representation Description
 
