@@ -1,0 +1,46 @@
+{
+  "@context": {
+    "id": "@id",
+    "type": "@type",
+    "dcterms": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "lws": "https://www.w3.org/ns/lws#",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "title": "dcterms:title",
+    "member": {
+      "@id": "skos:member",
+      "@type": "@id"
+    },
+    "includedIn": {
+      "@id": "odrl:includedIn",
+      "@type": "@id"
+    }
+  },
+  "id": "https://www.w3.org/TR/lws10-odrl-profile/",
+  "type": "skos:Collection",
+  "title": "Linked Web Storage ODRL Access Profile 1.0",
+  "member": [
+    {
+      "id": "lws:create",
+      "type": ["odrl:Action", "skos:Concept"],
+      "includedIn": "odrl:use"
+    },
+    {
+      "id": "lws:client",
+      "type": ["odrl:LeftOperand", "skos:Concept"]
+    },
+    {
+      "id": "dcterms:type",
+      "type": ["odrl:LeftOperand", "skos:Concept"]
+    },
+    {
+      "id": "dcterms:format",
+      "type": ["odrl:LeftOperand", "skos:Concept"]
+    },
+    {
+      "id": "foaf:Agent",
+      "type": "odrl:PartyCollection"
+    }
+  ]
+}

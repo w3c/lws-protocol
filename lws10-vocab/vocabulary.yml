@@ -76,14 +76,6 @@ class:
     comment: A subscription type that delivers notifications via HTTP POST to a subscriber-provided inbox URL.
     defined_by: https://www.w3.org/TR/lws10-core/
 
-  - id: AccessProfile
-    label: Access Profile
-    comment: An access profile describes the requirements for expressing a valid access policy.
-
-  - id: AccessPolicy
-    label: Access Policy
-    comment: An access policy expresses the actions, targets, and constraints for a particular access request or grant.
-
   - id: AccessGrant
     label: Access Grant
     comment: An authorization by a storage controller granting access to resources.
@@ -275,77 +267,23 @@ property:
     external: true
     comment: An established standard to which the described resource conforms.
 
-  - id: odrl:action
-    label: action
-    domain: lws:AccessPolicy
-    external: true
-    comment: The operation relating to the asset of the rule.
-    one_of:
-      - odrl:read
-      - odrl:modify
-      - odrl:delete
-      - create
-
-  - id: odrl:assignee
-    label: assignee
-    domain: lws:AccessPolicy
-    external: true
-    comment: The party that is assigned the rule.
-
-  - id: odrl:target
-    label: target
-    domain: lws:AccessPolicy
-    external: true
-    comment: The asset that is the target of the rule.
-
-  - id: odrl:constraint
-    label: constraint
-    domain: lws:AccessPolicy
-    external: true
-    comment: A constraint that refines the semantics of an action or rule.
-
-  - id: odrl:leftOperand
-    label: left operand
-    domain: lws:AccessPolicy
-    external: true
-    comment: The left operand of a constraint.
-    one_of:
-      - odrl:purpose
-      - odrl:dateTime
-      - client
-      - dcterms:type
-      - dcterms:format
-
-  - id: odrl:operator
-    label: operator
-    domain: lws:AccessPolicy
-    external: true
-    comment: The operator of a constraint.
-    one_of:
-      - odrl:eq
-      - odrl:neq
-      - odrl:lt
-      - odrl:gt
-      - odrl:lteq
-      - odrl:gteq
-      - odrl:isAnyOf
-      - odrl:isAllOf
-      - odrl:isNoneOf
-
-  - id: odrl:rightOperand
-    label: right operand
-    domain: lws:AccessPolicy
-    external: true
-    comment: The right operand of a constraint.
 
 individual:
   - id: create
     label: create
-    comment: An action representing the creation of a new resource within a container.
+    defined_by: https://www.w3.org/TR/lws10-odrl-profile/
+    see_also:
+      - label: ODRL Community Vocabulary create
+        url: https://w3id.org/force/community#create
+    comment: >-
+      This action creates a new resource within a container.
 
   - id: client
     label: client
-    comment: A left operand representing the client identifier for an HTTP request.
+    defined_by: https://www.w3.org/TR/lws10-odrl-profile/
+    comment: >-
+      The client application used by an agent, as named by the client identifier in the agent's
+      authentication credential.
 
 json_ld:
   alias:
