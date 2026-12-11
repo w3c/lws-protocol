@@ -1,0 +1,40 @@
+---
+config:
+  theme: default
+  fontFamily: "Arial, Helvetica, sans-serif"
+  themeVariables:
+    fontFamily: "Arial, Helvetica, sans-serif"
+    fontSize: "14px"
+  sequence:
+    noteMargin: 14
+    messageMargin: 40
+---
+sequenceDiagram
+    autonumber
+    participant Client as Client
+    participant RS as Resource Server
+    participant AS as Authorization Server
+
+    Client->>RS: GET uri
+    RS-->>Client: 401 Unauthorized<br/>WWW-Authenticate: Bearer realm, resource_metadata
+    Note over Client: check resource_metadata has<br/>same scheme and authority as uri
+    Client->>RS: GET resource_metadata
+    RS-->>Client: 200 OK (resource, authorization_servers)
+    Note over Client: select AS from authorization_servers
+
+    Client->>AS: GET /.well-known/lws-configuration
+    AS-->>Client: 200 OK (issuer, token_endpoint, jwks_uri, ...)
+
+    Note over Client: identify token_endpoint
+    Note over Client: obtain subject_token<br/>(e.g., authentication credential)
+    Client->>AS: POST token_endpoint<br/>(grant_type=token-exchange, resource=uri,<br/>subject_token, subject_token_type)
+    Note over AS: determine realm URI of resource
+    Note over AS: validate subject_token:<br/>verify signature,<br/>check iss, sub, client, aud
+    Note over AS: issue access_token<br/>(sub, iss=AS, client_id, exp, iat, jti,<br/>aud includes realm)
+    AS-->>Client: 200 OK (access_token)
+    Note over Client: check aud includes realm, iss=AS
+
+    Client->>RS: GET uri<br/>Authorization: Bearer access_token
+    Note over RS: verify signature<br/>(keys from AS jwks_uri),<br/>check iss=AS, exp, nbf, iat,<br/>aud includes realm
+    Note over RS: apply authorization policy<br/>(sub, client_id, ...)
+    RS-->>Client: 200 OK (resource)
