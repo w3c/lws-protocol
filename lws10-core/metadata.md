@@ -60,13 +60,19 @@ The following restricted links relation types MUST have exactly one link in ever
 
 * **`linkset`**: the target MUST be the [=linkset resource=] itself.
 
-* **`type`**: the target MUST be `https://www.w3.org/ns/lws#Container` if the [=primary resource=] is a [=container=], or `https://www.w3.org/ns/lws#DataResource` if it is a [=data resource=].
+* **`decribedBy`**: the target MUST be the [=auxiliary description resource=] of the linkset's primary resource.
 
 * **`https://www.w3.org/ns/lws#storage`**: the target MUST be the [=storage description resource=].
 
 ### Modifiable server-managed links
 
 Links described in this section can be modified by clients, within limits described by this specification.
+
+* **`type`**: This relation type MUST have one target which is `https://www.w3.org/ns/lws#Container` if the [=primary resource=] is a [=container=], or `https://www.w3.org/ns/lws#DataResource` if the primary resource is a [=data resources=]. This relation type MUST NOT have both `https://www.w3.org/ns/lws#Container` and `https://www.w3.org/ns/lws#DataResource`. It MAY have additional targets, managed by clients, but server implementations MAY restrict the use of other target URIs.
+
+  <div class=issue>
+    Should we define a capability for servers to declare which types they restrict (so that clients are not suprised if they encounter problems)?
+  </div>
 
 * **`up`**: there MUST be exactly one link with this relation type in every [=linkset resource=] (with one exception, see below). The anchor MUST be the [=primary resource=], and the target MUST be its parent [=container=].
   Section [[[#moving-resources]]] describes when and how this link can be modified by a client.
