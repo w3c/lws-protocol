@@ -68,7 +68,7 @@ The following restricted links relation types MUST have exactly one link in ever
 
 Links described in this section can be modified by clients, within limits described by this specification.
 
-* **`type`**: This relation type MUST have one target which is `https://www.w3.org/ns/lws#Container` if the [=primary resource=] is a [=container=], or `https://www.w3.org/ns/lws#DataResource` if the primary resource is a [=data resources=]. This relation type MUST NOT have both `https://www.w3.org/ns/lws#Container` and `https://www.w3.org/ns/lws#DataResource`. It MAY have additional targets, managed by clients, but server implementations MAY restrict the use of other target URIs.
+* **`type`**: This relation type MUST have one target which is `https://www.w3.org/ns/lws#Container` if the [=primary resource=] is a [=container=], or `https://www.w3.org/ns/lws#DataResource` if the primary resource is a [=data resources=]. It MAY have additional targets, managed by clients, but server implementations MAY restrict the use of other target URIs.
 
   <div class=issue>
     Should we define a capability for servers to declare which types they restrict (so that clients are not suprised if they encounter problems)?
