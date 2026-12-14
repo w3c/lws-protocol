@@ -30,20 +30,10 @@ In the `application/linkset+json` representation of the [=linkset resource=], al
 This specification distinguishes two kinds of links, determined by their relation type: server-managed links, and user-defined links.
 Server implementations MAY consider as server-managed more relation types than the one listed in this specification.
 
-<div class=issue>
-I did not constrain *which* relation types an implementation may chose to consider as server-managed, but some guidance is probably needed to decide when to use implementation-specific relation types, and when to reuse existing ones for better interop.
+<div class=issue data-number="334">Alternative: constrain *only* the links whose anchor is the primary resource, and let client freely create and manage links *other* with `rel="linkset"` or `rel="up"`, as long as they have a different anchor...</div>
 
-My intuition is that if the implementation *limits* what clients can do with a rel-type, then using an externally defined rel-type is probably a bad idea (because some applications may want to use this rel-type in a way that is not supported by the implementation).
+<div class=issue data-number="335">Should we provide some?</div>
 
-On the other hand, if the implementation manages the rel-type in a way that remains flexible for clients (e.g. provide a default value, but allow overriding), then it is probably OK to use an existing rel-type if it makes sense.
-</div>
-
-<div class=issue>
-In the current text, types are restricted based on their relation type *solely*.
-
-A more permissive approach would be to allow those rel-type to be freely used if their *anchor* is not the primary resource.
-But I'm concerned that this would create a foot shooter for clients (e.g. a client naively looking for the "up" relation may pick the wrong one if they do not check the anchor as well).
-</div>
 
 ### Read-only server-managed links
 
@@ -63,9 +53,7 @@ Links described in this section can be modified by clients, within limits descri
 
 * **`type`**: This relation type MUST have one target which is `https://www.w3.org/ns/lws#Container` if the [=primary resource=] is a [=container=], or `https://www.w3.org/ns/lws#DataResource` if the primary resource is a [=data resources=]. It MAY have additional targets, managed by clients, but server implementations MAY restrict the use of other target URIs.
 
-  <div class=issue>
-    Should we define a capability for servers to declare which types they restrict (so that clients are not suprised if they encounter problems)?
-  </div>
+  <div class=issue data-number="336">Declare them in a capability? Or restrict only implementation-specific IRIs?</div>
 
 * **`up`**: there MUST be exactly one link with this relation type in every [=linkset resource=] (with one exception, see below). The anchor MUST be the [=primary resource=], and the target MUST be its parent [=container=].
   Section [[[#moving-resources]]] describes when and how this link can be modified by a client.
@@ -100,27 +88,6 @@ if the server implementation supports this feature.
 Implementations supporting this feature MUST declare a list of <dfn>exposed properties</dfn> (a list of IRIs) in its storage description with an [`ExposedMetadata` capability ](#capability-exposedmetadata).
 
 The `text/turtle` representation of the [=description resource=] conveys an RDF graph [[RDF-CONCEPTS]], which is a set of triples of the form *subject* *predicate* *object*. The subset of those triples that have the [=primary resource=] IRI as subject, and one of the [=exposed properties=] as predicate, MAY be included in the the [=container=]'s representation, under the contained resource description for the [=primary resource=]. The predicates MUST be serialized as full IRIs. The objects MUST be serialized in a way that, in JSON-LD processing, results in the same RDF object (See Section [[[JSON-LD11-API#object-to-rdf-conversion]]] of [[JSON-LD11-API]]).
-
-<div class=issue>
-The representation of the object is deliberately underspecified.
-For example, a rdfs:seeAlso relationship would typically contain IRIs.
-An implementation may serialize it as
-
-```
-"http://www.w3.org/2000/01/rdf-schema#seeAlso": {"@id": "http://example.org/"}
-```
-
-but another implementation may serialize it as
-
-```
-"http://www.w3.org/2000/01/rdf-schema#seeAlso": "http://example.org/"
-```
-
-and include a custom context to ensure that the value is interpreted as an IRI.
-
-Note that properties are constrained to be full IRIs to avoid clashes with future short names introduced by this spec. This makes it clear which properties are "user-defined" vs. part of LWS.
-</div>
-
 
 ### Example
 
