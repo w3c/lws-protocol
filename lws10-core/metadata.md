@@ -1,10 +1,3 @@
-<div class=issue>
-this section is currently kept unnumbered (with class "introductory")
-so that it does not change the numbering of other section,
-and therefore keeps the HTML-diff free of cluter.
-But the goal is to eventually number it normally.
-</div>
-
 An LWS [=storage=] manages different kinds of metadata for [=storage resources=]. More specifically, metadata about a given [=container=] or [=data resource=] (identified below as the *resource of interest* or RoI) are available in the following resources:
 
 * The representation of the <abbr title="resource of interest">RoI</abbr>'s parent [=container=] includes some technical metadata (such as the last modification date or the size of a given representation, see Section [](#contained-resource-description) and [](#representation-description)), that are entirely managed by the server. It may also contain some of the properties described in the [=description resource=] (see below).
