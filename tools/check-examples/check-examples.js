@@ -29,12 +29,19 @@ if (!existsSync(contextPath)) {
   process.exit(2);
 }
 const lwsContext = JSON.parse(readFileSync(contextPath, "utf8"));
+const ODRL_CONTEXT = "https://www.w3.org/ns/lws/odrl/v1";
+const odrlContext = JSON.parse(
+  readFileSync(join(root, "lws10-odrl-profile/context.jsonld"), "utf8"),
+);
 
-// The LWS context is not necessarily published yet, so serve it from the
-// vocabulary build and refuse any other remote context.
+// The LWS contexts are not necessarily published yet, so serve them from the
+// repository and refuse any other remote context.
 async function documentLoader(url) {
   if (url === LWS_CONTEXT) {
     return { contextUrl: null, documentUrl: url, document: lwsContext };
+  }
+  if (url === ODRL_CONTEXT) {
+    return { contextUrl: null, documentUrl: url, document: odrlContext };
   }
   throw new Error(`Unexpected remote context ${url}`);
 }
