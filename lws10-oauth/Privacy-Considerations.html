@@ -14,8 +14,8 @@
 </p>
 
 <p>
-  When using pseudonymous identifiers in JWTs, a storage server may still be able to correlate requests from the same <a>agent</a> over time.
+  When using pseudonymous identifiers in JWTs, a resource server may still be able to correlate requests from the same <a>agent</a> over time.
   To preserve user privacy in this case, a client application can request a batch issuance of JWTs where each JWT is used only one time.
-  This does not prevent the storage server from using other information such as similarities in JWT content or originating IP address
+  This does not prevent the resource server from using other information such as similarities in JWT content or originating IP address
   to correlate requests. When using pseudonymous identifiers, the authorization server will need to be careful not to issue the same identifier more than once.
 </p>
