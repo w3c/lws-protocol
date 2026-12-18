@@ -1,4 +1,4 @@
-The **create resource** operation adds a new [served resource](#dfn-served-resource) to an existing <a>container</a>. This operation handles both the creation of <a>data resources</a> and sub-containers.
+The **create resource** operation adds a new <a>Storage Resource</a> to an existing <a>container</a>. This operation handles both the creation of <a>data resources</a> and sub-containers.
 
 **Inputs:**
 
