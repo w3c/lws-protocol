@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Linked Web Storage ODRL Access Profile 1.0</title>
+    <script src="https://www.w3.org/Tools/respec/respec-w3c" class="remove"></script>
+    <link rel="stylesheet" href="local.css"/>
+    <script class='remove'>
+      // See https://respec.org/docs/ for how to configure ReSpec
+      var respecConfig = {
+        specStatus: "ED",
+        shortName: "lws10-odrl-profile",
+        edDraftURI: "https://w3c.github.io/lws-protocol/lws10-odrl-profile/",
+        editors: [{
+          name: "Jesse Wright",
+          w3cid: "132252",
+          company: "University of Oxford",
+          companyURL: "https://www.ox.ac.uk/",
+        }, {
+          name: "Erich Bremer",
+          w3cid: "45759",
+          company: "Stony Brook University",
+          companyURL: "https://www.stonybrook.edu/",
+        }],
+        github: "w3c/lws-protocol",
+        xref: ["web-platform"],
+        group: "lws",
+        localBiblio: {
+          "LWS10-CORE": {
+            title: "Linked Web Storage Protocol 1.0",
+            href: "https://www.w3.org/TR/lws10-core/",
+            publisher: "W3C",
+            status: "WD",
+          },
+          "LWS10-ACCESS": {
+            title: "Linked Web Storage Access Requests and Grants 1.0",
+            href: "https://w3c.github.io/lws-protocol/lws10-access/",
+            publisher: "W3C",
+            status: "ED",
+          },
+        },
+      };
+    </script>
+  </head>
+  <body>
+    <section id="abstract">
+      <p>
+        This document defines an <a>access profile</a> for Linked Web Storage (LWS) <a>access requests</a>
+        and <a>access grants</a>, based on the ODRL Information Model and ODRL Vocabulary.
+      </p>
+    </section>
+    <section id="sotd">
+      <p>
+        This is an unofficial proposal.
+      </p>
+    </section>
+
+    <section id="introduction">
+      <h2>Introduction</h2>
+      <p>
+        This specification defines an Access Profile based on the
+        [[!ODRL-MODEL|ODRL Information Model]] and [[!ODRL-VOCAB|ODRL Vocabulary]]. This
+        specification is also an ODRL
+        <a href="https://www.w3.org/TR/odrl-model/#profile">profile</a>, identified with the URL:
+        <code>https://www.w3.org/TR/lws10-odrl-profile/</code>.
+      </p>
+      <p>
+        This profile describes the value of the <code>access</code> property of an <a>access request</a>
+        or <a>access grant</a>, as defined in [[!LWS10-ACCESS]]. Each item in the <code>access</code>
+        collection is an ODRL <a href="https://www.w3.org/TR/odrl-model/#policy">Policy</a>.
+      </p>
+
+      <pre class="example" title="Access request using this profile">
+{
+  "@context": [
+    "https://www.w3.org/ns/lws/v1",
+    "https://www.w3.org/ns/lws/odrl/v1"
+  ],
+  "id": "https://access.example/request/1",
+  "type": ["AccessRequest"],
+  "inbox": "https://id.example/agent/inbox",
+  "storage": "https://storage.example/",
+  "access": [{
+    "type": ["Request"],
+    "uid": "https://access.example/request/1#policy",
+    "profile": "https://www.w3.org/TR/lws10-odrl-profile/",
+    "permission": [{
+      "action": ["read", "create"],
+      "assignee": "https://id.example/agent",
+      "target": {
+        "type": "AssetCollection",
+        "source": "https://storage.example/root/projects/"
+      },
+      "constraint": [{
+        "leftOperand": "purpose",
+        "operator": "eq",
+        "rightOperand": { "id": "https://purpose.example/collaboration" }
+      }, {
+        "leftOperand": "dateTime",
+        "operator": "lteq",
+        "rightOperand": {
+          "@value": "2027-06-01T00:00:00Z",
+          "type": "xsd:dateTime"
+        }
+      }]
+    }]
+  }]
+}
+      </pre>
+    </section>
+
+    <section id="conformance">
+      <p>
+        A server advertising support for this profile and a client using this profile conform to this
+        specification if they comply with all of the "MUST" statements that apply to them.
+      </p>
+    </section>
+
+    <section id="terminology">
+      <h2>Terminology</h2>
+
+      <p>
+        The terms "<dfn data-cite="LWS10-CORE#dfn-agents" data-lt="agents">agent</dfn>",
+        "<dfn data-cite="LWS10-CORE#dfn-operation" data-lt="operations">operation</dfn>", and
+        "<dfn data-cite="LWS10-CORE#dfn-storage-resources" data-lt="Storage Resources">Storage Resource</dfn>"
+        are defined by the Linked Web Storage Protocol [[!LWS10-CORE]].
+      </p>
+
+      <p>
+        The terms "<dfn data-cite="LWS10-ACCESS#dfn-access-grant" data-lt="access grants">access grant</dfn>",
+        "<dfn data-cite="LWS10-ACCESS#dfn-access-profiles" data-lt="access profiles">access profile</dfn>", and
+        "<dfn data-cite="LWS10-ACCESS#dfn-access-request" data-lt="access requests">access request</dfn>"
+        are defined by Linked Web Storage Access Requests and Grants [[!LWS10-ACCESS]].
+      </p>
+    </section>
+
+    <section id="odrl-policy">
+      <h2>Policies</h2>
+
+      <p>
+        Each item in the <code>access</code> collection of an <a>access request</a> or
+        <a>access grant</a> is an ODRL Policy, expressed as an object with the properties
+        described in this section.
+      </p>
+
+      <section id="odrl-type">
+        <h3>Type</h3>
+
+        <p>
+          The <code>type</code> property expresses the ODRL Policy subclass.
+        </p>
+
+        <p>
+          The value of the <code>type</code> property MUST be one or more
+          <a data-cite="!JSON-LD11#dfn-term">terms</a> and
+          <a data-cite="!URL#absolute-url-string">absolute URL strings</a>. In an
+          <a>access request</a>, the value MUST include the term <code>Request</code>, identifying
+          the ODRL <a href="https://www.w3.org/TR/odrl-vocab/#term-Request">Request</a> class.
+          In an <a>access grant</a>, the value MUST include the term <code>Agreement</code>,
+          identifying the ODRL <a href="https://www.w3.org/TR/odrl-vocab/#term-Agreement">Agreement</a>
+          class. Additional type values MAY be included.
+        </p>
+
+        <p>
+          This property is REQUIRED.
+        </p>
+
+        <pre class="example" title="Policy type in an access request">
+{
+  "access": [{
+    "type": ["Request"]
+  }]
+}
+        </pre>
+      </section>
+
+      <section id="odrl-id">
+        <h3>Identifier</h3>
+
+        <p>
+          The <code>uid</code> property identifies the policy. Its value is subject to the
+          requirements of the <a data-cite="ODRL-MODEL#policy">Policy</a> class in [[ODRL-MODEL]].
+        </p>
+
+        <pre class="example" title="uid property">
+{
+  "access": [{
+    "uid": "https://access.example/request/1#policy"
+  }]
+}
+        </pre>
+      </section>
+
+      <section id="odrl-profile">
+        <h3>Profile</h3>
+
+        <p>
+          The <code>profile</code> property identifies the ODRL profile that the policy conforms to.
+        </p>
+
+        <p>
+          An ODRL policy that conforms to the profile defined in this document MUST use
+          <code>https://www.w3.org/TR/lws10-odrl-profile/</code> as the value of the
+          <code>profile</code> property. A server that supports this profile SHOULD include
+          the same URI in the <code>conformsTo</code> property of its access request and access
+          grant service descriptions, as described in [[!LWS10-ACCESS]].
+        </p>
+
+        <p>
+          This property is REQUIRED.
+        </p>
+
+        <pre class="example" title="profile property">
+{
+  "access": [{
+    "profile": "https://www.w3.org/TR/lws10-odrl-profile/"
+  }]
+}
+        </pre>
+      </section>
+
+      <section id="odrl-permission">
+        <h3>Permissions</h3>
+
+        <p>
+          The <code>permission</code> property describes the access being requested (in the case of a
+          request) or granted (in the case of a grant). This property uses the ODRL
+          <a href="https://www.w3.org/TR/odrl-model/#permission">Permission</a> model.
+        </p>
+
+        <p>
+          The value of the <code>permission</code> property MUST be a collection of one or more
+          permission objects. Each permission object contains the <code>action</code>,
+          <code>assignee</code>, <code>assigner</code>, <code>target</code>, and
+          <code>constraint</code> properties
+          described in the following sections. An asset collection <code>target</code> can also
+          include a <code>refinement</code> property, as described in <a href="#odrl-refinement"></a>.
+        </p>
+
+        <p>
+          This property is REQUIRED.
+        </p>
+      </section>
+    </section>
+
+    <section id="odrl-action">
+      <h2>Actions</h2>
+
+      <p>
+        The <code>action</code> property of a permission describes the <a>operations</a> that the
+        <a>agent</a> wishes to perform (in the case of a request) or is authorized to perform (in the
+        case of a grant).
+      </p>
+
+      <p>
+        The value of the <code>action</code> property MUST be a collection of one or more
+        strings. Each value MUST correspond to an operation recognized by the server. The
+        following values MUST be supported: <code>read</code>, <code>modify</code>,
+        <code>create</code>, and <code>delete</code>. The <code>read</code>,
+        <code>modify</code>, and <code>delete</code> values are defined by the
+        [[!ODRL-VOCAB|ODRL Vocabulary]]. The <code>create</code> value is defined by the
+        <a href="https://www.w3.org/ns/lws">LWS Vocabulary</a> (see <a href="#profile-terms"></a>).
+      </p>
+
+      <p>
+        For the <code>create</code> action, the <a href="#odrl-target">target</a> identifies where
+        a resource may be created. When the target is a single <a>Storage Resource</a>, it MUST
+        identify a container, and a resource may be created directly within that container. When
+        the target is an <a href="#target-collection">asset collection</a>, a resource may be
+        created within any container that is a member of the collection, provided that the
+        created resource would itself be a member of the collection, including satisfying all of
+        the collection's <a href="#odrl-refinement">refinements</a>.
+      </p>
+
+      <p>
+        These action values correspond to LWS operations as follows:
+      </p>
+
+      <ul>
+        <li><code>read</code> &mdash; retrieve a resource or its metadata (HTTP GET, HEAD)</li>
+        <li><code>modify</code> &mdash; modify an existing resource (HTTP PUT, PATCH)</li>
+        <li>
+          <code>create</code> &mdash; create a new resource within a container (HTTP POST)
+        </li>
+        <li><code>delete</code> &mdash; remove an existing resource (HTTP DELETE)</li>
+      </ul>
+
+      <p>
+        This property is REQUIRED.
+      </p>
+
+      <pre class="example" title="action property">
+{
+  "access": [{
+    "permission": [{
+      "action": ["read", "create"]
+    }]
+  }]
+}
+      </pre>
+    </section>
+
+    <section id="odrl-assignee">
+      <h2>Assignee</h2>
+
+      <p>
+        The <code>assignee</code> property of a permission identifies the party that is requesting
+        access (in the case of a request) or that is being granted access (in the case of a grant).
+      </p>
+
+      <p>
+        The value of the <code>assignee</code> property MUST be a URI. Public access MAY be
+        assigned using the <code>Agent</code> class from the [[!FOAF|FOAF vocabulary]], identified by the URI
+        <code>http://xmlns.com/foaf/0.1/Agent</code>. When used as the value of <code>assignee</code>,
+        this URI denotes the ODRL
+        <a href="https://www.w3.org/TR/odrl-vocab/#term-PartyCollection">PartyCollection</a> of all
+        agents, including agents that are not authenticated.
+      </p>
+
+      <p>
+        This property is REQUIRED.
+      </p>
+
+      <pre class="example" title="assignee property">
+{
+  "access": [{
+    "permission": [{
+      "assignee": "https://id.example/agent"
+    }]
+  }]
+}
+      </pre>
+    </section>
+
+    <section id="odrl-assigner">
+      <h2>Assigner</h2>
+
+      <p>
+        The <code>assigner</code> property of a permission identifies the party that is granting
+        access (in the case of a grant) or from whom access is being requested (in the case of a
+        request).
+      </p>
+
+      <p>
+        The value of the <code>assigner</code> property MUST be a URI.
+      </p>
+
+      <p>
+        In an <a>access grant</a>, this property is REQUIRED on every permission, as required for
+        the ODRL <a href="https://www.w3.org/TR/odrl-model/#policy-agreement">Agreement</a> class. In an
+        <a>access request</a>, this property is OPTIONAL.
+      </p>
+
+      <pre class="example" title="assigner property">
+{
+  "access": [{
+    "type": ["Agreement"],
+    "permission": [{
+      "assigner": "https://id.example/owner",
+      "assignee": "https://id.example/agent"
+    }]
+  }]
+}
+      </pre>
+    </section>
+
+    <section id="odrl-target">
+      <h2>Targets</h2>
+
+      <p>
+        The <code>target</code> property of a permission identifies the resources to which the
+        <a>access request</a> or <a>access grant</a> applies. This property uses the ODRL
+        <a href="https://www.w3.org/TR/odrl-model/#asset">Asset</a> model.
+      </p>
+
+      <p>
+        The value of the <code>target</code> property MUST be one or more values, each of which is
+        either a URI identifying a single <a>Storage Resource</a>, as described in
+        <a href="#target-resource"></a>, or an object describing an asset collection, as described
+        in <a href="#target-collection"></a>.
+      </p>
+
+      <p>
+        When more than one target is present, the permission applies to each target, as described
+        by ODRL <a href="https://www.w3.org/TR/odrl-model/#composition">policy rule composition</a>.
+      </p>
+
+      <p>
+        This property is REQUIRED.
+      </p>
+
+      <pre class="example" title="target property with multiple values">
+{
+  "access": [{
+    "permission": [{
+      "target": [
+        "https://storage.example/root/notes/note1",
+        {
+          "type": "AssetCollection",
+          "source": "https://storage.example/root/2026/"
+        }
+      ]
+    }]
+  }]
+}
+      </pre>
+
+      <section id="target-resource">
+        <h3>Single Resources</h3>
+
+        <p>
+          A target value that is a URI identifies a single <a>Storage Resource</a>, which is an ODRL
+          <a href="https://www.w3.org/TR/odrl-model/#asset">Asset</a>. The permission applies only to
+          that resource. When the resource is a container, the permission does not apply to the
+          resources contained within it.
+        </p>
+
+        <pre class="example" title="target property with a single resource">
+{
+  "access": [{
+    "permission": [{
+      "target": "https://storage.example/root/notes/note1"
+    }]
+  }]
+}
+        </pre>
+      </section>
+
+      <section id="target-collection">
+        <h3>Asset Collections</h3>
+
+        <p>
+          A target value that is an object describes an ODRL
+          <a href="https://www.w3.org/TR/odrl-model/#asset-collection">AssetCollection</a> based on a
+          container. The object MUST include a <code>type</code> property whose value includes the
+          term <code>AssetCollection</code>, and a <code>source</code> property whose value is the
+          URI of the container. The object MAY include a <code>refinement</code> property, as
+          described in <a href="#odrl-refinement"></a>.
+        </p>
+
+        <p>
+          The asset collection of a container consists of the container itself and all
+          <a>Storage Resources</a> contained, directly or indirectly, within that container. Each of
+          these resources is a member of the collection, in the sense of the ODRL
+          <a href="https://www.w3.org/TR/odrl-vocab/#term-partOf">partOf</a> property. The
+          permission applies to every member of the collection that satisfies all of the
+          collection's refinements, if any. Refinements are evaluated against each member,
+          including the container itself.
+        </p>
+
+        <pre class="example" title="target property with an asset collection">
+{
+  "access": [{
+    "permission": [{
+      "target": {
+        "type": "AssetCollection",
+        "source": "https://storage.example/root/projects/"
+      }
+    }]
+  }]
+}
+        </pre>
+
+        <pre class="example" title="target property with a refined asset collection">
+{
+  "access": [{
+    "permission": [{
+      "target": {
+        "type": "AssetCollection",
+        "source": "https://storage.example/root/music/",
+        "refinement": [{
+          "leftOperand": "type",
+          "operator": "eq",
+          "rightOperand": { "id": "https://type.example/Playlist" }
+        }]
+      }
+    }]
+  }]
+}
+        </pre>
+      </section>
+    </section>
+
+    <section id="odrl-constraint">
+      <h2>Constraints</h2>
+
+      <p>
+        The <code>constraint</code> property of a permission defines conditions that limit or qualify
+        the access being requested or granted. This property uses the ODRL
+        <a href="https://www.w3.org/TR/odrl-model/#constraint-class">Constraint</a> model.
+      </p>
+
+      <p>
+        The value of the <code>constraint</code> property, if present, MUST be a collection
+        of constraint objects. Each constraint object MUST include the following properties:
+      </p>
+
+      <ul>
+        <li>
+          <code>leftOperand</code> &mdash; a string identifying the operand being constrained.
+        </li>
+        <li>
+          <code>operator</code> &mdash; a string identifying the comparison operator.
+        </li>
+        <li>
+          <code>rightOperand</code> &mdash; the value to compare against. The type depends on
+          the <code>leftOperand</code>.
+        </li>
+      </ul>
+
+      <p>
+        A <code>rightOperand</code> value that is expressed as a JSON string is interpreted as an
+        <code>xsd:string</code> literal. A <code>rightOperand</code> value that is a URI MUST be expressed
+        as a <a data-cite="JSON-LD11#dfn-node-object">node object</a> containing an <code>id</code>
+        property whose value is the URI. Any other <code>rightOperand</code> value MUST be
+        expressed as a <a data-cite="JSON-LD11#dfn-value-object">value object</a> containing an
+        <code>@value</code> property with the lexical value and a <code>type</code> property
+        identifying its datatype.
+      </p>
+
+      <p>
+        When multiple constraint objects are present, all of them MUST be satisfied.
+      </p>
+
+      <p>
+        A server advertising support for this profile MUST support the following
+        <code>leftOperand</code> values in constraints:
+      </p>
+
+      <ul>
+        <li>
+          <code>client</code> &mdash; representing the client application used for exercising the
+          action, identified by the client identifier carried in the agent's authentication
+          credential, as defined by the LWS authentication suite in use
+        </li>
+        <li>
+          <code>purpose</code> &mdash; representing the intended use of the access being
+          requested or granted
+        </li>
+        <li>
+          <code>dateTime</code> &mdash; representing the current date time
+        </li>
+      </ul>
+
+      <p>
+        The <code>constraint</code> property is OPTIONAL.
+      </p>
+
+      <p>
+        The following examples illustrate the use of these constraints:
+      </p>
+
+      <section id="constraint-purpose">
+        <h3>Purpose Constraints</h3>
+
+        <p>
+          The following example uses a <code>leftOperand</code> value of
+          <code>purpose</code> to describe the intended
+          use of the access being requested or granted. When the <code>eq</code> operator
+          is used, the <code>rightOperand</code> value is a node object whose <code>id</code>
+          is a URI identifying a purpose. When the <code>isAnyOf</code> operator is used, the
+          <code>rightOperand</code> value is an array of such node objects, and the constraint is
+          satisfied if the stated purpose matches any of the listed values:
+        </p>
+
+        <pre class="example" title="Purpose constraint">
+{
+  "access": [{
+    "permission": [{
+      "constraint": [{
+        "leftOperand": "purpose",
+        "operator": "isAnyOf",
+        "rightOperand": [
+          { "id": "https://purpose.example/collaboration" },
+          { "id": "https://purpose.example/research" }
+        ]
+      }]
+    }]
+  }]
+}
+        </pre>
+      </section>
+
+      <section id="constraint-client">
+        <h3>Client Constraints</h3>
+
+        <p>
+          The following example uses a <code>leftOperand</code> value of
+          <code>client</code> to restrict access
+          to a specific client application. When the <code>eq</code> operator is used, the
+          <code>rightOperand</code> value is a client identifier string:
+        </p>
+
+        <pre class="example" title="Client constraint">
+{
+  "access": [{
+    "permission": [{
+      "constraint": [{
+        "leftOperand": "client",
+        "operator": "eq",
+        "rightOperand": "https://app.example/client-id"
+      }]
+    }]
+  }]
+}
+        </pre>
+      </section>
+
+      <section id="constraint-temporal">
+        <h3>Temporal Constraints</h3>
+
+        <p>
+          The following example uses a <code>leftOperand</code> value of
+          <code>dateTime</code> to limit access
+          to a specific time window. The <code>gteq</code> operator defines the start of the
+          window and the <code>lteq</code> operator defines the end. The
+          <code>rightOperand</code> value for temporal constraints is a value object whose
+          <code>@value</code> is an [[!XMLSCHEMA11-2|XML Schema]] <code>dateTime</code> string and
+          whose <code>type</code> is <code>xsd:dateTime</code>:
+        </p>
+
+        <pre class="example" title="Temporal constraint">
+{
+  "access": [{
+    "permission": [{
+      "constraint": [{
+        "leftOperand": "dateTime",
+        "operator": "gteq",
+        "rightOperand": {
+          "@value": "2027-03-09T12:00:00Z",
+          "type": "xsd:dateTime"
+        }
+      }, {
+        "leftOperand": "dateTime",
+        "operator": "lteq",
+        "rightOperand": {
+          "@value": "2027-06-09T10:00:00Z",
+          "type": "xsd:dateTime"
+        }
+      }]
+    }]
+  }]
+}
+        </pre>
+      </section>
+
+      <section id="constraint-combining">
+        <h3>Combining Constraints</h3>
+
+        <p>
+          When multiple constraint objects are present, all of them MUST be satisfied for
+          access to be permitted. The following example restricts access to a specific client
+          application before a specific date:
+        </p>
+
+        <pre class="example" title="Combined constraints">
+{
+  "access": [{
+    "type": ["Agreement"],
+    "uid": "https://access.example/grant/1#policy",
+    "profile": "https://www.w3.org/TR/lws10-odrl-profile/",
+    "permission": [{
+      "action": ["read"],
+      "assigner": "https://id.example/owner",
+      "assignee": "https://id.example/agent",
+      "target": {
+        "type": "AssetCollection",
+        "source": "https://storage.example/root/projects/"
+      },
+      "constraint": [{
+        "leftOperand": "dateTime",
+        "operator": "lteq",
+        "rightOperand": {
+          "@value": "2027-06-09T10:00:00Z",
+          "type": "xsd:dateTime"
+        }
+      }, {
+        "leftOperand": "client",
+        "operator": "eq",
+        "rightOperand": "https://app.example/client-id"
+      }]
+    }]
+  }]
+}
+        </pre>
+      </section>
+    </section>
+
+    <section id="odrl-refinement">
+      <h2>Refinements</h2>
+
+      <p>
+        The <code>refinement</code> property of an <a href="#target-collection">asset collection</a>
+        narrows the members of the collection to which a permission applies. This property uses
+        the ODRL
+        <a href="https://www.w3.org/TR/odrl-model/#constraint-asset">Asset Collection refinement</a>
+        model.
+      </p>
+
+      <p>
+        The value of the <code>refinement</code> property, if present, MUST be a collection of
+        one or more refinement objects. Each refinement object has the same structure as a
+        <a href="#odrl-constraint">constraint</a> object, with <code>leftOperand</code>,
+        <code>operator</code>, and <code>rightOperand</code> properties, and its
+        <code>rightOperand</code> value is expressed in the same way.
+      </p>
+
+      <p>
+        Each refinement is evaluated against each member of the asset collection, including the
+        container itself. A member is subject to the permission only if it satisfies all of the
+        refinements. For the <code>create</code> action, refinements are evaluated against the
+        resource being created, using the content and metadata supplied in the request that
+        creates it.
+      </p>
+
+      <p>
+        A server advertising support for this profile MUST support the following
+        <code>leftOperand</code> values in refinements:
+      </p>
+
+      <ul>
+        <li>
+          <code>format</code> &mdash; representing the media type of a <a>Storage Resource</a>
+        </li>
+        <li>
+          <code>type</code> &mdash; representing the type URLs expressed in the HTTP
+          <code>Link</code> headers of a <a>Storage Resource</a>
+        </li>
+      </ul>
+
+      <p>
+        The <code>refinement</code> property is OPTIONAL.
+      </p>
+
+      <section id="refinement-format">
+        <h3>Format Refinements</h3>
+
+        <p>
+          The following example uses a <code>leftOperand</code> value of <code>format</code> to
+          limit access to resources with specific media types. When the <code>eq</code> operator
+          is used, the <code>rightOperand</code> value is a string identifying an
+          <a href="https://www.iana.org/assignments/media-types/">IANA media type</a>. When
+          the <code>isAnyOf</code> operator is used, the <code>rightOperand</code> value
+          is an array of such strings, and the refinement is satisfied if the resource's
+          media type matches any of the listed values:
+        </p>
+
+        <pre class="example" title="Format refinement">
+{
+  "access": [{
+    "permission": [{
+      "target": {
+        "type": "AssetCollection",
+        "source": "https://storage.example/root/photos/",
+        "refinement": [{
+          "leftOperand": "format",
+          "operator": "isAnyOf",
+          "rightOperand": [
+            "image/jpeg",
+            "image/png"
+          ]
+        }]
+      }
+    }]
+  }]
+}
+        </pre>
+      </section>
+
+      <section id="refinement-type">
+        <h3>Resource Type Refinements</h3>
+
+        <p>
+          All <a>Storage Resources</a> will include link headers indicating type values:
+        </p>
+
+        <pre class="example" title="Link headers with type values">
+Link: &lt;https://www.w3.org/ns/lws#DataResource&gt;; rel="type"
+Link: &lt;https://type.example/Playlist&gt;; rel="type"
+        </pre>
+
+        <p>
+          The following example uses a <code>leftOperand</code> value of <code>type</code> to
+          limit access based on the resource types advertised in HTTP <code>Link</code> headers.
+          When the <code>eq</code> operator is used, the <code>rightOperand</code> value
+          is a node object whose <code>id</code> is a URI identifying a resource type. When the
+          <code>isAnyOf</code> operator is used, the <code>rightOperand</code> value is an array
+          of such node objects, and the refinement is satisfied if any of the resource's types
+          matches any of the listed values:
+        </p>
+
+        <pre class="example" title="Resource type refinement">
+{
+  "access": [{
+    "permission": [{
+      "target": {
+        "type": "AssetCollection",
+        "source": "https://storage.example/root/music/",
+        "refinement": [{
+          "leftOperand": "type",
+          "operator": "isAnyOf",
+          "rightOperand": [
+            { "id": "https://type.example/Playlist" },
+            { "id": "https://type.example/Song" }
+          ]
+        }]
+      }
+    }]
+  }]
+}
+        </pre>
+      </section>
+    </section>
+
+    <section id="jsonld-context">
+      <h2>JSON-LD Context</h2>
+
+      <p>
+        This profile defines a JSON-LD context, identified by the URL
+        <code>https://www.w3.org/ns/lws/odrl/v1</code>, which maps the terms used in policies to
+        their ODRL and LWS IRIs.
+      </p>
+
+      <p>
+        An <a>access request</a> or <a>access grant</a> whose <code>access</code> policies use this
+        profile MUST include an <code>@context</code> property whose value includes both
+        <code>https://www.w3.org/ns/lws/v1</code> and
+        <code>https://www.w3.org/ns/lws/odrl/v1</code>.
+      </p>
+
+      <pre class="example" title="JSON-LD @context for documents using this profile">
+{
+  "@context": [
+    "https://www.w3.org/ns/lws/v1",
+    "https://www.w3.org/ns/lws/odrl/v1"
+  ]
+}
+      </pre>
+
+      <p>
+        The SHA2-256 digest of the document resolved from that URL is included in the table below:
+      </p>
+
+      <table class="simple">
+        <thead>
+          <tr>
+            <th>Context URL and Hash</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>URL:</strong> <code>https://www.w3.org/ns/lws/odrl/v1</code></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>SHA2-256 Digest:</strong>
+              <span class="TODO">include the JSON-LD context digest once the context document is
+              finalized</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        The digest can be verified with a command such as:
+        <code>curl -sL -H "Accept: application/ld+json" https://www.w3.org/ns/lws/odrl/v1 | openssl dgst -sha256</code>
+      </p>
+
+      <div class="note">
+        Production systems are advised not to fetch remote JSON-LD context documents at runtime.
+        Bundling or caching contexts locally eliminates a runtime dependency on external
+        infrastructure, reduces latency, and prevents context manipulation attacks.
+      </div>
+    </section>
+
+    <section id="profile-terms">
+      <h2>Profile Terms</h2>
+
+      <p>
+        In accordance with the ODRL
+        <a href="https://www.w3.org/TR/odrl-model/#profile-mechanism">profile mechanism</a>, this
+        profile declares the following terms, which are not defined by the
+        [[!ODRL-VOCAB|ODRL Vocabulary]], along with their ODRL types. The <code>create</code>
+        and <code>client</code> terms are defined in the
+        <a href="https://www.w3.org/ns/lws">LWS Vocabulary</a>.
+      </p>
+
+      <table class="simple">
+        <thead>
+          <tr>
+            <th>Term</th>
+            <th>IRI</th>
+            <th>ODRL Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>create</code></td>
+            <td><code>https://www.w3.org/ns/lws#create</code></td>
+            <td><code>odrl:Action</code>, <code>skos:Concept</code>, <code>odrl:includedIn odrl:use</code></td>
+          </tr>
+          <tr>
+            <td><code>client</code></td>
+            <td><code>https://www.w3.org/ns/lws#client</code></td>
+            <td><code>odrl:LeftOperand</code>, <code>skos:Concept</code></td>
+          </tr>
+          <tr>
+            <td><code>type</code></td>
+            <td><code>http://purl.org/dc/terms/type</code></td>
+            <td><code>odrl:LeftOperand</code>, <code>skos:Concept</code></td>
+          </tr>
+          <tr>
+            <td><code>format</code></td>
+            <td><code>http://purl.org/dc/terms/format</code></td>
+            <td><code>odrl:LeftOperand</code>, <code>skos:Concept</code></td>
+          </tr>
+          <tr>
+            <td>&mdash;</td>
+            <td><code>http://xmlns.com/foaf/0.1/Agent</code></td>
+            <td><code>odrl:PartyCollection</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        This profile also uses the following terms defined by the [[!ODRL-VOCAB|ODRL Vocabulary]]:
+      </p>
+
+      <table class="simple">
+        <thead>
+          <tr>
+            <th>Term</th>
+            <th>ODRL Type</th>
+            <th>ODRL Vocabulary Section</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Agreement</code></td>
+            <td>Policy subclass</td>
+            <td>Core Vocabulary</td>
+          </tr>
+          <tr>
+            <td><code>Request</code></td>
+            <td>Policy subclass</td>
+            <td>Common Vocabulary</td>
+          </tr>
+          <tr>
+            <td><code>AssetCollection</code></td>
+            <td>Asset subclass</td>
+            <td>Core Vocabulary</td>
+          </tr>
+          <tr>
+            <td><code>source</code>, <code>refinement</code></td>
+            <td>Property</td>
+            <td>Core Vocabulary</td>
+          </tr>
+          <tr>
+            <td><code>read</code>, <code>modify</code>, <code>delete</code></td>
+            <td><code>odrl:Action</code></td>
+            <td>Common Vocabulary</td>
+          </tr>
+          <tr>
+            <td><code>purpose</code>, <code>dateTime</code></td>
+            <td><code>odrl:LeftOperand</code></td>
+            <td>Common Vocabulary</td>
+          </tr>
+          <tr>
+            <td>
+              <code>eq</code>, <code>neq</code>, <code>lt</code>, <code>gt</code>, <code>lteq</code>,
+              <code>gteq</code>, <code>isAnyOf</code>, <code>isAllOf</code>, <code>isNoneOf</code>
+            </td>
+            <td><code>odrl:Operator</code></td>
+            <td>Core Vocabulary</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="security-considerations" class="informative">
+      <h2>Security Considerations</h2>
+
+      <ul>
+        <li>
+          When an agent creates an <a>access request</a>, the server is encouraged to verify
+          that the <code>assignee</code> value in the request is associated with the
+          authenticated identity of the requesting agent.
+        </li>
+      </ul>
+    </section>
+
+    <section id="privacy-considerations" class="informative">
+      <h2>Privacy Considerations</h2>
+
+      <ul>
+        <li>
+          When an <a>access grant</a> includes a client constraint, it is advisable for a
+          server to filter that grant from responses to requests made by other clients. For
+          example, if an agent is granted access to a resource only when using a specific
+          client, that grant would not be visible when the agent uses a different client.
+        </li>
+      </ul>
+    </section>
+  </body>
+</html>

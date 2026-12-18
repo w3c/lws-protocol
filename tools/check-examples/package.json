@@ -6,8 +6,8 @@
     "check": "node check-examples.js"
   },
   "dependencies": {
-    "jsonld": "^8.3.3",
-    "n3": "^1.26.0",
+    "jsonld": "^9.0.0",
+    "n3": "^2.13.12",
     "rdf-isomorphic": "^2.0.1"
   }
 }
