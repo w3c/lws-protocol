@@ -8,6 +8,6 @@
   "dependencies": {
     "jsonld": "^9.0.0",
     "n3": "^2.13.12",
-    "rdf-isomorphic": "^2.0.1"
+    "rdf-isomorphic": "^2.0.2"
   }
 }
