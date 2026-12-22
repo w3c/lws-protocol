@@ -233,46 +233,15 @@
       <p>
         Different LWS server instances each maintain their own hierarchy of linked resources. An agent might use the same identification to navigate across servers, with access to each server's resources determined by the permissions granted by that server's resource managers. It is not guaranteed that every LWS server instance will support every possible agent identifier; any given LWS server instance might require that an agent identify itself via a particular identity provider, to gain access to resources managed by that server instance.
       </p>
-      
-      <section id="resource-access">
-        <h2>Resource Access</h2>
-        <p>
-          The LWS Protocol defines standard interactions by which some party can make some resources available to some <a>agents</a>.
-        </p>
-
-        <ul>
-          <li><dfn>served resource</dfn> - (<span class="TODO">available resource? published resource?</span>) (<span class="TODO"><a href="https://github.com/w3c/lws-ucs/issues/160">not defined in UCS</a></span>) A network-accessible entity exposed by a service for interaction, retrieval, or manipulation using the protocol defined in this document.</li>
-          <li><dfn>requesting agent</dfn> - (<span class="TODO"><a href="https://w3c.github.io/lws-ucs/spec/#dfn-entity">entity</a> in UCS</span>) An entity (e.g., client, user, or process) that initiates a request to interact with a <a>served resource</a>.</li>
-        </ul>
-
-        <p>
-        </p>
-      </section>
-      
-      <section id="security-privacy">
-        <h2>Security and Privacy</h2>
-        <p>
-          A <a>resource manager</a> may keep a <a>served resource</a> private, may make it publicly available to anyone, or may limit its visibility to a constrained set of <a>requesting agents</a>.
-        </p>
-
-        <ul>
-          <li><dfn>authentication</dfn> - the process of verifying the identity of an <a>agent</a> executing a request.</li>
-          <li><dfn>authorization</dfn> - the process of determining whether an <a>agent</a> has permission to access a specific resource or perform one of a set of <a>operations</a>.</li>
-          <li><dfn>resource manager</dfn> - (<a href="https://w3c.github.io/lws-ucs/spec/#dfn-controller">controller</a> in UCS) An <a>agent</a> that has permission to control access to a <a>served resource</a>.</li>
-        </ul>
-
-        <p>
-        </p>
-      </section>
 
       <section id="conformance">
         <!-- Respec automagically adds the heading. -->
         <p>
-          An <dfn>LWS Server</dfn> is an HTTP server [[!rfc9112]] that complies with all of the relevant "MUST" statements in this specification. Specifically, the relevant normative "MUST" statements in <a href="#operations"></a> and <a href="#authentication-authorization"></a> of this document MUST be respected.
+          An <dfn>LWS Server</dfn> is an HTTP server [[!rfc9112]] that complies with all of the relevant "MUST" statements in this specification. 
         </p>
 
         <p>
-          An <dfn>LWS Client</dfn> is an HTTP client [[!rfc9112]] that complies with all of the relevant "MUST" statements in this specification. Specifically, the relevant normative "MUST" statements in <a href="#operations"></a> and <a href="#authentication-authorization"></a> of this document MUST be respected.
+          An <dfn>LWS Client</dfn> is an HTTP client [[!rfc9112]] that complies with all of the relevant "MUST" statements in this specification. 
         </p>
       </section>
 
@@ -287,7 +256,6 @@
               alt="An agent, identified by a controlled identifier, makes requests through an LWS client. The client authenticates with an identity provider, requests an access token from the authorization server, and sends requests to the storage. The storage and the authorization server form the LWS server. The authorization server validates credentials with the identity provider, and verifies the identity provider through the controlled identifier."/>
           <figcaption>The components of an LWS server, its storage and authorization server, and how they interact with an LWS client, an identity provider, a controlled identifier, and an agent.</figcaption>
         </figure>
-
       </section>
 
     </section>
@@ -298,6 +266,8 @@
       </p>
       <ul>
         <li><dfn data-lt="agents">agent</dfn> &mdash; a person, social entity, or software identified by a URI.</li>
+        <li><dfn data-lt="authentication">authentication</dfn> &mdash; the process of verifying the identity of an <a>agent</a>.</li>
+        <li><dfn data-lt="authorization">authorization</dfn> &mdash; the process of determining whether an <a>agent</a> has permission to access a specific resource.</li>
         <li><dfn>auxiliary resource</dfn> &mdash; a <a>Storage Resource</a> that plays a particular role with respect to a <a>Storage Resource</a>, called its <dfn>primary resource</dfn>,
         and whose lifetime is bound to the primary resource.
         This specification defines <a>linkset resource</a> and <a>description resource</a> as types of auxiliary resources,
@@ -329,8 +299,8 @@
 
       <div class="issue atrisk" title="Section may be removed">
       <p>
-        This specification defines <a>operations</a> on <a>served resources</a>, the resulting change of state, and a <a>response</a> intended to give the <a>requesting agent</a> requested information or inform them of the outcome of the <a>operation</a>.
-        An <dfn>operation</dfn> is any of the following actions that can be performed on a <a>served resource</a>:
+        This specification defines <a>operations</a> on <a>Storage Resources</a>, the resulting change of state, and a <a>response</a> intended to give the requesting <a>agent</a> requested information or inform them of the outcome of the <a>operation</a>.
+        An <dfn>operation</dfn> is any of the following actions that can be performed on a <a>Storage Resource</a>:
       </p>
       <ul>
         <li><dfn data-lt="creation">create resource</dfn> - </li>
@@ -343,7 +313,7 @@
         The following section will describe the semantics and <dfn>responses</dfn> of these operations but the following <dfn>core responses</dfn> apply to any operation:
       </p>
       <ul>
-        <li><dfn>success</dfn> - the operation is believed to have completed. This may be accompanied by a <dfn>resource representation</dfn> conveying the contents of a <a>served resource</a>. A <a>success</a> response is not defined for the <a>create resource</a> operation. See instead <a href="#dfn-created">created</a>.</li>
+        <li><dfn>success</dfn> - the operation is believed to have completed. This may be accompanied by a <dfn>resource representation</dfn> conveying the contents of a <a>Storage Resource</a>. A <a>success</a> response is not defined for the <a>create resource</a> operation. See instead <a href="#dfn-created">created</a>.</li>
         <li><dfn>not permitted</dfn></li>
         <li><dfn>unknown requester</dfn></li>
         <li><dfn>unknown error</dfn> - reserved for error conditions that arise that are not anticipated by the specification</li>

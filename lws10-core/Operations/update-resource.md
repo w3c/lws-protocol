@@ -1,10 +1,10 @@
-Modifies the state of an existing [served resource] via full replacement or a partial patch.
+Modifies the state of an existing <a>Storage Resource</a> via full replacement or a partial patch.
 
 * **Inputs**: Target identifier, new content, and optional concurrency constraints.
 * **Behavior**: The server applies the changes atomically. If concurrency constraints are provided, the update is rejected if the resource has been modified since it was last read by the requester.
 * **Outcome**: Confirmation of the update or a notification of conflict.
 
-The [update resource](#dfn-update-resource) modifies the contents of an existing [served resource](#dfn-served-resource) by a PUT request (to replace the entire resource) or a PATCH request (to apply a partial modification). The client must have write access to the resource's URL to perform these operations.
+The [update resource](#dfn-update-resource) modifies the contents of an existing <a>Storage Resource</a> by a PUT request (to replace the entire resource) or a PATCH request (to apply a partial modification). The client must have write access to the resource's URL to perform these operations.
 Note: This section describes updating a resource's primary content. To update its metadata, see Section [](#metadata).
 LWS servers MUST handle PUT and PATCH requests on resource URIs as modifications to the resource content only, with no default impact on the associated <a>linkset resource</a>. To optionally update both content and metadata in a single atomic operation, clients MAY include `Link` headers in the PUT/PATCH request to the resource URI and specify the preference `'Prefer: set-linkset'` (as defined in [[RFC7240]]). In this case, the server MUST interpret the provided `Link` headers as a replacement (for PUT) or partial update (for PATCH) to the linkset, in addition to applying the content changes. This behavior is OPTIONAL for servers but, if supported, MUST be invoked explicitly via the `Prefer` header to prevent unintentional metadata overwrites. Servers that do not support combined updates MUST ignore the preference or respond with `501 Not Implemented`.
 
