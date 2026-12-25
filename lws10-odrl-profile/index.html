@@ -560,7 +560,8 @@
           is used, the <code>rightOperand</code> value is a node object whose <code>id</code>
           is a URI identifying a purpose. When the <code>isAnyOf</code> operator is used, the
           <code>rightOperand</code> value is an array of such node objects, and the constraint is
-          satisfied if the stated purpose matches any of the listed values:
+          satisfied if the <a href="#stated-purpose">stated purpose</a> matches any of the listed
+          values:
         </p>
 
         <pre class="example" title="Purpose constraint">
@@ -579,6 +580,55 @@
   }]
 }
         </pre>
+
+        <section id="stated-purpose">
+          <h4>Stating a Purpose</h4>
+
+          <p>
+            The <dfn>stated purpose</dfn> of an operation is the purpose that the client declared
+            when it obtained the access token used for that operation. A client states a purpose by
+            including, in the <code>authorization_details</code> parameter [[!RFC9396]] of its token
+            request, an object with the following fields:
+          </p>
+
+          <ul>
+            <li>
+              <code>type</code> &mdash; REQUIRED. The value MUST be
+              <code>https://www.w3.org/TR/lws10-odrl-profile/</code>.
+            </li>
+            <li>
+              <code>purpose</code> &mdash; REQUIRED. A string containing a single URI that identifies
+              the purpose.
+            </li>
+          </ul>
+
+          <pre class="example" title="Authorization details stating a purpose">
+[{
+  "type": "https://www.w3.org/TR/lws10-odrl-profile/",
+  "purpose": "https://purpose.example/research"
+}]
+          </pre>
+
+          <p>
+            A token request MUST NOT contain more than one authorization details object of this type.
+            An authorization server that supports this profile MUST include this <code>type</code>
+            value in its <code>authorization_details_types_supported</code> metadata, and MUST
+            convey the stated purpose to the resource server. When the access token is a JWT, the
+            stated purpose is conveyed in the <code>authorization_details</code> claim, as described
+            in [[!RFC9396]].
+          </p>
+
+          <p>
+            Purpose URIs are compared as strings. If no purpose was stated, a constraint whose
+            <code>leftOperand</code> is <code>purpose</code> MUST be evaluated as not satisfied.
+          </p>
+
+          <p class="note">
+            A stated purpose is an assertion made by the client. It can be recorded and compared with
+            a grant, but neither the authorization server nor the resource server can verify that data
+            is subsequently used only for that purpose.
+          </p>
+        </section>
       </section>
 
       <section id="constraint-client">
