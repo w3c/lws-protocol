@@ -1,0 +1,24 @@
+# Container manifest (PR 113, manifest-representation.md)
+
+Manifest {
+  "@context":"https://www.w3.org/ns/lws/v1"
+  id:URIREF
+  type:[CONTAINER_TYPE{2,}]
+  totalItems:COUNT
+  items:[Member*]
+}
+Member {
+  id:URIREF
+  type:("Resource"|memberTypes)
+  mediaType:STRING
+  size:COUNT?
+  modified:DATETIME?
+}
+memberTypes [CONTAINER_TYPE+]
+
+CONTAINER_TYPE : 'Resource' | 'Container' | URI ;
+COUNT    : [0-9]+ ;
+URI      : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;
+URIREF   : [^ ]+ ;
+STRING   : .* ;
+DATETIME : [0-9][0-9][0-9][0-9] '-' [0-9][0-9] '-' [0-9][0-9] 'T' [0-9][0-9] ':' [0-9][0-9] ':' [0-9][0-9] ('.' [0-9]+)? ('Z' | [+\u002D] [0-9][0-9] ':' [0-9][0-9]) ;

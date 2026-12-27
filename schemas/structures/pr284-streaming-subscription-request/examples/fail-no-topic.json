@@ -1,0 +1,6 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/lws/v1"
+  ],
+  "type": "HttpStreamingSubscription"
+}

@@ -1,0 +1,15 @@
+{
+  "@context": "https://www.w3.org/ns/lws/v1",
+  "type": "ContainerPage",
+  "totalItems": 2,
+  "items": [
+    {
+      "type": "Container",
+      "id": "https://example.org/data/people/"
+    },
+    {
+      "type": "Container",
+      "id": "https://example.org/data/contacts/"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+# LWS access grant (lws10-access Data Model; policies from lws10-odrl-profile)
+@prefix : <https://w3c.github.io/lws-protocol/schemas/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lws: <https://www.w3.org/ns/lws#> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+:AccessGrant a sh:NodeShape ;
+  sh:targetClass lws:AccessGrant ;
+  sh:targetSubjectsOf lws:access ;
+  sh:property
+    [ sh:path rdf:type ; sh:hasValue lws:AccessGrant ],
+    [ sh:path lws:storage ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
+    [ sh:path ldp:inbox ; sh:nodeKind sh:IRI ; sh:maxCount 1 ],
+    [ sh:path lws:access ; sh:node :AgreementPolicy ; sh:minCount 1 ] .
+
+:AgreementPolicy a sh:NodeShape ;
+  sh:nodeKind sh:IRI ;
+  sh:property
+    [ sh:path rdf:type ; sh:hasValue odrl:Agreement ],
+    [ sh:path odrl:profile ; sh:hasValue <https://www.w3.org/TR/lws10-odrl-profile/> ; sh:maxCount 1 ],
+    [ sh:path odrl:permission ; sh:node :Permission ; sh:minCount 1 ] .
+
+:Permission a sh:NodeShape ;
+  sh:property
+    [ sh:path odrl:action ; sh:in ( odrl:read odrl:modify odrl:delete lws:create ) ; sh:minCount 1 ],
+    [ sh:path odrl:assigner ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
+    [ sh:path odrl:assignee ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
+    [ sh:path odrl:target ; sh:minCount 1 ;
+      sh:or ( [ sh:nodeKind sh:IRI ] [ sh:node :AssetCollection ] ) ],
+    [ sh:path odrl:constraint ; sh:node :Constraint ] .
+
+:AssetCollection a sh:NodeShape ;
+  sh:property
+    [ sh:path rdf:type ; sh:hasValue odrl:AssetCollection ],
+    [ sh:path odrl:source ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
+    [ sh:path odrl:refinement ; sh:node :Constraint ] .
+
+# The ODRL context maps operands and operators it does not know to
+# lws:INVALID_VALUE:…, which these lists exclude.
+:Constraint a sh:NodeShape ;
+  sh:property
+    [ sh:path odrl:leftOperand ; sh:minCount 1 ; sh:maxCount 1 ;
+      sh:in ( lws:client odrl:purpose odrl:dateTime dcterms:format dcterms:type ) ],
+    [ sh:path odrl:operator ; sh:minCount 1 ; sh:maxCount 1 ;
+      sh:in ( odrl:eq odrl:neq odrl:lt odrl:gt odrl:lteq odrl:gteq
+              odrl:isAnyOf odrl:isAllOf odrl:isNoneOf ) ],
+    [ sh:path odrl:rightOperand ; sh:nodeKind sh:IRIOrLiteral ; sh:minCount 1 ] ;
+  sh:or (
+    [ sh:not [ sh:property [ sh:path odrl:leftOperand ; sh:hasValue odrl:dateTime ] ] ]
+    [ sh:property [ sh:path odrl:rightOperand ; sh:datatype xsd:dateTime ; sh:maxCount 1 ] ]
+  ) .

@@ -1,0 +1,9 @@
+{
+  "type": [
+    [
+      "https://schema.org/Person",
+      "http://xmlns.com/foaf/0.1/Person"
+    ],
+    "https://www.w3.org/ns/lws#DataResource"
+  ]
+}

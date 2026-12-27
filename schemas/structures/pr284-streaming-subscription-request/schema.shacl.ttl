@@ -1,0 +1,13 @@
+# HTTP streaming subscription request (PR 284, lws10-notifications-http-streaming)
+@prefix : <https://w3c.github.io/lws-protocol/schemas/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lws: <https://www.w3.org/ns/lws#> .
+
+:HttpStreamingSubscriptionRequest a sh:NodeShape ;
+  sh:targetClass lws:HttpStreamingSubscription ;
+  sh:targetSubjectsOf lws:topic ;
+  sh:property
+    [ sh:path rdf:type ; sh:hasValue lws:HttpStreamingSubscription ],
+    [ sh:path lws:topic ; sh:nodeKind sh:IRI ; sh:minCount 1 ] .

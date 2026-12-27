@@ -1,0 +1,15 @@
+# Access token response (lws10-oauth, Token Exchange Response; RFC 6749 section 5.1)
+
+TokenResponse {
+  access_token:TOKEN
+  token_type:STRING
+  expires_in:SECONDS?
+  scope:STRING?
+  refresh_token:STRING?
+  issued_token_type:URI?    # REQUIRED by RFC 8693 section 2.2.1
+}
+
+TOKEN    : .+ ;
+SECONDS  : [0-9]+ ;
+URI      : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;
+STRING   : .* ;

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Access token response",
+  "description": "lws10-oauth, Token Exchange Response: RFC 6749 section 5.1.",
+  "type": "object",
+  "required": ["access_token", "token_type"],
+  "properties": {
+    "access_token": { "type": "string", "minLength": 1 },
+    "token_type": { "type": "string" },
+    "expires_in": { "type": "integer", "minimum": 0 },
+    "scope": { "type": "string" },
+    "refresh_token": { "type": "string" },
+    "issued_token_type": {
+      "description": "REQUIRED by RFC 8693 section 2.2.1, but missing from the example in lws10-oauth.",
+      "type": "string",
+      "format": "uri"
+    }
+  }
+}

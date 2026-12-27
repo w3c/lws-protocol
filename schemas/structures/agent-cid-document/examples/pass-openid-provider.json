@@ -1,0 +1,12 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/cid/v1"
+  ],
+  "id": "https://id.example/end-user",
+  "service": [
+    {
+      "type": "https://www.w3.org/ns/lws#OpenIdProvider",
+      "serviceEndpoint": "https://openid.example"
+    }
+  ]
+}

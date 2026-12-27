@@ -1,0 +1,19 @@
+# LWS access token claims (lws10-oauth; RFC 9068)
+# Other registered claims have to be added by name: JSG objects are closed.
+
+Claims {
+  sub:URI
+  iss:URI
+  client_id:URI
+  aud:(STRING|audiences)
+  exp:TIME
+  iat:TIME
+  nbf:TIME?
+  jti:STRING
+  scope:STRING?
+}
+audiences [STRING+]
+
+TIME     : [0-9]+ ('.' [0-9]+)? ;
+URI      : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;
+STRING   : .* ;

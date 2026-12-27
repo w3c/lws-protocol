@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LWS type search filter",
+  "description": "lws10-index, application/lws-query+json: a conjunction (outer array) of disjunctions (nested arrays) per link relation. Plain JSON, not JSON-LD.",
+  "type": "object",
+  "patternProperties": {
+    "^@": { "description": "Ignored: neither a constraint nor a relation key." },
+    "^[^@]": { "$ref": "#/$defs/conjunction" }
+  },
+  "$defs": {
+    "conjunction": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          { "$ref": "#/$defs/iri" },
+          { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/iri" } }
+        ]
+      }
+    },
+    "iri": { "type": "string", "format": "iri" }
+  }
+}

@@ -1,0 +1,17 @@
+# JOSE header of an LWS token (lws10-oauth, lws10-authn-*)
+# JSG has no negation, so instead of excluding "none" this lists the algorithms
+# registered for signatures.
+
+Header {
+  alg:ALG
+  typ:STRING?
+  kid:STRING?
+  kty:STRING?   # kty and crv are JWK members, but the specs' examples have them
+  crv:STRING?
+  cty:STRING?
+  jku:STRING?
+  x5t:STRING?
+}
+
+ALG    : ('ES' | 'RS' | 'PS' | 'HS') ('256' | '384' | '512') | 'ES256K' | 'EdDSA' | 'Ed25519' | 'Ed448' ;
+STRING : .* ;

@@ -1,0 +1,18 @@
+# Webhook subscription request (lws10-core, Subscription Request;
+# lws10-notifications-webhook, Creating a Webhook Subscription)
+PREFIX lws:    <https://www.w3.org/ns/lws#>
+PREFIX ldp:    <http://www.w3.org/ns/ldp#>
+PREFIX schema: <http://schema.org/>
+PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
+
+start = @<#WebhookSubscription>
+
+<#WebhookSubscription> {
+  a [ lws:WebhookSubscription ] ;
+  lws:topic IRI + ;
+  # REQUIRED in JSON, but the LWS context scopes "inbox" to AccessGrant and
+  # AccessRequest, so JSON-LD processing drops it here. Remove the "?" once
+  # vocabulary.yml adds WebhookSubscription to the scope of ldp:inbox.
+  ldp:inbox IRI ? ;
+  schema:expires xsd:dateTime ?
+}

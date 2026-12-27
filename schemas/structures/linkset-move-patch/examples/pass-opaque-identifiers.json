@@ -1,0 +1,7 @@
+[
+  {
+    "op": "replace",
+    "path": "/linkset/0/up/0/href",
+    "value": "https://storage.example/c2a71f60"
+  }
+]

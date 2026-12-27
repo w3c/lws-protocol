@@ -1,0 +1,28 @@
+{
+  "@context": "https://www.w3.org/ns/lws/v1",
+  "type": "ContainerPage",
+  "totalItems": 27,
+  "items": [
+    {
+      "type": [
+        "DataResource",
+        "https://schema.org/Person"
+      ],
+      "id": "https://example.org/data/person-4872"
+    },
+    {
+      "type": [
+        "DataResource",
+        "https://schema.org/Person"
+      ],
+      "id": "https://example.org/data/person-4873"
+    },
+    {
+      "type": [
+        "DataResource",
+        "https://schema.org/Person"
+      ],
+      "id": "https://example.org/data/person-5882"
+    }
+  ]
+}

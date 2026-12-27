@@ -1,0 +1,7 @@
+{
+  "kid": "ec51c6b2",
+  "kty": "EC",
+  "alg": "ES256",
+  "crv": "P-256",
+  "typ": "at+jwt"
+}

@@ -1,0 +1,18 @@
+# Self-issued credential claims (lws10-authn-ssi-cid)
+# sub, iss and client_id also have to be equal, which JSG cannot express.
+
+Claims {
+  sub:URI
+  iss:URI
+  client_id:URI
+  aud:(STRING|audiences)?
+  exp:TIME
+  iat:TIME
+  nbf:TIME?
+  jti:STRING?
+}
+audiences [STRING+]
+
+TIME     : [0-9]+ ('.' [0-9]+)? ;
+URI      : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;
+STRING   : .* ;

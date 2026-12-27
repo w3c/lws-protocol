@@ -1,0 +1,5 @@
+# written by "npm run build" in tools/
+/structures/*/examples/*.ttl
+/manifests/
+/catalog.json
+/lib/

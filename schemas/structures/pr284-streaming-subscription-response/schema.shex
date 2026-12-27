@@ -1,0 +1,10 @@
+# HTTP streaming subscription response (PR 284, lws10-notifications-http-streaming)
+PREFIX lws: <https://www.w3.org/ns/lws#>
+
+start = @<#HttpStreamingSubscription>
+
+<#HttpStreamingSubscription> {
+  a [ lws:HttpStreamingSubscription ] ;
+  lws:subscription IRI ;
+  lws:outbox IRI
+}

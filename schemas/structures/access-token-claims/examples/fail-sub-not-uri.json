@@ -1,0 +1,9 @@
+{
+  "sub": "alice",
+  "iss": "https://authorization.example",
+  "client_id": "https://app.example/id",
+  "aud": "https://storage.example/storage_1",
+  "exp": 1735686300,
+  "iat": 1735686000,
+  "jti": "550e8400-e29b-41d4-a716-446655440000"
+}

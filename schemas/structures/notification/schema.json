@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LWS notification",
+  "description": "lws10-core, Notification Data Model: an envelope around one or more Activity Streams 2.0 activities.",
+  "type": "object",
+  "required": ["@context", "type", "storage", "activity"],
+  "properties": {
+    "@context": { "$ref": "#/$defs/lwsContext" },
+    "type": { "const": "Notification" },
+    "storage": { "type": "string", "format": "uri" },
+    "activity": {
+      "anyOf": [
+        { "$ref": "#/$defs/activity" },
+        { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/activity" } }
+      ]
+    }
+  },
+  "$defs": {
+    "lwsContext": {
+      "anyOf": [
+        { "const": "https://www.w3.org/ns/lws/v1" },
+        { "type": "array", "contains": { "const": "https://www.w3.org/ns/lws/v1" } }
+      ]
+    },
+    "activity": {
+      "type": "object",
+      "required": ["id", "type", "object", "published"],
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "object": {
+          "type": "object",
+          "required": ["id", "type"],
+          "properties": {
+            "id": { "type": "string", "format": "uri" },
+            "type": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          }
+        },
+        "published": { "type": "string", "format": "date-time" },
+        "actor": { "type": "string", "format": "uri" },
+        "target": { "type": "string", "format": "uri" },
+        "origin": { "type": "string", "format": "uri" }
+      }
+    }
+  }
+}

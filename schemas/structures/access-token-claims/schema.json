@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LWS access token claims",
+  "description": "lws10-oauth, Token Exchange Response: RFC 9068 JWT payload.",
+  "type": "object",
+  "required": ["sub", "iss", "client_id", "aud", "exp", "iat", "jti"],
+  "properties": {
+    "sub": { "type": "string", "format": "uri" },
+    "iss": { "type": "string", "format": "uri" },
+    "client_id": { "type": "string", "format": "uri" },
+    "aud": {
+      "anyOf": [
+        { "type": "string" },
+        { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      ]
+    },
+    "exp": { "type": "number" },
+    "iat": { "type": "number" },
+    "nbf": { "type": "number" },
+    "jti": { "type": "string" }
+  }
+}

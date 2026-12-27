@@ -1,0 +1,18 @@
+{
+  "linkset": [
+    {
+      "anchor": "/alice/archive/shoppinglist.txt",
+      "up": [
+        {
+          "href": "/alice/archive/"
+        }
+      ],
+      "linkset": [
+        {
+          "href": "/alice/archive/shoppinglist.txt.meta",
+          "type": "application/linkset+json"
+        }
+      ]
+    }
+  ]
+}

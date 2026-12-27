@@ -1,0 +1,17 @@
+# LWS ODRL profile description (lws10-odrl-profile/profile.jsonld)
+PREFIX odrl:    <http://www.w3.org/ns/odrl/2/>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+start = @<#Profile>
+
+<#Profile> IRI AND {
+  a [ skos:Collection ] ;
+  dcterms:title xsd:string ;
+  skos:member ( @<#Action> OR @<#LeftOperand> OR @<#PartyCollection> ) +
+}
+
+<#Action> IRI AND { a [ odrl:Action ] ; a [ skos:Concept ] ; odrl:includedIn IRI }
+<#LeftOperand> IRI AND { a [ odrl:LeftOperand ] ; a [ skos:Concept ] }
+<#PartyCollection> IRI AND { a [ odrl:PartyCollection ] }

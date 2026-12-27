@@ -1,0 +1,9 @@
+# LWS type search filter (lws10-index, application/lws-query+json)
+# A conjunction (outer array) of disjunctions (nested arrays) per relation.
+
+Filter { RELATION -> conjunction }
+conjunction [IRI|disjunction*]
+disjunction [IRI+]
+
+RELATION : [^@] .* ;
+IRI      : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;

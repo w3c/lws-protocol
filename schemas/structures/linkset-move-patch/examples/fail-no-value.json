@@ -1,0 +1,6 @@
+[
+  {
+    "op": "replace",
+    "path": "/linkset/0/up/0/href"
+  }
+]

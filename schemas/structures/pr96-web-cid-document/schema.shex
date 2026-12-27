@@ -1,0 +1,26 @@
+# Web-CID Agent Document (PR 96)
+PREFIX did: <https://www.w3.org/ns/did#>
+PREFIX sec: <https://w3id.org/security#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+start = @<#ControlledIdentifierDocument>
+
+<#ControlledIdentifierDocument> IRI AND {
+  sec:controller IRI * ;
+  sec:verificationMethod @<#VerificationMethod> * ;
+  sec:authenticationMethod ( @<#VerificationMethod> OR @<#Reference> ) * ;
+  did:service @<#Service> * ;
+  foaf:isPrimaryTopicOf @<#Document> ?
+}
+
+<#VerificationMethod> @<#JsonWebKey> OR @<#Multikey>
+<#JsonWebKey> IRI AND { a [ sec:JsonWebKey ] ; sec:controller IRI ; sec:publicKeyJwk rdf:JSON }
+<#Multikey> IRI AND { a [ sec:Multikey ] ; sec:controller IRI ; sec:publicKeyMultibase sec:multibase }
+
+# a verification method that this document names but does not describe
+<#Reference> IRI AND CLOSED { }
+
+<#Service> { a IRI + ; did:serviceEndpoint IRI }
+
+<#Document> IRI AND { sec:controller IRI * }

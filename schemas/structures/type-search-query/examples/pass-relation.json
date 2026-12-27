@@ -1,0 +1,8 @@
+{
+  "type": [
+    "https://schema.org/Person"
+  ],
+  "describedby": [
+    "https://shapes.example/PersonShape"
+  ]
+}

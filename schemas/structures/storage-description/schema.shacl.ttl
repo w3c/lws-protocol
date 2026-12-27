@@ -1,0 +1,62 @@
+# LWS storage description resource (lws10-core, Storage Description Resource)
+@prefix : <https://w3c.github.io/lws-protocol/schemas/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lws: <https://www.w3.org/ns/lws#> .
+@prefix did: <https://www.w3.org/ns/did#> .
+@prefix sec: <https://w3id.org/security#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+:Storage a sh:NodeShape ;
+  sh:targetClass lws:Storage ;
+  sh:targetSubjectsOf did:service ;
+  sh:nodeKind sh:IRI ;
+  sh:property
+    [ sh:path rdf:type ; sh:hasValue lws:Storage ],
+    [ sh:path lws:capability ; sh:node :Capability ],
+    [ sh:path did:service ; sh:node :Service ],
+    [ sh:path did:service ; sh:qualifiedValueShape :StorageRoot ; sh:qualifiedMinCount 1 ],
+    [ sh:path sec:verificationMethod ; sh:node :VerificationMethod ],
+    [ sh:path sec:authenticationMethod ; sh:nodeKind sh:IRI ] .
+
+:Capability a sh:NodeShape ;
+  sh:property
+    [ sh:path rdf:type ; sh:minCount 1 ; sh:nodeKind sh:IRI ],
+    [ sh:path dcterms:conformsTo ; sh:nodeKind sh:IRI ] .
+
+:MoveResource a sh:NodeShape ;
+  sh:targetClass lws:MoveResource ;
+  sh:property
+    # the context maps these to strings rather than to class IRIs
+    [ sh:path lws:appliesTo ; sh:datatype xsd:string ],
+    [ sh:path lws:preservesIdentifier ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+# The spec requires IRIs, but vocabulary.yml gives lws:properties a range of
+# xsd:boolean, so the context yields e.g. "http://…"^^xsd:boolean.
+:ExposedMetadata a sh:NodeShape ;
+  sh:targetClass lws:ExposedMetadata ;
+  sh:property [ sh:path lws:properties ; sh:minCount 1 ] .
+
+:Service a sh:NodeShape ;
+  sh:property
+    [ sh:path rdf:type ; sh:minCount 1 ; sh:nodeKind sh:IRI ],
+    [ sh:path did:serviceEndpoint ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
+    [ sh:path dcterms:conformsTo ; sh:nodeKind sh:IRI ] .
+
+:StorageRoot a sh:NodeShape ;
+  sh:property
+    [ sh:path rdf:type ; sh:hasValue lws:StorageRoot ],
+    [ sh:path dcterms:conformsTo ; sh:hasValue <https://www.w3.org/TR/lws10-core/> ] .
+
+:NotificationService a sh:NodeShape ;
+  sh:targetClass lws:NotificationService ;
+  sh:property [ sh:path lws:subscriptionType ; sh:datatype xsd:string ; sh:minCount 1 ] .
+
+:VerificationMethod a sh:NodeShape ;
+  sh:nodeKind sh:IRI ;
+  sh:property
+    [ sh:path rdf:type ; sh:minCount 1 ; sh:nodeKind sh:IRI ],
+    [ sh:path sec:controller ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
+    [ sh:path sec:publicKeyJwk ; sh:datatype rdf:JSON ; sh:maxCount 1 ],
+    [ sh:path sec:publicKeyMultibase ; sh:datatype sec:multibase ; sh:maxCount 1 ] .

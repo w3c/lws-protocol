@@ -1,0 +1,56 @@
+# LWS access grant (lws10-access Data Model; policies from lws10-odrl-profile)
+PREFIX lws:     <https://www.w3.org/ns/lws#>
+PREFIX ldp:     <http://www.w3.org/ns/ldp#>
+PREFIX odrl:    <http://www.w3.org/ns/odrl/2/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+start = @<#AccessGrant>
+
+<#AccessGrant> EXTRA a {
+  a [ lws:AccessGrant ] ;
+  lws:storage IRI ;
+  ldp:inbox IRI ? ;
+  lws:access @<#Policy> +
+}
+
+<#Policy> IRI AND EXTRA a {
+  a [ odrl:Agreement ] ;
+  odrl:profile [ <https://www.w3.org/TR/lws10-odrl-profile/> ] ;
+  odrl:permission @<#Permission> +
+}
+
+<#Permission> {
+  odrl:action [ odrl:read odrl:modify odrl:delete lws:create ] + ;
+  odrl:assigner IRI ;
+  odrl:assignee IRI ;
+  odrl:target ( IRI OR @<#AssetCollection> ) + ;
+  odrl:constraint @<#Constraint> *
+}
+
+<#AssetCollection> EXTRA a {
+  a [ odrl:AssetCollection ] ;
+  odrl:source IRI ;
+  odrl:refinement @<#Constraint> *
+}
+
+# The ODRL context maps operands and operators it does not know to
+# lws:INVALID_VALUE:…, which these value sets exclude.
+<#Constraint> @<#TemporalConstraint> OR @<#OtherConstraint>
+
+<#TemporalConstraint> {
+  odrl:leftOperand [ odrl:dateTime ] ;
+  odrl:operator @<#Operator> ;
+  odrl:rightOperand xsd:dateTime
+}
+
+<#OtherConstraint> {
+  odrl:leftOperand [ lws:client odrl:purpose dcterms:format dcterms:type ] ;
+  odrl:operator @<#Operator> ;
+  odrl:rightOperand ( IRI OR LITERAL ) +
+}
+
+<#Operator> [
+  odrl:eq odrl:neq odrl:lt odrl:gt odrl:lteq odrl:gteq
+  odrl:isAnyOf odrl:isAllOf odrl:isNoneOf
+]

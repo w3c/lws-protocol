@@ -1,0 +1,62 @@
+# LWS access grant (lws10-access Data Model; policies from lws10-odrl-profile)
+
+AccessGrant {
+  "@context":[URI{2,}]
+  id:URI?
+  type:("AccessGrant"|documentTypes)
+  storage:URI
+  inbox:URI?
+  access:[Policy+]
+}
+
+Policy {
+  type:("Agreement"|policyTypes)
+  uid:URI
+  profile:"https://www.w3.org/TR/lws10-odrl-profile/"
+  permission:[Permission+]
+}
+
+Permission {
+  action:[ACTION+]
+  assigner:URI
+  assignee:URI
+  target:(URI|AssetCollection|targets)
+  constraint:[TemporalConstraint|Constraint*]?
+}
+
+AssetCollection {
+  type:("AssetCollection"|collectionTypes)
+  source:URI
+  refinement:[TemporalConstraint|Constraint+]?
+}
+
+TemporalConstraint {
+  leftOperand:"dateTime"
+  operator:OPERATOR
+  rightOperand:DateTime
+}
+DateTime { "@value":DATETIME type:"xsd:dateTime" }
+
+Constraint {
+  leftOperand:LEFT_OPERAND
+  operator:OPERATOR
+  rightOperand:(STRING|Node|Value|operands)
+}
+Node  { id:URI }
+Value { "@value":STRING type:STRING }
+
+documentTypes   [DOCUMENT_TYPE+]
+policyTypes     [POLICY_TYPE+]
+collectionTypes [COLLECTION_TYPE+]
+targets         [URI|AssetCollection+]
+operands        [STRING|Node|Value+]
+
+DOCUMENT_TYPE   : 'AccessGrant' | URI ;
+POLICY_TYPE     : 'Agreement' | URI ;
+COLLECTION_TYPE : 'AssetCollection' | URI ;
+ACTION       : 'read' | 'modify' | 'create' | 'delete' ;
+LEFT_OPERAND : 'client' | 'purpose' | 'format' | 'type' ;
+OPERATOR     : 'eq' | 'neq' | 'lt' | 'gt' | 'lteq' | 'gteq' | 'isAnyOf' | 'isAllOf' | 'isNoneOf' ;
+URI      : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;
+STRING   : .* ;
+DATETIME : [0-9][0-9][0-9][0-9] '-' [0-9][0-9] '-' [0-9][0-9] 'T' [0-9][0-9] ':' [0-9][0-9] ':' [0-9][0-9] ('.' [0-9]+)? ('Z' | [+\u002D] [0-9][0-9] ':' [0-9][0-9]) ;

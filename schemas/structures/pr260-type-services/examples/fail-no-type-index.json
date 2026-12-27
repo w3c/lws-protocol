@@ -1,0 +1,70 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/cid/v1",
+    "https://www.w3.org/ns/lws/v1"
+  ],
+  "id": "https://storage.example/",
+  "type": "Storage",
+  "capability": [
+    {
+      "type": "https://feature.example/PatchSupport",
+      "format": {
+        "text/turtle": [
+          "application/sparql-update"
+        ],
+        "application/n-triples": [
+          "application/sparql-update"
+        ],
+        "application/linkset+json": [
+          "application/json-patch+json",
+          "application/merge-patch+json"
+        ]
+      }
+    },
+    {
+      "type": "https://feature.example/ResumableUploads"
+    },
+    {
+      "type": "https://feature.example/ContentNegotiation",
+      "source": "application/ld+json",
+      "target": [
+        "text/turtle",
+        "application/n-triples"
+      ]
+    },
+    {
+      "type": "https://feature.example/ContentNegotiation",
+      "source": "image/jpeg",
+      "target": [
+        "image/png"
+      ]
+    }
+  ],
+  "service": [
+    {
+      "type": "StorageRoot",
+      "serviceEndpoint": "https://storage.example/root/",
+      "conformsTo": [
+        "https://www.w3.org/TR/lws10-core/"
+      ]
+    },
+    {
+      "type": "NotificationService",
+      "serviceEndpoint": "https://storage.example/notification/api",
+      "subscriptionType": [
+        "WebhookSubscription"
+      ],
+      "conformsTo": [
+        "https://www.w3.org/TR/lws10-notifications-webhook/"
+      ]
+    },
+    {
+      "type": "TypeSearchService",
+      "serviceEndpoint": "https://storage.example/types/search"
+    },
+    {
+      "type": "DataSharingService",
+      "serviceEndpoint": "https://storage.example/sharing/api"
+    }
+  ]
+}

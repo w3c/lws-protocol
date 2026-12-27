@@ -1,0 +1,32 @@
+# LWS notification (lws10-core, Notification Data Model)
+@prefix : <https://w3c.github.io/lws-protocol/schemas/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lws: <https://www.w3.org/ns/lws#> .
+@prefix as: <https://www.w3.org/ns/activitystreams#> .
+
+:Notification a sh:NodeShape ;
+  sh:targetClass lws:Notification ;
+  sh:targetSubjectsOf lws:activity ;
+  sh:property
+    [ sh:path rdf:type ; sh:hasValue lws:Notification ],
+    [ sh:path lws:storage ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
+    [ sh:path lws:activity ; sh:node :Activity ; sh:minCount 1 ] .
+
+# The activity's id is any string in JSON; read as JSON-LD it is an IRI
+# reference, resolved against wherever the notification was delivered.
+:Activity a sh:NodeShape ;
+  sh:nodeKind sh:IRI ;
+  sh:property
+    [ sh:path rdf:type ; sh:qualifiedMinCount 1 ;
+      sh:qualifiedValueShape [ sh:pattern "^https://www\\.w3\\.org/ns/activitystreams#" ] ],
+    [ sh:path as:object ; sh:node :Object ; sh:minCount 1 ; sh:maxCount 1 ],
+    [ sh:path as:published ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ],
+    [ sh:path as:actor ; sh:nodeKind sh:IRI ; sh:maxCount 1 ],
+    [ sh:path as:target ; sh:nodeKind sh:IRI ; sh:maxCount 1 ],
+    [ sh:path as:origin ; sh:nodeKind sh:IRI ; sh:maxCount 1 ] .
+
+:Object a sh:NodeShape ;
+  sh:nodeKind sh:IRI ;
+  sh:property [ sh:path rdf:type ; sh:nodeKind sh:IRI ; sh:minCount 1 ] .

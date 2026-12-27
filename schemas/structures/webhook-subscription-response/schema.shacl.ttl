@@ -1,0 +1,14 @@
+# Webhook subscription response (lws10-core, Subscription Response;
+# lws10-notifications-webhook, Creating a Webhook Subscription)
+@prefix : <https://w3c.github.io/lws-protocol/schemas/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lws: <https://www.w3.org/ns/lws#> .
+@prefix schema: <http://schema.org/> .
+
+:WebhookSubscriptionResponse a sh:NodeShape ;
+  sh:targetClass lws:WebhookSubscription ;
+  sh:property
+    [ sh:path lws:subscription ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
+    [ sh:path schema:expires ; sh:datatype xsd:dateTime ; sh:maxCount 1 ] .

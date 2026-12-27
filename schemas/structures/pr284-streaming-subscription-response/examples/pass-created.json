@@ -1,0 +1,8 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/lws/v1"
+  ],
+  "type": "HttpStreamingSubscription",
+  "subscription": "https://notification.example/ise0sx",
+  "outbox": "https://notification.example/mnmmkr"
+}

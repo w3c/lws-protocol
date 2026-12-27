@@ -1,0 +1,10 @@
+{
+  "sub": "https://id.example/agent",
+  "iss": "did:key:zDnaerx9CtbPJ1q36T5Ln5wYt3MQYeGRG5ehnPAmxcf5mDZpv",
+  "client_id": "did:key:zDnaerx9CtbPJ1q36T5Ln5wYt3MQYeGRG5ehnPAmxcf5mDZpv",
+  "aud": [
+    "https://as.example"
+  ],
+  "iat": 1761313600,
+  "exp": 1761313900
+}

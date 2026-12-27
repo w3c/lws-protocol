@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Authorization server metadata",
+  "description": "lws10-oauth, Authorization Server Metadata: RFC 8414 plus two LWS parameters.",
+  "type": "object",
+  "required": ["issuer", "token_endpoint", "response_types_supported"],
+  "properties": {
+    "issuer": { "type": "string", "format": "uri", "pattern": "^https://[^?#]*$" },
+    "token_endpoint": { "type": "string", "format": "uri" },
+    "jwks_uri": { "type": "string", "format": "uri" },
+    "response_types_supported": { "$ref": "#/$defs/strings" },
+    "grant_types_supported": {
+      "type": "array",
+      "items": { "type": "string" },
+      "contains": { "const": "urn:ietf:params:oauth:grant-type:token-exchange" }
+    },
+    "claims_supported": { "$ref": "#/$defs/strings" },
+    "subject_token_types_supported": { "type": "array", "items": { "type": "string", "format": "uri" } },
+    "subject_identifier_types_supported": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^(did:[a-z0-9]+|[a-zA-Z][a-zA-Z0-9+.-]*)$" },
+      "contains": { "const": "https" }
+    }
+  },
+  "$defs": { "strings": { "type": "array", "items": { "type": "string" } } }
+}

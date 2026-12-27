@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Webhook subscription request",
+  "description": "lws10-core, Subscription Request, with the inbox and expires members from lws10-notifications-webhook.",
+  "type": "object",
+  "required": ["@context", "type", "topic", "inbox"],
+  "properties": {
+    "@context": { "$ref": "#/$defs/lwsContext" },
+    "type": { "const": "WebhookSubscription" },
+    "topic": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } },
+    "inbox": { "type": "string", "format": "uri" },
+    "expires": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "lwsContext": {
+      "anyOf": [
+        { "const": "https://www.w3.org/ns/lws/v1" },
+        { "type": "array", "contains": { "const": "https://www.w3.org/ns/lws/v1" } }
+      ]
+    }
+  }
+}

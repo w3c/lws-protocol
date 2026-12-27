@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JSON Patch that moves a resource",
+  "description": "lws10-core, Moving resources: an RFC 6902 patch to a linkset resource that replaces the target of the 'up' link.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["op", "path"],
+    "properties": {
+      "op": { "enum": ["add", "remove", "replace", "move", "copy", "test"] },
+      "path": { "$ref": "#/$defs/pointer" },
+      "from": { "$ref": "#/$defs/pointer" }
+    },
+    "allOf": [
+      {
+        "if": { "required": ["op"], "properties": { "op": { "enum": ["add", "replace", "test"] } } },
+        "then": { "required": ["value"] }
+      },
+      {
+        "if": { "required": ["op"], "properties": { "op": { "enum": ["move", "copy"] } } },
+        "then": { "required": ["from"] }
+      }
+    ]
+  },
+  "contains": {
+    "type": "object",
+    "properties": {
+      "op": { "const": "replace" },
+      "path": { "type": "string", "pattern": "^/linkset/[0-9]+/up/0/href$" },
+      "value": { "type": "string", "format": "uri-reference" }
+    }
+  },
+  "$defs": { "pointer": { "type": "string", "pattern": "^(/([^~/]|~[01])*)*$" } }
+}

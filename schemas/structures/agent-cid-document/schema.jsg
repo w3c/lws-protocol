@@ -1,0 +1,25 @@
+# Agent's controlled identifier document
+
+ControlledIdentifierDocument {
+  "@context":(CID_CONTEXT|contextList)
+  id:URI
+  controller:(URI|uris)?
+  verificationMethod:[JsonWebKey|Multikey*]?
+  authentication:[URI|JsonWebKey|Multikey*]?
+  service:[Service*]?
+}
+
+JsonWebKey { id:URI type:"JsonWebKey" controller:URI publicKeyJwk:anyObject }
+Multikey   { id:URI type:"Multikey" controller:URI publicKeyMultibase:MULTIBASE }
+Service    { id:URI? type:(STRING|strings) serviceEndpoint:URI }
+
+contextList [URI+]
+uris        [URI+]
+strings     [STRING+]
+anyObject   { STRING -> STRING }   # a public JWK's members are strings
+
+
+CID_CONTEXT : 'https://www.w3.org/ns/cid/v1' ;
+MULTIBASE   : 'z' .+ ;
+URI      : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;
+STRING   : .* ;

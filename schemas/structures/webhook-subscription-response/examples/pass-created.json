@@ -1,0 +1,8 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/lws/v1"
+  ],
+  "type": "WebhookSubscription",
+  "subscription": "https://notification.example/subscriptions/9e8d7c6b5a4f",
+  "expires": "2026-06-09T12:00:00Z"
+}

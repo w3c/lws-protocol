@@ -1,0 +1,21 @@
+{
+  "@context": "https://www.w3.org/ns/lws/v1",
+  "type": "ContainerPage",
+  "totalItems": 2,
+  "items": [
+    {
+      "type": [
+        "DataResource",
+        "https://schema.org/Person"
+      ],
+      "id": "https://example.org/data/person-4872"
+    },
+    {
+      "type": [
+        "DataResource",
+        "http://xmlns.com/foaf/0.1/Person"
+      ],
+      "id": "https://example.org/data/contact-2208"
+    }
+  ]
+}

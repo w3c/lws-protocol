@@ -1,0 +1,27 @@
+# LWS notification (lws10-core, Notification Data Model)
+
+Notification {
+  "@context":(LWS_CONTEXT|contextList)
+  type:"Notification"
+  storage:URI
+  activity:(Activity|activityList)
+}
+
+Activity {
+  id:STRING
+  type:[STRING+]
+  object:Object
+  published:DATETIME
+  actor:URI?
+  target:URI?
+  origin:URI?
+}
+Object { id:URI type:[STRING+] }
+
+contextList  [URI+]
+activityList [Activity+]
+
+LWS_CONTEXT : 'https://www.w3.org/ns/lws/v1' ;
+URI      : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;
+STRING   : .* ;
+DATETIME : [0-9][0-9][0-9][0-9] '-' [0-9][0-9] '-' [0-9][0-9] 'T' [0-9][0-9] ':' [0-9][0-9] ':' [0-9][0-9] ('.' [0-9]+)? ('Z' | [+\u002D] [0-9][0-9] ':' [0-9][0-9]) ;

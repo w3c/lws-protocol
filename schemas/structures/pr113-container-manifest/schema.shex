@@ -1,0 +1,23 @@
+# Container manifest (PR 113, manifest-representation.md)
+# Uses the context in PR 113, which maps several terms to Activity Streams
+# where the current LWS context uses lws:, dcterms: and schema:.
+PREFIX lws:    <https://www.w3.org/ns/lws#>
+PREFIX as:     <https://www.w3.org/ns/activitystreams#>
+PREFIX schema: <https://schema.org/>
+PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
+
+start = @<#Manifest>
+
+<#Manifest> IRI AND EXTRA a {
+  a [ lws:Resource ] ;
+  a [ lws:Container ] ;
+  as:totalItems xsd:integer MININCLUSIVE 0 ;
+  lws:items @<#Member> *
+}
+
+<#Member> IRI AND EXTRA a {
+  a [ lws:Resource ] ;
+  as:mediaType xsd:string ;
+  schema:size xsd:long MININCLUSIVE 0 ? ;
+  as:updated xsd:dateTime ?
+}

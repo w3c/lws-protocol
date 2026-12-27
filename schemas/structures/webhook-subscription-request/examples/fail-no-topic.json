@@ -1,0 +1,8 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/lws/v1"
+  ],
+  "type": "WebhookSubscription",
+  "inbox": "https://receiver.example/hooks/lws",
+  "expires": "2026-06-09T12:00:00Z"
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LWS storage description resource",
+  "description": "lws10-core, Storage Description Resource; service types from lws10-access and lws10-notifications-webhook.",
+  "type": "object",
+  "required": ["@context", "id", "type", "service"],
+  "properties": {
+    "@context": {
+      "type": "array",
+      "minItems": 2,
+      "prefixItems": [
+        { "const": "https://www.w3.org/ns/cid/v1" },
+        { "const": "https://www.w3.org/ns/lws/v1" }
+      ]
+    },
+    "id": { "type": "string", "format": "uri" },
+    "type": { "$ref": "#/$defs/includesStorage" },
+    "capability": { "type": "array", "items": { "$ref": "#/$defs/capability" } },
+    "service": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/service" },
+      "contains": {
+        "type": "object",
+        "required": ["type"],
+        "properties": { "type": { "const": "StorageRoot" } }
+      }
+    },
+    "verificationMethod": { "type": "array", "items": { "$ref": "#/$defs/verificationMethod" } },
+    "authentication": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          { "type": "string", "format": "uri" },
+          { "$ref": "#/$defs/verificationMethod" }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "includesStorage": {
+      "anyOf": [
+        { "const": "Storage" },
+        { "type": "array", "items": { "type": "string" }, "contains": { "const": "Storage" } }
+      ]
+    },
+    "types": {
+      "anyOf": [
+        { "type": "string" },
+        { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      ]
+    },
+    "uris": { "type": "array", "items": { "type": "string", "format": "uri" } },
+    "capability": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "id": { "type": "string", "format": "uri" },
+        "type": { "$ref": "#/$defs/types" },
+        "conformsTo": { "$ref": "#/$defs/uris" }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "MoveResource" } } },
+          "then": {
+            "properties": {
+              "appliesTo": { "type": "array", "items": { "type": "string" } },
+              "preservesIdentifier": { "type": "boolean" }
+            }
+          }
+        },
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "ExposedMetadata" } } },
+          "then": {
+            "required": ["properties"],
+            "properties": { "properties": { "$ref": "#/$defs/uris" } }
+          }
+        }
+      ]
+    },
+    "service": {
+      "type": "object",
+      "required": ["type", "serviceEndpoint"],
+      "properties": {
+        "id": { "type": "string", "format": "uri" },
+        "type": { "$ref": "#/$defs/types" },
+        "serviceEndpoint": { "type": "string", "format": "uri" },
+        "conformsTo": { "$ref": "#/$defs/uris" }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "StorageRoot" } } },
+          "then": {
+            "required": ["conformsTo"],
+            "properties": {
+              "conformsTo": { "contains": { "const": "https://www.w3.org/TR/lws10-core/" } }
+            }
+          }
+        },
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "NotificationService" } } },
+          "then": {
+            "required": ["subscriptionType"],
+            "properties": {
+              "subscriptionType": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      ]
+    },
+    "verificationMethod": {
+      "type": "object",
+      "required": ["id", "type", "controller"],
+      "properties": {
+        "id": { "type": "string", "format": "uri" },
+        "type": { "type": "string" },
+        "controller": { "type": "string", "format": "uri" },
+        "publicKeyJwk": { "type": "object", "required": ["kty"], "not": { "required": ["d"] } },
+        "publicKeyMultibase": { "type": "string" }
+      }
+    }
+  }
+}

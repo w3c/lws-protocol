@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "@protected": true,
+    "TypeIndexService": "https://www.w3.org/ns/lws#TypeIndexService",
+    "TypeSearchService": "https://www.w3.org/ns/lws#TypeSearchService",
+    "TypeIndex": {
+      "@id": "https://www.w3.org/ns/lws#TypeIndex",
+      "@context": {
+        "@protected": true,
+        "id": "@id",
+        "type": "@type",
+        "items": "https://www.w3.org/ns/lws#items",
+        "totalItems": "https://www.w3.org/ns/lws#totalItems"
+      }
+    },
+    "ContainerPage": {
+      "@id": "https://www.w3.org/ns/lws#ContainerPage",
+      "@context": {
+        "@protected": true,
+        "id": "@id",
+        "type": "@type",
+        "items": "https://www.w3.org/ns/lws#items",
+        "totalItems": "https://www.w3.org/ns/lws#totalItems"
+      }
+    }
+  }
+}

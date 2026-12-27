@@ -1,0 +1,30 @@
+{
+  "@context": "https://www.w3.org/ns/lws/v1",
+  "id": "/alice/photos/",
+  "type": "Container",
+  "totalItems": 150,
+  "items": [
+    {
+      "type": "DataResource",
+      "id": "/alice/photos/vacation.jpg",
+      "representations": [
+        {
+          "format": "image/jpeg",
+          "size": 248392
+        }
+      ],
+      "modified": "2025-11-20T10:30:00Z"
+    },
+    {
+      "type": "DataResource",
+      "id": "/alice/photos/portrait.png",
+      "representations": [
+        {
+          "format": "image/png",
+          "size": 102400
+        }
+      ],
+      "modified": "2025-11-21T14:15:00Z"
+    }
+  ]
+}

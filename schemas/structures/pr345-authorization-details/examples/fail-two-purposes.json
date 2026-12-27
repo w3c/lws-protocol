@@ -1,0 +1,10 @@
+[
+  {
+    "type": "https://www.w3.org/TR/lws10-odrl-profile/",
+    "purpose": "https://purpose.example/research"
+  },
+  {
+    "type": "https://www.w3.org/TR/lws10-odrl-profile/",
+    "purpose": "https://purpose.example/marketing"
+  }
+]

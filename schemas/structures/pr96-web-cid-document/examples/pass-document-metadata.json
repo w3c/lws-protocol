@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/cid/v1",
+    "https://www.w3.org/ns/web-cid/v1"
+  ],
+  "id": "https://example.org/doc01#agent",
+  "authentication": [
+    {
+      "id": "https://example.org/doc01#key0",
+      "type": "Multikey",
+      "controller": "https://example.org/doc01#agent",
+      "publicKeyMultibase": "z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu"
+    }
+  ],
+  "isPrimaryTopicOf": {
+    "id": "https://example.org/doc01",
+    "controller": [
+      "https://example.org/doc01#agent",
+      "https://example.org/doc00#provider"
+    ],
+    "http://xmlns.com/foaf/0.1/maker": "https://example.org/doc00#provider",
+    "http://www.w3.org/ns/posix/stat#mtime": 1773335535
+  }
+}

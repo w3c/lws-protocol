@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenID Connect ID Token claims",
+  "description": "lws10-authn-openid, Authentication Credential Serialization.",
+  "type": "object",
+  "required": ["sub", "iss", "azp", "aud", "exp", "iat"],
+  "properties": {
+    "sub": { "type": "string", "format": "uri" },
+    "iss": { "type": "string", "format": "uri" },
+    "azp": { "description": "The client identifier, which SHOULD be a URI.", "type": "string", "minLength": 1 },
+    "aud": {
+      "anyOf": [
+        { "type": "string" },
+        { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      ]
+    },
+    "exp": { "type": "number" },
+    "iat": { "type": "number" }
+  }
+}

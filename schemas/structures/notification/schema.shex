@@ -1,0 +1,25 @@
+# LWS notification (lws10-core, Notification Data Model)
+PREFIX lws: <https://www.w3.org/ns/lws#>
+PREFIX as:  <https://www.w3.org/ns/activitystreams#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+start = @<#Notification>
+
+<#Notification> {
+  a [ lws:Notification ] ;
+  lws:storage IRI ;
+  lws:activity @<#Activity> +
+}
+
+# The activity's id is any string in JSON; read as JSON-LD it is an IRI
+# reference, resolved against wherever the notification was delivered.
+<#Activity> IRI AND EXTRA a {
+  a [ as:~ ] + ;
+  as:object @<#Object> ;
+  as:published xsd:dateTime ;
+  as:actor IRI ? ;
+  as:target IRI ? ;
+  as:origin IRI ?
+}
+
+<#Object> IRI AND { a IRI + }

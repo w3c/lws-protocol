@@ -1,0 +1,74 @@
+# LWS storage description resource (lws10-core, Storage Description Resource)
+# The spec lets capabilities and services carry additional properties. JSG
+# objects are closed, so unknown capabilities are matched as maps
+# (ExtensionCapability) and unknown services only by their common properties.
+
+Storage {
+  "@context":[CONTEXT{2,}]
+  id:URI
+  type:("Storage"|storageTypes)
+  capability:[MoveResource|ExposedMetadata|ExtensionCapability*]?
+  service:[StorageRoot|NotificationService|OtherService+]
+  verificationMethod:[VerificationMethod*]?
+  authentication:[URI|VerificationMethod*]?
+}
+
+# capabilities
+MoveResource {
+  id:URI?
+  type:"MoveResource"
+  appliesTo:[STRING*]?
+  preservesIdentifier:BOOL?
+  conformsTo:[URI*]?
+}
+ExposedMetadata {
+  id:URI?
+  type:"ExposedMetadata"
+  properties:[URI*]
+  conformsTo:[URI*]?
+}
+ExtensionCapability { STRING -> any }
+
+# services
+StorageRoot {
+  id:URI?
+  type:"StorageRoot"
+  serviceEndpoint:URI
+  conformsTo:[URI+]
+}
+NotificationService {
+  id:URI?
+  type:"NotificationService"
+  serviceEndpoint:URI
+  subscriptionType:[STRING*]
+  conformsTo:[URI*]?
+}
+OtherService {
+  id:URI?
+  type:(SERVICE_TYPE|serviceTypes)
+  serviceEndpoint:URI
+  conformsTo:[URI*]?
+}
+
+# Controlled Identifiers 1.0
+VerificationMethod {
+  id:URI
+  type:STRING
+  controller:URI
+  publicKeyJwk:anyObject?
+  publicKeyMultibase:STRING?
+}
+
+storageTypes [STORAGE_TYPE+]
+serviceTypes [STRING+]
+any          = STRING | anyArray | anyObject ;
+anyArray     [any*]
+anyObject    { STRING -> any }
+
+CONTEXT      : URI ;
+STORAGE_TYPE : 'Storage' | URI ;
+SERVICE_TYPE : 'AccessRequestService' | 'AccessGrantService' | 'TypeIndexService'
+             | 'TypeSearchService' | 'DataSharingService' | URI ;
+BOOL         : 'true' | 'false' ;
+URI          : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;
+STRING       : .* ;

@@ -1,0 +1,34 @@
+{
+  "name": "lws-schemas-tools",
+  "private": true,
+  "type": "module",
+  "description": "Extract LWS examples from the specifications, build validator manifests, and test every schema.",
+  "scripts": {
+    "update": "node update.mjs",
+    "check": "node update.mjs --check",
+    "build": "node build.mjs && node bundle.mjs",
+    "test": "node test.mjs",
+    "test:browser": "node test-browser.mjs"
+  },
+  "dependencies": {
+    "@shexjs/neighborhood-rdfjs": "^1.0.0-alpha.33",
+    "@shexjs/parser": "^1.0.0-alpha.33",
+    "@shexjs/validator": "^1.0.0-alpha.33",
+    "ajv": "^8.21.0",
+    "ajv-formats": "^3.0.1",
+    "js-yaml": "^5.6.1",
+    "json-grammar": "^0.3.2",
+    "jsonld": "^9.0.0",
+    "n3": "^2.13.12",
+    "rdf-ext": "^2.6.1",
+    "rdf-isomorphic": "^2.1.0",
+    "rdf-validate-shacl": "^0.7.0",
+    "shacl-engine": "^1.1.6",
+    "shape-map": "^1.1.0",
+    "yml2vocab": "^1.13.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  }
+}

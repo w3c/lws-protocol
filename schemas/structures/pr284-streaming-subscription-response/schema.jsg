@@ -1,0 +1,13 @@
+# HTTP streaming subscription response (PR 284, lws10-notifications-http-streaming)
+
+HttpStreamingSubscription {
+  "@context":(LWS_CONTEXT|contextList)
+  type:"HttpStreamingSubscription"
+  subscription:URI
+  outbox:URI
+}
+
+contextList [URI+]
+
+LWS_CONTEXT : 'https://www.w3.org/ns/lws/v1' ;
+URI      : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;

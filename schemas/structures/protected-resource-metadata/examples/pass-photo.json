@@ -1,0 +1,6 @@
+{
+  "resource": "https://storage.example/storage_1/photos/img.jpg",
+  "authorization_servers": [
+    "https://authorization.example"
+  ]
+}

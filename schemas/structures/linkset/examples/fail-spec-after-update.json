@@ -1,0 +1,17 @@
+{
+  "linkset": [
+    {
+      "anchor": "/alice/personalinfo.json",
+      "describedby": [
+        {
+          "href": "/schemas/personal-info.json"
+        }
+      ],
+      "license": [
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
+    }
+  ]
+}

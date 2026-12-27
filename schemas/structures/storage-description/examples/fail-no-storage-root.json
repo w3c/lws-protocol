@@ -1,0 +1,20 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/cid/v1",
+    "https://www.w3.org/ns/lws/v1"
+  ],
+  "id": "https://storage.example/",
+  "type": "Storage",
+  "service": [
+    {
+      "type": "NotificationService",
+      "serviceEndpoint": "https://notification.example/subscriptions",
+      "subscriptionType": [
+        "WebhookSubscription"
+      ],
+      "conformsTo": [
+        "https://www.w3.org/TR/lws10-notifications-webhook/"
+      ]
+    }
+  ]
+}

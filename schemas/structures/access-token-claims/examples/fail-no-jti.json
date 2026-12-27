@@ -1,0 +1,8 @@
+{
+  "sub": "https://id.example/agent",
+  "iss": "https://authorization.example",
+  "client_id": "https://app.example/id",
+  "aud": "https://storage.example/storage_1",
+  "exp": 1735686300,
+  "iat": 1735686000
+}

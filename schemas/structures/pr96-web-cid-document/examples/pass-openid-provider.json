@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/cid/v1",
+    "https://www.w3.org/ns/web-cid/v1"
+  ],
+  "id": "https://example.org/doc01#agent",
+  "service": [
+    {
+      "type": "https://example.org/serviceTypes#OpenIdProvider",
+      "serviceEndpoint": "https://example.org/"
+    }
+  ],
+  "isPrimaryTopicOf": {
+    "id": "https://example.org/doc01",
+    "controller": "https://example.org/doc00#provider"
+  }
+}
