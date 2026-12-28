@@ -1,9 +1,0 @@
-{
-  "@context": "https://www.w3.org/ns/lws/v1",
-  "type": "TypeIndex",
-  "totalItems": 142,
-  "items": [
-    "https://schema.org/Person",
-    "https://schema.org/Event"
-  ]
-}

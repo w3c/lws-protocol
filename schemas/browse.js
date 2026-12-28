@@ -2,6 +2,11 @@ const JSG = "https://ericprud.github.io/jsg/doc/jsg-simple.html";
 const SHEX = "https://shex.js.org/packages/shex-webapp/doc/shex.html";
 const ZAZUKO = "https://shacl-playground.zazuko.com/";
 const NAMES = { "json-schema": "JSON Schema", jsg: "JSG", shex: "ShEx", shacl: "SHACL" };
+const ORIGINS = {
+  spec: ["from the spec", "an example in the spec, unchanged except for whitespace"],
+  combined: ["combined", "a spec example with a fragment of another spec example put into it"],
+  authored: ["not in the spec", "written for this site from the spec's prose"],
+};
 const MAX_QUERY = 7500; // GitHub Pages refuses URLs a little over 8000 characters
 
 const here = (path) => new URL(path, document.baseURI).href;
@@ -23,6 +28,7 @@ function el(name, attributes = {}, ...children) {
   return e;
 }
 const a = (href, text) => el("a", { href }, text);
+const badge = (origin) => el("span", { class: `badge ${origin}`, title: ORIGINS[origin][1] }, ORIGINS[origin][0]);
 const row = (name, ...value) => el("tr", {}, el("th", { scope: "row" }, name), el("td", {}, ...value));
 const text = async (path) => {
   const r = await fetch(path);
@@ -36,16 +42,20 @@ const main = document.querySelector("main");
 
 document.querySelector("#all").append("Validate everything: ",
   ...Object.keys(NAMES).flatMap((v, i) => [i ? " · " : "", a(manifestLink[v](`manifests/all.${v}.yaml`), NAMES[v])]));
+document.querySelector("#legend").append(...Object.entries(ORIGINS).map(([origin, [, meaning]]) => {
+  const n = catalog.structures.flatMap((s) => s.examples).filter((e) => e.origin === origin).length;
+  return el("li", {}, badge(origin), ` ${meaning} (${n})`);
+}));
 for (const [group, members] of Map.groupBy(catalog.structures, (s) => s.group))
   nav.append(el("h3", {}, group), el("ul", {}, members.map((s) =>
     el("li", {}, a(`#${s.id}`, s.pull ? `#${s.pull} ${s.title}` : s.title)))));
 
 function origin(s, e) {
   const by = Object.fromEntries(s.examples.map((x) => [x.id, x]));
-  const rows = [];
+  const rows = [row("Example", badge(e.origin), ` ${ORIGINS[e.origin][1]}`)];
   let source = e;
-  if (e.of) rows.push(row("Derived from", a(`#${s.id}/${e.of}`, by[e.of].label), e.graft ? ", with a fragment of the document below" : ""));
-  if (e.authored) rows.push(row("Written here", `Not an example in the spec. Based on: ${e.basis}`));
+  if (e.of) rows.push(row("Derived from", a(`#${s.id}/${e.of}`, by[e.of].label), e.origin === "combined" ? ", with a fragment of the document below" : ""));
+  if (e.origin === "authored") rows.push(row("Based on", e.basis));
   while (!source.document && source.of) source = by[source.of];
   const d = catalog.documents[source.document];
   if (!d) return rows;
@@ -98,19 +108,19 @@ async function show() {
     [text(e.json), e.turtle && text(e.turtle), ...need.map((v) => text(s.files[v].schema))]);
   if (turn !== latest) return;
   const schemas = Object.fromEntries(need.map((v, i) => [v, sources[i]]));
-  const list = (title, valid) => el("div", {}, el("h3", {}, title), el("ul", { class: "examples" },
+  const list = (title, valid) => s.examples.some((x) => x.valid === valid) && el("div", {}, el("h3", {}, title), el("ul", { class: "examples" },
     s.examples.filter((x) => x.valid === valid).map((x) =>
-      el("li", {}, el("a", { href: `#${s.id}/${x.id}`, "aria-current": x === e && "true" }, x.label)))));
+      el("li", {}, el("a", { href: `#${s.id}/${x.id}`, class: x.origin, "aria-current": x === e && "true" }, x.label, " ", badge(x.origin))))));
   const notes = [s.note, s.issue && `Spec issue: ${s.issue}`, e.comment, e.issue && `Spec issue: ${e.issue}`,
     e.lost && `Lost when read as JSON-LD: ${e.lost.join(". ")}`].filter(Boolean);
   main.replaceChildren(
     el("h2", {}, s.title), el("div", {}, el("code", {}, s.mediaType)),
     ...notes.map((n) => el("p", { class: "note" }, n)),
-    el("section", { class: "columns" }, list("Valid examples", true), list("Invalid examples", false)),
-    el("section", {}, el("h3", {}, `Validation: ${e.label}`), validation(s, e, schemas, json, turtle)),
+    el("section", { class: "columns" }, [list("Valid examples", true), list("Spec examples that break the spec's rules", false)]),
+    el("section", {}, el("h3", {}, `Validation: ${e.label} `, badge(e.origin)), validation(s, e, schemas, json, turtle)),
     el("section", { class: "columns" },
       el("div", {}, el("h3", {}, a(e.json, "JSON")), el("pre", { tabindex: "0" }, json)),
-      el("div", {}, el("h3", {}, turtle ? a(e.turtle, "Turtle") : "Turtle"),
+      el("div", {}, el("h3", {}, turtle ? [a(e.turtle, "Turtle"), ", generated from the JSON"] : "Turtle"),
         turtle ? el("pre", { tabindex: "0" }, turtle) : el("p", {}, "JSON only: no JSON-LD context is defined for this structure."))),
     el("section", {}, el("h3", {}, "Origin"), el("table", {}, el("tbody", {}, origin(s, e)))));
   document.title = `${s.title}: ${e.label} — LWS schemas and examples`;

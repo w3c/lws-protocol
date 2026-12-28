@@ -1,5 +1,0 @@
-{
-  "title": "Cannot move a container into one of its own descendants",
-  "status": 42,
-  "detail": "/alice/notes/2026/ is a descendant of /alice/notes/"
-}

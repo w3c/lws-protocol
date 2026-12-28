@@ -26,7 +26,7 @@ git -C "$work" add -A
 if git -C "$work" diff --cached --quiet; then
   echo "content is unchanged"
 else
-  git -C "$work" commit -q -m "Publish from lws-protocol $(git -C "$schemas" rev-parse --short HEAD)" \
+  git -C "$work" commit -q -m "Publish from lws-protocol $(git -C "$schemas" describe --always --dirty --exclude "*")" \
     -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
   git -C "$work" push -q "https://github.com/$repo.git" gh-pages
 fi

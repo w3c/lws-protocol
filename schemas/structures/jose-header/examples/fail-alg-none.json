@@ -1,7 +1,0 @@
-{
-  "kid": "c1f52577",
-  "kty": "EC",
-  "alg": "none",
-  "typ": "JWT",
-  "crv": "P-256"
-}

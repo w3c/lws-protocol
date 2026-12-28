@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import * as yaml from "js-yaml";
 import { isomorphic } from "rdf-isomorphic";
 import { Parser } from "n3";
-import { at, catalog, examplePath, examplesOf, pretty, readJson, write } from "./lib.mjs";
+import { at, catalog, examplePath, examplesOf, originOf, pretty, readJson, write } from "./lib.mjs";
 import { toRdf, toTurtle } from "./rdf.mjs";
 
 const { repository, site, contexts, structures } = catalog();
@@ -12,6 +12,7 @@ const provenance = readJson("provenance.json");
 const manifests = { "json-schema": [], jsg: [], shex: [], shacl: [] };
 const dump = (value) => yaml.dump(value, { lineWidth: -1, noRefs: true });
 const out = [];
+const originNote = { spec: "", combined: " [combined from spec examples]", authored: " [not in the spec]" };
 
 for (const s of structures) {
   const examples = [];
@@ -21,7 +22,7 @@ for (const s of structures) {
     const item = {
       id: e.id, label: e.label, valid: e.valid, json: jsonPath,
       comment: e.comment, issue: e.issue, basis: e.basis, of: e.of,
-      graft: e.graft && true, authored: e.authored, deviates: e.deviates,
+      origin: originOf(e), deviates: e.deviates,
     };
     const source = e.source ?? e.graft?.source;
     if (source) {
@@ -46,7 +47,7 @@ for (const s of structures) {
   const nested = (validator, file) => {
     const list = (wanted) =>
       examples.filter((e) => verdict(e, validator) === wanted).map((e) => ({
-        id: e.label + (e.valid === wanted ? "" : ` (${validator} can't tell)`),
+        id: e.label + originNote[e.origin] + (e.valid === wanted ? "" : ` (${validator} can't tell)`),
         data: readJson(e.json),
       }));
     return [{ id: s.title, schemaURL: `../structures/${s.id}/${file}`, passes: list(true), fails: list(false) }];
@@ -55,7 +56,7 @@ for (const s of structures) {
     examples.map((e) => ({
       schemaLabel: s.title,
       schemaURL: `../structures/${s.id}/${file}`,
-      dataLabel: e.label + (e.valid === verdict(e, validator) ? "" : ` (${validator} can't tell)`),
+      dataLabel: e.label + originNote[e.origin] + (e.valid === verdict(e, validator) ? "" : ` (${validator} can't tell)`),
       dataURL: `../${e.turtle}`,
       ...(validator === "shex" && { queryMap: e.shapeMap }),
       status: verdict(e, validator) ? "conformant" : "nonconformant",

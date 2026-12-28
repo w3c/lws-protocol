@@ -59,8 +59,8 @@ const jobs = [
     if (a !== b) throw Error(await page.locator("#result").innerText());
     return text;
   })),
-  // The links to other sites: load one valid and one invalid example, validate.
-  ...["two-resources", "no-totalItems"].flatMap((id) => [
+  // The links to other sites: load an example, validate.
+  ...["two-resources"].flatMap((id) => [
     visit(`link jsg ${id}`, async (page) => {
       await page.goto(`${site}#container-representation/${id}`);
       await page.goto(await page.locator("tbody tr").nth(1).locator("td a").nth(1).getAttribute("href"));
@@ -80,7 +80,7 @@ const jobs = [
     visit(`link zazuko ${id}`, async (page) => {
       await page.goto(`${site}#container-representation/${id}`);
       await page.goto(await page.locator("tbody tr").nth(3).locator("td a").nth(3).getAttribute("href"));
-      const verdict = id === "no-totalItems" ? page.getByText("Less than 1 values") : page.getByText("Yes", { exact: true });
+      const verdict = page.getByText("Yes", { exact: true });
       await verdict.first().waitFor({ timeout: 30000 });
       return `shows "${await verdict.first().innerText()}"`;
     }),

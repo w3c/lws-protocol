@@ -1,7 +1,6 @@
 # LWS schemas and examples
 
-Schemas for the JSON and RDF structures in the LWS drafts and in open pull requests, with examples
-that they accept and reject. This is non-normative. It relates to
+Schemas for the JSON and RDF structures in the LWS drafts and in open pull requests, with examples. This is non-normative. It relates to
 [issue 294](https://github.com/w3c/lws-protocol/issues/294).
 
 `index.html` lets you browse the examples. It shows where each one came from and links to online
@@ -18,6 +17,17 @@ if the server allows cross-origin requests, as GitHub Pages does.
 | `structures/*/examples/*.ttl`, `manifests/`, `catalog.json`, `lib/` | derived from the above; not in git | `npm run build` |
 
 Structures with a JSON-LD context have all four schemas. The others have only JSON Schema and JSG.
+
+## Where the examples come from
+
+The site labels each example:
+
+- **from the spec**: extracted from the spec; only the whitespace differs.
+- **combined**: a spec example with a fragment of another spec example put into it (`graft`).
+- **not in the spec**: written here from the spec's prose, which `basis` cites (`authored`).
+
+All Turtle is generated from the JSON with the structure's JSON-LD context. There are no invented
+negative examples: those under `fails` are the spec's own examples that break the spec's rules.
 
 ## Keeping up with the specs
 
@@ -41,8 +51,8 @@ and move the structure into its group.
 
 ## Where the languages differ
 
-An example under `fails` breaks a rule in the spec, but not every language can state every rule.
-`deviates` in `catalog.yaml` says which validators miss it and why, and the tests check that too.
+Not every language can state every rule in the spec. `deviates` in `catalog.yaml` says which
+validators give a different verdict on an example and why, and the tests check that too.
 
 - JSG objects are closed, and JSG has no wildcard for property names. Where the specs allow extra
   properties, the JSG has to list them, so it is stricter than the specs.
