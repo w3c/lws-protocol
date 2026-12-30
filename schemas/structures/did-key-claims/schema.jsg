@@ -1,18 +1,16 @@
 # Self-issued credential claims (lws10-authn-ssi-did-key)
-# sub, iss and client_id also have to be equal, which JSG cannot express.
+# sub, iss and client_id have to be equal.
 
 Claims {
   sub:DID_KEY
-  iss:DID_KEY
-  client_id:DID_KEY
-  aud:(STRING|audiences)?
-  exp:TIME
-  iat:TIME
-  nbf:TIME?
-  jti:STRING?
+  iss:$sub
+  client_id:$sub
+  aud:(@string|[@string+])?
+  exp:@number
+  iat:@number
+  nbf:@number?
+  jti:@string?
+  ...
 }
-audiences [STRING+]
 
-TIME     : [0-9]+ ('.' [0-9]+)? ;
-DID_KEY  : 'did:key:z' [1-9A-HJ-NP-Za-km-z]+ ;
-STRING   : .* ;
+DID_KEY : 'did:key:z' [1-9A-HJ-NP-Za-km-z]+ ;

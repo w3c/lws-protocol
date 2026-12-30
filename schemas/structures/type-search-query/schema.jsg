@@ -1,9 +1,9 @@
 # LWS type search filter (lws10-index, application/lws-query+json)
 # A conjunction (outer array) of disjunctions (nested arrays) per relation.
+# Members whose names begin with @ are ignored.
 
-Filter { RELATION -> conjunction }
-conjunction [IRI|disjunction*]
-disjunction [IRI+]
+Filter { AT->. RELATION->[URI|[URI+]*] }
 
+AT       : '@' .* ;
 RELATION : [^@] .* ;
-IRI      : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;
+URI      : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;

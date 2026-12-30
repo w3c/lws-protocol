@@ -1,9 +1,10 @@
 # Authorization details stating a purpose (PR 345; RFC 9396)
-# JSG cannot limit how many array members match one alternative, and details of
-# other types have to be added by name.
+# Exactly one of them states the purpose.
 
-AuthorizationDetails [Purpose+]
+AuthorizationDetails [Purpose|Other+ & Purpose{1}]
 
-Purpose { type:"https://www.w3.org/TR/lws10-odrl-profile/" purpose:URI }
+Purpose { type:PROFILE purpose:URI ... }
+Other   { type:@string - PROFILE ... }
 
-URI      : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;
+PROFILE : 'https://www.w3.org/TR/lws10-odrl-profile/' ;
+URI     : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;

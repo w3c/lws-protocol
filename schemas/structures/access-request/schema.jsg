@@ -1,62 +1,58 @@
 # LWS access request (lws10-access Data Model; policies from lws10-odrl-profile)
 
 AccessRequest {
-  "@context":[URI{2,}]
+  "@context":[.* & LWS & ODRL]
   id:URI?
-  type:("AccessRequest"|documentTypes)
+  type:("AccessRequest"|[@string* & "AccessRequest"])
   storage:URI
   inbox:URI?
   access:[Policy+]
+  ...
 }
 
 Policy {
-  type:("Request"|policyTypes)
+  type:("Request"|[@string* & "Request"])
   uid:URI
   profile:"https://www.w3.org/TR/lws10-odrl-profile/"
   permission:[Permission+]
+  ...
 }
 
 Permission {
-  action:[ACTION+]
+  action:[("read"|"modify"|"create"|"delete")+]
   assigner:URI?
   assignee:URI
-  target:(URI|AssetCollection|targets)
-  constraint:[TemporalConstraint|Constraint*]?
+  target:(URI|AssetCollection|[URI|AssetCollection+])
+  constraint:[constraint*]?
+  ...
 }
 
 AssetCollection {
-  type:("AssetCollection"|collectionTypes)
+  type:("AssetCollection"|[@string* & "AssetCollection"])
   source:URI
-  refinement:[TemporalConstraint|Constraint+]?
+  refinement:[constraint+]?
+  ...
 }
 
+constraint = TemporalConstraint | OtherConstraint ;
 TemporalConstraint {
   leftOperand:"dateTime"
   operator:OPERATOR
-  rightOperand:DateTime
+  rightOperand:{ "@value":DATETIME type:"xsd:dateTime" }
+  ...
 }
-DateTime { "@value":DATETIME type:"xsd:dateTime" }
-
-Constraint {
-  leftOperand:LEFT_OPERAND
+OtherConstraint {
+  leftOperand:("client"|"purpose"|"format"|"type")
   operator:OPERATOR
-  rightOperand:(STRING|Node|Value|operands)
+  rightOperand:(operand|[operand+])
+  ...
 }
+operand = @string | Node | Value ;
 Node  { id:URI }
-Value { "@value":STRING type:STRING }
+Value { "@value":@string type:@string }
 
-documentTypes   [DOCUMENT_TYPE+]
-policyTypes     [POLICY_TYPE+]
-collectionTypes [COLLECTION_TYPE+]
-targets         [URI|AssetCollection+]
-operands        [STRING|Node|Value+]
-
-DOCUMENT_TYPE   : 'AccessRequest' | URI ;
-POLICY_TYPE     : 'Request' | URI ;
-COLLECTION_TYPE : 'AssetCollection' | URI ;
-ACTION       : 'read' | 'modify' | 'create' | 'delete' ;
-LEFT_OPERAND : 'client' | 'purpose' | 'format' | 'type' ;
-OPERATOR     : 'eq' | 'neq' | 'lt' | 'gt' | 'lteq' | 'gteq' | 'isAnyOf' | 'isAllOf' | 'isNoneOf' ;
+OPERATOR : 'eq' | 'neq' | 'lt' | 'gt' | 'lteq' | 'gteq' | 'isAnyOf' | 'isAllOf' | 'isNoneOf' ;
+LWS      : 'https://www.w3.org/ns/lws/v1' ;
+ODRL     : 'https://www.w3.org/ns/lws/odrl/v1' ;
 URI      : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;
-STRING   : .* ;
-DATETIME : [0-9][0-9][0-9][0-9] '-' [0-9][0-9] '-' [0-9][0-9] 'T' [0-9][0-9] ':' [0-9][0-9] ':' [0-9][0-9] ('.' [0-9]+)? ('Z' | [+\u002D] [0-9][0-9] ':' [0-9][0-9]) ;
+DATETIME : [0-9]{4} '-' [0-9]{2} '-' [0-9]{2} 'T' [0-9]{2} ':' [0-9]{2} ':' [0-9]{2} ('.' [0-9]+)? ('Z' | [+\u002D] [0-9]{2} ':' [0-9]{2}) ;

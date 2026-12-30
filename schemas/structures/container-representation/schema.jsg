@@ -1,40 +1,33 @@
 # LWS container representation (lws10-core, Container Representation)
-# JSG objects are closed: properties exposed from the description resource
-# (keys that are full IRIs) have to be added to the objects below by name.
 
 Container {
-  "@context":(LWS_CONTEXT|contextList)
+  "@context":(LWS|[.* & LWS])
   id:URIREF
   type:"Container"
-  totalItems:COUNT
+  totalItems:0..
   items:[ContainedContainer|DataResource*]
+  ...
 }
 
 ContainedContainer {
   id:URIREF
-  type:("Container"|containerTypes)
+  type:("Container"|["Container"|URI* & "Container"])
   modified:DATETIME?
+  URI->.          # properties exposed from the description resource
 }
 
 DataResource {
   id:URIREF
-  type:("DataResource"|dataTypes)
+  type:("DataResource"|["DataResource"|URI* & "DataResource"])
   representations:[Representation+]
   modified:DATETIME?
+  URI->.
 }
 
-Representation { format:MEDIATYPE size:COUNT? }
+Representation { format:MEDIATYPE size:0..? ... }
 
-contextList    [CONTEXT+]
-containerTypes [CONTAINER_TYPE+]
-dataTypes      [DATA_TYPE+]
-
-LWS_CONTEXT    : 'https://www.w3.org/ns/lws/v1' ;
-CONTEXT        : URI ;
-CONTAINER_TYPE : 'Container' | URI ;
-DATA_TYPE      : 'DataResource' | URI ;
-COUNT          : [0-9]+ ;
-MEDIATYPE      : [^/ ]+ '/' [^/ ]+ .* ;
-URI            : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;
-URIREF         : [^ ]+ ;
-DATETIME       : [0-9][0-9][0-9][0-9] '-' [0-9][0-9] '-' [0-9][0-9] 'T' [0-9][0-9] ':' [0-9][0-9] ':' [0-9][0-9] ('.' [0-9]+)? ('Z' | [+\u002D] [0-9][0-9] ':' [0-9][0-9]) ;
+LWS       : 'https://www.w3.org/ns/lws/v1' ;
+MEDIATYPE : [^/ ]+ '/' [^/ ]+ .* ;
+URI       : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;
+URIREF    : [^ ]* @string ;
+DATETIME  : [0-9]{4} '-' [0-9]{2} '-' [0-9]{2} 'T' [0-9]{2} ':' [0-9]{2} ':' [0-9]{2} ('.' [0-9]+)? ('Z' | [+\u002D] [0-9]{2} ':' [0-9]{2}) ;

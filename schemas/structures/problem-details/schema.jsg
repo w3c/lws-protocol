@@ -1,14 +1,12 @@
 # Problem details (RFC 9457), as used by lws10-core, Moving resources.
-# RFC 9457 extension members have to be added by name: JSG objects are closed.
 
 Problem {
   type:URIREF?
-  title:STRING?
-  status:STATUS?
-  detail:STRING?
+  title:@string?
+  status:100..599?
+  detail:@string?
   instance:URIREF?
+  ...
 }
 
-STATUS : [1-5][0-9][0-9] ;
-URIREF : [^ ]+ ;
-STRING : .* ;
+URIREF : [^ ]* @string ;

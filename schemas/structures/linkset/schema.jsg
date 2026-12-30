@@ -1,24 +1,31 @@
 # LWS linkset resource (lws10-core, Linkset resource; RFC 9264 section 4.2)
-# Relation types are open-ended, so a link context has to be a JSG map. A map
-# cannot also require particular keys, so this grammar checks RFC 9264 syntax
-# but not the anchor or the links that LWS requires.
 
-Linkset { linkset:[LinkContext+] }
+Linkset { linkset:[LinkContext* & Primary] }
 
-LinkContext { RELATION -> anchorOrTargets }
-anchorOrTargets = URIREF | targets ;
+LinkContext { anchor:URIREF RELATION->targets }
+
+# The links that LWS requires
+Primary {
+  anchor:URIREF
+  linkset:[Target{1}]
+  describedby:[Target{1}]
+  "https://www.w3.org/ns/lws#storage":[Target{1}]
+  up:[Target{1}]?          # absent only for the storage root
+  type:[Target* & { href:LWS_TYPE ... }]
+  RELATION->targets
+}
+
 targets [Target+]
-
 Target {
   href:URIREF
-  type:STRING?
-  title:STRING?
-  "title*":[InternationalizedValue+]?
-  hreflang:[STRING+]?
-  media:STRING?
+  type:@string?
+  title:@string?
+  "title*":[{ value:@string language:@string? }*]?
+  hreflang:[@string*]?
+  media:@string?
+  ...
 }
-InternationalizedValue { value:STRING language:STRING? }
 
 RELATION : [^ ]+ ;
-URIREF   : [^ ]+ ;
-STRING   : .* ;
+LWS_TYPE : 'https://www.w3.org/ns/lws#' ('Container' | 'DataResource') ;
+URIREF   : [^ ]* @string ;

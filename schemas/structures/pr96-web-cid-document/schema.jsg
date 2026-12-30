@@ -1,30 +1,23 @@
 # Web-CID Agent Document (PR 96)
 
 ControlledIdentifierDocument {
-  "@context":(CID_CONTEXT|contextList)
+  "@context":(CID|[.* & CID])
   id:URI
-  controller:(URI|uris)?
-  verificationMethod:[JsonWebKey|Multikey*]?
-  authentication:[URI|JsonWebKey|Multikey*]?
+  controller:(URI|[URI+])?
+  verificationMethod:[method*]?
+  authentication:[URI|method*]?
   service:[Service*]?
-  isPrimaryTopicOf:(URI|Document)?
+  isPrimaryTopicOf:(URI|{ id:URI controller:(URI|[URI+])? ... })?
+  ...
 }
 
-JsonWebKey { id:URI type:"JsonWebKey" controller:URI publicKeyJwk:anyObject }
-Multikey   { id:URI type:"Multikey" controller:URI publicKeyMultibase:MULTIBASE }
-Service    { id:URI? type:(STRING|strings) serviceEndpoint:URI }
+method      = JsonWebKey | Multikey | OtherMethod ;
+JsonWebKey  { id:URI type:"JsonWebKey" controller:URI publicKeyJwk:PublicJwk ... }
+Multikey    { id:URI type:"Multikey" controller:URI publicKeyMultibase:MULTIBASE ... }
+OtherMethod { id:URI type:@string - "JsonWebKey" - "Multikey" controller:URI ... }
+PublicJwk   { kty:@string d:.{0} ... }   # d would be the private key
+Service     { id:URI? type:(@string|[@string+]) serviceEndpoint:URI ... }
 
-contextList [URI+]
-uris        [URI+]
-strings     [STRING+]
-anyObject { STRING -> any }
-
-# Any further statements about the document, e.g. foaf:maker, need a map.
-Document { STRING -> any }
-any       = STRING | anyArray | anyObject ;
-anyArray  [any*]
-
-CID_CONTEXT : 'https://www.w3.org/ns/cid/v1' ;
-MULTIBASE   : 'z' .+ ;
-URI      : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;
-STRING   : .* ;
+CID       : 'https://www.w3.org/ns/cid/v1' ;
+MULTIBASE : 'z' .+ ;
+URI       : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;

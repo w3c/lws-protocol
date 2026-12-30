@@ -1,15 +1,12 @@
 # JSON Patch that moves a resource (lws10-core, Moving resources; RFC 6902)
-# JSG cannot say "at least one operation replaces the up link".
+# At least one operation has to replace the up link.
 
-Patch [WithValue|Remove|WithFrom+]
+Patch [WithValue|Remove|WithFrom* & { op:"replace" path:UP value:URIREF ... }]
 
-WithValue { op:("add"|"replace"|"test") path:POINTER value:any }
-Remove    { op:"remove" path:POINTER }
-WithFrom  { op:("move"|"copy") path:POINTER from:POINTER }
+WithValue { op:("add"|"replace"|"test") path:POINTER value:. ... }
+Remove    { op:"remove" path:POINTER ... }
+WithFrom  { op:("move"|"copy") path:POINTER from:POINTER ... }
 
-any       = STRING | anyArray | anyObject ;
-anyArray  [any*]
-anyObject { STRING -> any }
-
-POINTER : ('/' [^/]*)* ;
-STRING  : .* ;
+UP      : '/linkset/' [0-9]+ '/up/0/href' ;
+POINTER : ('/' ([^~/] | '~' [01])*)* ;
+URIREF  : [^ ]* @string ;

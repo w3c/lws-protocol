@@ -63,7 +63,6 @@ structures:
     basis: 'Enriching contained resource descriptions: "The predicates MUST be serialized as full IRIs."'
     of: two-resources
     set: { "/items/0/http:~1~1www.w3.org~12000~101~1rdf-schema#label": Shopping list }
-    deviates: { jsg: "JSG objects are closed, and have no wildcard for property names" }
 
 - id: storage-description
   title: Storage description resource
@@ -133,17 +132,14 @@ structures:
     label: linkset before an update
     source: { doc: lws10-core/Operations/update-resource.md, ref: main, after: "A client first fetches the linkset.", url: lws10-core/#update-resource }
     issue: "This spec example omits the linkset, storage, type and up links that the Linkset resource section requires in every linkset."
-    deviates: { jsg: "JSG cannot require particular keys in a map" }
   - id: spec-after-update
     label: linkset after adding a license
     source: { doc: lws10-core/Operations/update-resource.md, ref: main, after: "The client now wants to add a license.", url: lws10-core/#update-resource }
     issue: "This spec example omits the linkset, storage, type and up links that the Linkset resource section requires in every linkset."
-    deviates: { jsg: "JSG cannot require particular keys in a map" }
   - id: spec-after-move
     label: linkset after a move
     source: { doc: lws10-core/Operations/moving-resources.md, ref: main, after: "It reports the resulting identifiers in the updated", url: lws10-core/#moving-resources }
     issue: "This spec example omits the describedby, storage and type links that the Linkset resource section requires in every linkset."
-    deviates: { jsg: "JSG cannot require particular keys in a map" }
 
 - id: linkset-move-patch
   title: JSON Patch that moves a resource
@@ -332,7 +328,6 @@ structures:
     basis: '"A member whose name begins with @ … MUST be ignored"'
     of: containers
     set: { /@context: "https://www.w3.org/ns/lws/v1" }
-    deviates: { jsg: "a JSG map has one type for all of its values, so it cannot ignore some keys" }
 
 - id: type-search-result
   title: Type search result

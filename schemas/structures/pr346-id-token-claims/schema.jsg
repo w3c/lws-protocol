@@ -1,21 +1,18 @@
 # OpenID Connect ID Token claims (lws10-authn-openid as changed by PR 346)
-# Other registered claims have to be added by name: JSG objects are closed.
 
 Claims {
   sub:URI
   iss:URI
   azp:CLIENT
-  aud:[STRING{2,}]   # the client and the authorization server
-  exp:TIME
-  iat:TIME
-  auth_time:TIME?
-  nonce:STRING?
-  acr:STRING?
-  amr:[STRING*]?
+  aud:[@string{2,} & $azp]     # the client and the authorization server
+  exp:@number
+  iat:@number
+  auth_time:@number?
+  nonce:@string?
+  acr:@string?
+  amr:[@string*]?
+  ...
 }
 
-
-CLIENT   : .+ ;
-TIME     : [0-9]+ ('.' [0-9]+)? ;
-URI      : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;
-STRING   : .* ;
+CLIENT : .+ @string ;
+URI    : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;

@@ -1,27 +1,24 @@
 # Protected resource metadata (lws10-oauth; RFC 9728 with
-# authorization_servers REQUIRED). Other RFC 9728 or registered parameters have
-# to be added by name: JSG objects are closed.
+# authorization_servers REQUIRED)
 
 Metadata {
   resource:RESOURCE
   authorization_servers:[URI+]
   jwks_uri:URI?
-  scopes_supported:[STRING*]?
-  bearer_methods_supported:[METHOD*]?
-  resource_signing_alg_values_supported:[STRING*]?
-  resource_name:STRING?
+  scopes_supported:[@string*]?
+  bearer_methods_supported:["header"|"body"|"query"*]?
+  resource_signing_alg_values_supported:[@string*]?
+  resource_name:@string?
   resource_documentation:URI?
   resource_policy_uri:URI?
   resource_tos_uri:URI?
-  tls_client_certificate_bound_access_tokens:BOOL?
-  authorization_details_types_supported:[STRING*]?
-  dpop_signing_alg_values_supported:[STRING*]?
-  dpop_bound_access_tokens_required:BOOL?
-  signed_metadata:STRING?
+  tls_client_certificate_bound_access_tokens:@bool?
+  authorization_details_types_supported:[@string*]?
+  dpop_signing_alg_values_supported:[@string*]?
+  dpop_bound_access_tokens_required:@bool?
+  signed_metadata:@string?
+  ...
 }
 
 RESOURCE : 'https://' [^# ]+ ;
-METHOD   : 'header' | 'body' | 'query' ;
-BOOL     : 'true' | 'false' ;
 URI      : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;
-STRING   : .* ;
