@@ -1,0 +1,31 @@
+# LWS linkset resource (lws10-core, Linkset resource; RFC 9264 section 4.2)
+
+Linkset { linkset:[LinkContext* & Primary] }
+
+LinkContext { anchor:URIREF RELATION->targets }
+
+# The links that LWS requires
+Primary {
+  anchor:URIREF
+  linkset:[Target{1}]
+  describedby:[Target{1}]
+  "https://www.w3.org/ns/lws#storage":[Target{1}]
+  up:[Target{1}]?          # absent only for the storage root
+  type:[Target* & { href:LWS_TYPE ... }]
+  RELATION->targets
+}
+
+targets [Target+]
+Target {
+  href:URIREF
+  type:@string?
+  title:@string?
+  "title*":[{ value:@string language:@string? }*]?
+  hreflang:[@string*]?
+  media:@string?
+  ...
+}
+
+RELATION : [^ ]+ ;
+LWS_TYPE : 'https://www.w3.org/ns/lws#' ('Container' | 'DataResource') ;
+URIREF   : [^ ]* @string ;

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LWS type search result",
+  "description": "lws10-index, Type Search Service: a ContainerPage describing the matching resources.",
+  "type": "object",
+  "required": ["@context", "type", "totalItems", "items"],
+  "properties": {
+    "@context": { "$ref": "#/$defs/lwsContext" },
+    "type": { "const": "ContainerPage" },
+    "totalItems": { "type": "integer", "minimum": 0 },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": { "type": "string", "format": "uri-reference" },
+          "type": {
+            "anyOf": [
+              { "enum": ["DataResource", "Container"] },
+              {
+                "type": "array",
+                "items": { "type": "string" },
+                "contains": { "enum": ["DataResource", "Container"] }
+              }
+            ]
+          },
+          "representations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["format"],
+              "properties": {
+                "format": { "type": "string" },
+                "size": { "type": "integer", "minimum": 0 }
+              }
+            }
+          },
+          "modified": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "lwsContext": {
+      "anyOf": [
+        { "const": "https://www.w3.org/ns/lws/v1" },
+        { "type": "array", "contains": { "const": "https://www.w3.org/ns/lws/v1" } }
+      ]
+    }
+  }
+}

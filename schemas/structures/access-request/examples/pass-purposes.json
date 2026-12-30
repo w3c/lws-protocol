@@ -1,0 +1,48 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/lws/v1",
+    "https://www.w3.org/ns/lws/odrl/v1"
+  ],
+  "id": "https://access.example/request/1",
+  "type": [
+    "AccessRequest"
+  ],
+  "inbox": "https://id.example/agent/inbox/",
+  "storage": "https://storage.example/",
+  "access": [
+    {
+      "type": [
+        "Request"
+      ],
+      "uid": "https://access.example/request/1#policy",
+      "profile": "https://www.w3.org/TR/lws10-odrl-profile/",
+      "permission": [
+        {
+          "action": [
+            "read",
+            "create"
+          ],
+          "assignee": "https://id.example/agent",
+          "target": {
+            "type": "AssetCollection",
+            "source": "https://storage.example/root/projects/"
+          },
+          "constraint": [
+            {
+              "leftOperand": "purpose",
+              "operator": "isAnyOf",
+              "rightOperand": [
+                {
+                  "id": "https://purpose.example/collaboration"
+                },
+                {
+                  "id": "https://purpose.example/research"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

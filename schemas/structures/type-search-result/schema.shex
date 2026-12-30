@@ -1,0 +1,27 @@
+# LWS type search result (lws10-index, Type Search Service)
+# The published LWS context does not define ContainerPage, and scopes items and
+# totalItems to Container, so today this document yields no useful RDF. These
+# shapes describe it as read with contexts/index-proposed.jsonld.
+PREFIX lws:     <https://www.w3.org/ns/lws#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema:  <http://schema.org/>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+start = @<#ContainerPage>
+
+<#ContainerPage> {
+  a [ lws:ContainerPage ] ;
+  lws:totalItems xsd:integer MININCLUSIVE 0 ;
+  lws:items @<#Match> *
+}
+
+<#Match> IRI AND EXTRA a {
+  a [ lws:DataResource lws:Container ] + ;
+  lws:representations @<#Representation> * ;
+  dcterms:modified xsd:dateTime ?
+}
+
+<#Representation> {
+  dcterms:format xsd:string ;
+  schema:size xsd:long MININCLUSIVE 0 ?
+}

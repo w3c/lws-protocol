@@ -1,0 +1,48 @@
+# Storage description with type services (PR 260, lws10-index)
+
+Storage {
+  "@context":[CID, LWS, .*]
+  id:URI
+  type:("Storage"|["Storage"|URI* & "Storage"])
+  capability:[MoveResource|ExposedMetadata|OtherCapability*]?
+  service:[StorageRoot|NotificationService|OtherService* & StorageRoot & TypeIndex & TypeSearch]
+  verificationMethod:[VerificationMethod*]?
+  authentication:[URI|VerificationMethod*]?
+  ...
+}
+
+described = id:URI? conformsTo:[URI*]? ;
+
+# capabilities
+MoveResource    { described type:"MoveResource" appliesTo:[@string*]? preservesIdentifier:@bool? ... }
+ExposedMetadata { described type:"ExposedMetadata" properties:[URI*] ... }
+OtherCapability { described type:(@string - KNOWN_CAPABILITY|[@string+]) ... }
+
+# services
+StorageRoot {
+  id:URI?
+  type:"StorageRoot"
+  serviceEndpoint:URI
+  conformsTo:[URI* & "https://www.w3.org/TR/lws10-core/"]
+  ...
+}
+NotificationService { described type:"NotificationService" serviceEndpoint:URI subscriptionType:[@string*] ... }
+OtherService        { described type:(@string - KNOWN_SERVICE|[@string+]) serviceEndpoint:URI ... }
+TypeIndex           { type:"TypeIndexService" ... }
+TypeSearch          { type:"TypeSearchService" ... }
+
+# Controlled Identifiers 1.0
+VerificationMethod {
+  id:URI
+  type:@string
+  controller:URI
+  publicKeyJwk:{ kty:@string ... }?
+  publicKeyMultibase:@string?
+  ...
+}
+
+KNOWN_CAPABILITY : 'MoveResource' | 'ExposedMetadata' ;
+KNOWN_SERVICE    : 'StorageRoot' | 'NotificationService' ;
+LWS              : 'https://www.w3.org/ns/lws/v1' ;
+CID              : 'https://www.w3.org/ns/cid/v1' ;
+URI              : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;

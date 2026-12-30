@@ -1,0 +1,6 @@
+{
+  "type": [
+    "https://www.w3.org/ns/lws#Container"
+  ],
+  "@context": "https://www.w3.org/ns/lws/v1"
+}

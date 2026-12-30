@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenID Connect ID Token claims (PR 346)",
+  "description": "lws10-authn-openid as changed by PR 346: aud has to name both the client and the authorization server.",
+  "type": "object",
+  "required": ["sub", "iss", "azp", "aud", "exp", "iat"],
+  "properties": {
+    "sub": { "type": "string", "format": "uri" },
+    "iss": { "type": "string", "format": "uri" },
+    "azp": { "description": "The client identifier, which SHOULD be a URI.", "type": "string", "minLength": 1 },
+    "aud": {
+      "description": "MUST include the client identifier and the issuer identifier of the authorization server.",
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": { "type": "string" }
+    },
+    "exp": { "type": "number" },
+    "iat": { "type": "number" }
+  }
+}

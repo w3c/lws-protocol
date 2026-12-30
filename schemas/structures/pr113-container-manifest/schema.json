@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Container manifest (PR 113)",
+  "description": "lws10-core manifest-representation.md as proposed by PR 113, which predates the current container representation.",
+  "type": "object",
+  "required": ["@context", "id", "type", "totalItems", "items"],
+  "properties": {
+    "@context": { "const": "https://www.w3.org/ns/lws/v1" },
+    "id": { "type": "string", "format": "uri-reference" },
+    "type": {
+      "type": "array",
+      "items": { "type": "string" },
+      "allOf": [ { "contains": { "const": "Resource" } }, { "contains": { "const": "Container" } } ]
+    },
+    "totalItems": { "type": "integer", "minimum": 0 },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "mediaType"],
+        "properties": {
+          "id": { "type": "string", "format": "uri-reference" },
+          "type": {
+            "anyOf": [
+              { "const": "Resource" },
+              { "type": "array", "items": { "type": "string" }, "contains": { "const": "Resource" } }
+            ]
+          },
+          "mediaType": { "type": "string" },
+          "size": { "type": "integer", "minimum": 0 },
+          "modified": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# Webhook subscription request (lws10-core, Subscription Request;
+# lws10-notifications-webhook, Creating a Webhook Subscription)
+@prefix : <https://w3c.github.io/lws-protocol/schemas/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lws: <https://www.w3.org/ns/lws#> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+@prefix schema: <http://schema.org/> .
+
+:WebhookSubscriptionRequest a sh:NodeShape ;
+  sh:targetClass lws:WebhookSubscription ;
+  sh:targetSubjectsOf lws:topic ;
+  sh:property
+    [ sh:path rdf:type ; sh:hasValue lws:WebhookSubscription ],
+    [ sh:path lws:topic ; sh:nodeKind sh:IRI ; sh:minCount 1 ],
+    # REQUIRED in JSON, but the LWS context scopes "inbox" to AccessGrant and
+    # AccessRequest, so JSON-LD processing drops it here. Add sh:minCount 1
+    # once vocabulary.yml adds WebhookSubscription to the scope of ldp:inbox.
+    [ sh:path ldp:inbox ; sh:nodeKind sh:IRI ; sh:maxCount 1 ],
+    [ sh:path schema:expires ; sh:datatype xsd:dateTime ; sh:maxCount 1 ] .

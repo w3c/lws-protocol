@@ -1,0 +1,10 @@
+# Authorization details stating a purpose (PR 345; RFC 9396)
+# Exactly one of them states the purpose.
+
+AuthorizationDetails [Purpose|Other+ & Purpose{1}]
+
+Purpose { type:PROFILE purpose:URI ... }
+Other   { type:@string - PROFILE ... }
+
+PROFILE : 'https://www.w3.org/TR/lws10-odrl-profile/' ;
+URI     : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;

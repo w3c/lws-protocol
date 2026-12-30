@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LWS container representation",
+  "description": "lws10-core, Container Representation. A container and one page of its contents.",
+  "type": "object",
+  "required": ["@context", "id", "type", "totalItems", "items"],
+  "properties": {
+    "@context": { "$ref": "#/$defs/lwsContext" },
+    "id": { "type": "string", "format": "uri-reference" },
+    "type": { "const": "Container" },
+    "totalItems": { "type": "integer", "minimum": 0 },
+    "items": { "type": "array", "items": { "$ref": "#/$defs/containedResource" } }
+  },
+  "$defs": {
+    "lwsContext": {
+      "anyOf": [
+        { "const": "https://www.w3.org/ns/lws/v1" },
+        { "type": "array", "contains": { "const": "https://www.w3.org/ns/lws/v1" } }
+      ]
+    },
+    "containedResource": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "type": "string", "format": "uri-reference" },
+        "type": {
+          "anyOf": [
+            { "enum": ["DataResource", "Container"] },
+            {
+              "type": "array",
+              "items": { "type": "string" },
+              "contains": { "enum": ["DataResource", "Container"] }
+            }
+          ]
+        },
+        "representations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/representation" }
+        },
+        "modified": { "type": "string", "format": "date-time" }
+      },
+      "if": {
+        "properties": {
+          "type": {
+            "anyOf": [
+              { "const": "DataResource" },
+              { "type": "array", "contains": { "const": "DataResource" } }
+            ]
+          }
+        }
+      },
+      "then": { "required": ["representations"] }
+    },
+    "representation": {
+      "type": "object",
+      "required": ["format"],
+      "properties": {
+        "format": { "type": "string", "pattern": "^[^/\\s]+/[^/\\s]+" },
+        "size": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

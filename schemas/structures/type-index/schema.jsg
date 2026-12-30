@@ -1,0 +1,12 @@
+# LWS type index (lws10-index, Type Index Service)
+
+TypeIndex {
+  "@context":(LWS|[.* & LWS])
+  type:"TypeIndex"
+  totalItems:0..
+  items:[{ id:URI ... }*]
+  ...
+}
+
+LWS : 'https://www.w3.org/ns/lws/v1' ;
+URI : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;

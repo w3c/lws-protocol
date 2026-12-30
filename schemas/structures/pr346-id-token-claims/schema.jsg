@@ -1,0 +1,18 @@
+# OpenID Connect ID Token claims (lws10-authn-openid as changed by PR 346)
+
+Claims {
+  sub:URI
+  iss:URI
+  azp:CLIENT
+  aud:[@string{2,} & $azp]     # the client and the authorization server
+  exp:@number
+  iat:@number
+  auth_time:@number?
+  nonce:@string?
+  acr:@string?
+  amr:[@string*]?
+  ...
+}
+
+CLIENT : .+ @string ;
+URI    : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;

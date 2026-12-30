@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JOSE header of an LWS token",
+  "description": "Protected header of access tokens (lws10-oauth) and authentication credentials (lws10-authn-*). The payloads are separate structures.",
+  "type": "object",
+  "required": ["alg"],
+  "properties": {
+    "alg": { "type": "string", "minLength": 1, "not": { "const": "none" } },
+    "typ": { "type": "string" },
+    "kid": { "type": "string" }
+  }
+}

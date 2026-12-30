@@ -1,0 +1,21 @@
+# LWS type search result (lws10-index, Type Search Service)
+
+ContainerPage {
+  "@context":(LWS|[.* & LWS])
+  type:"ContainerPage"
+  totalItems:0..
+  items:[Match*]
+  ...
+}
+Match {
+  id:URIREF
+  type:(LWS_TYPE|[@string* & LWS_TYPE])
+  representations:[{ format:@string size:0..? ... }*]?
+  modified:DATETIME?
+  ...
+}
+
+LWS_TYPE : 'DataResource' | 'Container' ;
+LWS      : 'https://www.w3.org/ns/lws/v1' ;
+URIREF   : [^ ]* @string ;
+DATETIME : [0-9]{4} '-' [0-9]{2} '-' [0-9]{2} 'T' [0-9]{2} ':' [0-9]{2} ':' [0-9]{2} ('.' [0-9]+)? ('Z' | [+\u002D] [0-9]{2} ':' [0-9]{2}) ;

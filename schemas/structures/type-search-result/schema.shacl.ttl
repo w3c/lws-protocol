@@ -1,0 +1,31 @@
+# LWS type search result (lws10-index, Type Search Service)
+# The published LWS context does not define ContainerPage, and scopes items and
+# totalItems to Container, so today this document yields no useful RDF. These
+# shapes describe it as read with contexts/index-proposed.jsonld.
+@prefix : <https://w3c.github.io/lws-protocol/schemas/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lws: <https://www.w3.org/ns/lws#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+
+:ContainerPage a sh:NodeShape ;
+  sh:targetClass lws:ContainerPage ;
+  sh:targetSubjectsOf lws:totalItems, lws:items ;
+  sh:property
+    [ sh:path rdf:type ; sh:hasValue lws:ContainerPage ],
+    [ sh:path lws:totalItems ; sh:datatype xsd:integer ; sh:minInclusive 0 ;
+      sh:minCount 1 ; sh:maxCount 1 ],
+    [ sh:path lws:items ; sh:node :Match ] .
+
+:Match a sh:NodeShape ;
+  sh:nodeKind sh:IRI ;
+  sh:property
+    [ sh:path rdf:type ; sh:qualifiedMinCount 1 ;
+      sh:qualifiedValueShape [ sh:in ( lws:DataResource lws:Container ) ] ],
+    [ sh:path lws:representations ; sh:node [
+        sh:property
+          [ sh:path dcterms:format ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+          [ sh:path schema:size ; sh:datatype xsd:long ; sh:minInclusive 0 ; sh:maxCount 1 ] ] ],
+    [ sh:path dcterms:modified ; sh:datatype xsd:dateTime ; sh:maxCount 1 ] .

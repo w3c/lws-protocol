@@ -1,0 +1,9 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/lws/v1"
+  ],
+  "type": "HttpStreamingSubscription",
+  "topic": [
+    "https://storage.example/st793u"
+  ]
+}

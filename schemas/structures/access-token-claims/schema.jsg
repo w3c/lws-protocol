@@ -1,0 +1,16 @@
+# LWS access token claims (lws10-oauth; RFC 9068)
+
+Claims {
+  sub:URI
+  iss:URI
+  client_id:URI
+  aud:(@string|[@string+])
+  exp:@number
+  iat:@number
+  nbf:@number?
+  jti:@string
+  scope:@string?
+  ...
+}
+
+URI : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;

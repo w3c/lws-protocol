@@ -1,0 +1,33 @@
+# LWS ODRL profile description (lws10-odrl-profile/profile.jsonld)
+@prefix : <https://w3c.github.io/lws-protocol/schemas/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lws: <https://www.w3.org/ns/lws#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+:Profile a sh:NodeShape ;
+  sh:targetClass skos:Collection ;
+  sh:targetSubjectsOf skos:member ;
+  sh:nodeKind sh:IRI ;
+  sh:property
+    [ sh:path rdf:type ; sh:hasValue skos:Collection ],
+    [ sh:path dcterms:title ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+    [ sh:path skos:member ; sh:minCount 1 ;
+      sh:or ( [ sh:node :Action ] [ sh:node :LeftOperand ] [ sh:node :PartyCollection ] ) ] .
+
+:Action a sh:NodeShape ;
+  sh:property
+    [ sh:path rdf:type ; sh:hasValue odrl:Action ],
+    [ sh:path rdf:type ; sh:hasValue skos:Concept ],
+    [ sh:path odrl:includedIn ; sh:nodeKind sh:IRI ; sh:minCount 1 ] .
+
+:LeftOperand a sh:NodeShape ;
+  sh:property
+    [ sh:path rdf:type ; sh:hasValue odrl:LeftOperand ],
+    [ sh:path rdf:type ; sh:hasValue skos:Concept ] .
+
+:PartyCollection a sh:NodeShape ;
+  sh:property [ sh:path rdf:type ; sh:hasValue odrl:PartyCollection ] .

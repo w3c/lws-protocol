@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LWS access grant",
+  "description": "lws10-access Data Model, with access policies from lws10-odrl-profile.",
+  "type": "object",
+  "required": ["@context", "type", "storage", "access"],
+  "properties": {
+    "@context": {
+      "type": "array",
+      "allOf": [
+        { "contains": { "const": "https://www.w3.org/ns/lws/v1" } },
+        { "contains": { "const": "https://www.w3.org/ns/lws/odrl/v1" } }
+      ]
+    },
+    "id": { "type": "string", "format": "uri" },
+    "type": { "$ref": "#/$defs/includesAccessGrant" },
+    "storage": { "type": "string", "format": "uri" },
+    "inbox": { "type": "string", "format": "uri" },
+    "access": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/policy" } }
+  },
+  "$defs": {
+    "includesAccessGrant": {
+      "anyOf": [
+        { "const": "AccessGrant" },
+        { "type": "array", "items": { "type": "string" }, "contains": { "const": "AccessGrant" } }
+      ]
+    },
+    "policy": {
+      "type": "object",
+      "required": ["type", "uid", "profile", "permission"],
+      "properties": {
+        "type": {
+          "anyOf": [
+            { "const": "Agreement" },
+            { "type": "array", "items": { "type": "string" }, "contains": { "const": "Agreement" } }
+          ]
+        },
+        "uid": { "type": "string", "format": "uri" },
+        "profile": { "const": "https://www.w3.org/TR/lws10-odrl-profile/" },
+        "permission": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/permission" } }
+      }
+    },
+    "permission": {
+      "type": "object",
+      "required": ["action", "assigner", "assignee", "target"],
+      "properties": {
+        "action": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "enum": ["read", "modify", "create", "delete"] }
+        },
+        "assigner": { "type": "string", "format": "uri" },
+        "assignee": { "type": "string", "format": "uri" },
+        "target": {
+          "anyOf": [
+            { "$ref": "#/$defs/target" },
+            { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/target" } }
+          ]
+        },
+        "constraint": { "type": "array", "items": { "$ref": "#/$defs/constraint" } }
+      }
+    },
+    "target": {
+      "anyOf": [
+        { "type": "string", "format": "uri" },
+        {
+          "type": "object",
+          "required": ["type", "source"],
+          "properties": {
+            "type": {
+              "anyOf": [
+                { "const": "AssetCollection" },
+                { "type": "array", "contains": { "const": "AssetCollection" } }
+              ]
+            },
+            "source": { "type": "string", "format": "uri" },
+            "refinement": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/constraint" } }
+          }
+        }
+      ]
+    },
+    "constraint": {
+      "type": "object",
+      "required": ["leftOperand", "operator", "rightOperand"],
+      "properties": {
+        "leftOperand": { "enum": ["client", "purpose", "dateTime", "format", "type"] },
+        "operator": {
+          "enum": ["eq", "neq", "lt", "gt", "lteq", "gteq", "isAnyOf", "isAllOf", "isNoneOf"]
+        },
+        "rightOperand": {
+          "anyOf": [
+            { "$ref": "#/$defs/operand" },
+            { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/operand" } }
+          ]
+        }
+      },
+      "if": { "properties": { "leftOperand": { "const": "dateTime" } } },
+      "then": {
+        "properties": {
+          "rightOperand": {
+            "type": "object",
+            "required": ["@value", "type"],
+            "properties": {
+              "@value": { "type": "string", "format": "date-time" },
+              "type": { "const": "xsd:dateTime" }
+            }
+          }
+        }
+      }
+    },
+    "operand": {
+      "anyOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "required": ["id"],
+          "properties": { "id": { "type": "string", "format": "uri" } },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["@value", "type"],
+          "properties": { "@value": { "type": "string" }, "type": { "type": "string" } },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

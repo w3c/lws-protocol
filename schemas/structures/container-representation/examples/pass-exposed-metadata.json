@@ -1,0 +1,34 @@
+{
+  "@context": "https://www.w3.org/ns/lws/v1",
+  "id": "/alice/notes/",
+  "type": "Container",
+  "totalItems": 2,
+  "items": [
+    {
+      "type": "DataResource",
+      "id": "/alice/notes/shoppinglist.txt",
+      "representations": [
+        {
+          "format": "text/plain",
+          "size": 47
+        }
+      ],
+      "modified": "2025-11-24T12:00:00Z",
+      "http://www.w3.org/2000/01/rdf-schema#label": "Shopping list"
+    },
+    {
+      "type": [
+        "DataResource",
+        "http://example.org/customType"
+      ],
+      "id": "/alice/notes/todo.json",
+      "representations": [
+        {
+          "format": "application/json",
+          "size": 2048
+        }
+      ],
+      "modified": "2025-11-24T13:00:00Z"
+    }
+  ]
+}

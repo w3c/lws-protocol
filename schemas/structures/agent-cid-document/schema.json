@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent's controlled identifier document",
+  "description": "lws10-authn-openid and lws10-authn-ssi-cid: a CID 1.0 document describing an agent.",
+  "type": "object",
+  "required": ["@context", "id"],
+  "properties": {
+    "@context": {
+      "anyOf": [
+        { "const": "https://www.w3.org/ns/cid/v1" },
+        { "type": "array", "contains": { "const": "https://www.w3.org/ns/cid/v1" } }
+      ]
+    },
+    "id": { "type": "string", "format": "uri" },
+    "controller": { "$ref": "#/$defs/uriOrUris" },
+    "verificationMethod": { "type": "array", "items": { "$ref": "#/$defs/verificationMethod" } },
+    "authentication": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          { "type": "string", "format": "uri" },
+          { "$ref": "#/$defs/verificationMethod" }
+        ]
+      }
+    },
+    "service": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "serviceEndpoint"],
+        "properties": {
+          "id": { "type": "string", "format": "uri" },
+          "type": {
+            "anyOf": [
+              { "type": "string" },
+              { "type": "array", "minItems": 1, "items": { "type": "string" } }
+            ]
+          },
+          "serviceEndpoint": { "type": "string", "format": "uri" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "uriOrUris": {
+      "anyOf": [
+        { "type": "string", "format": "uri" },
+        { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
+      ]
+    },
+    "verificationMethod": {
+      "type": "object",
+      "required": ["id", "type", "controller"],
+      "properties": {
+        "id": { "type": "string", "format": "uri" },
+        "type": { "type": "string" },
+        "controller": { "type": "string", "format": "uri" },
+        "publicKeyJwk": { "type": "object", "required": ["kty"], "not": { "required": ["d"] } },
+        "publicKeyMultibase": { "type": "string", "pattern": "^z" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "JsonWebKey" } } },
+          "then": { "required": ["publicKeyJwk"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "Multikey" } } },
+          "then": { "required": ["publicKeyMultibase"] }
+        }
+      ]
+    }
+  }
+}

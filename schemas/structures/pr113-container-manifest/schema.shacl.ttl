@@ -1,0 +1,28 @@
+# Container manifest (PR 113, manifest-representation.md)
+# Uses the context in PR 113, which maps several terms to Activity Streams
+# where the current LWS context uses lws:, dcterms: and schema:.
+@prefix : <https://w3c.github.io/lws-protocol/schemas/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lws: <https://www.w3.org/ns/lws#> .
+@prefix as: <https://www.w3.org/ns/activitystreams#> .
+@prefix schema: <https://schema.org/> .
+
+:Manifest a sh:NodeShape ;
+  sh:targetSubjectsOf as:totalItems, lws:items ;
+  sh:nodeKind sh:IRI ;
+  sh:property
+    [ sh:path rdf:type ; sh:hasValue lws:Resource ],
+    [ sh:path rdf:type ; sh:hasValue lws:Container ],
+    [ sh:path as:totalItems ; sh:datatype xsd:integer ; sh:minInclusive 0 ;
+      sh:minCount 1 ; sh:maxCount 1 ],
+    [ sh:path lws:items ; sh:node :Member ] .
+
+:Member a sh:NodeShape ;
+  sh:nodeKind sh:IRI ;
+  sh:property
+    [ sh:path rdf:type ; sh:hasValue lws:Resource ],
+    [ sh:path as:mediaType ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+    [ sh:path schema:size ; sh:datatype xsd:long ; sh:minInclusive 0 ; sh:maxCount 1 ],
+    [ sh:path as:updated ; sh:datatype xsd:dateTime ; sh:maxCount 1 ] .

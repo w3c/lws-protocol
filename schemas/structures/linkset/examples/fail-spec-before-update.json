@@ -1,0 +1,12 @@
+{
+  "linkset": [
+    {
+      "anchor": "/alice/personalinfo.json",
+      "describedby": [
+        {
+          "href": "/schemas/personal-info.json"
+        }
+      ]
+    }
+  ]
+}

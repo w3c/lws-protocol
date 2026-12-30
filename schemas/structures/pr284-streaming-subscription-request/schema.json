@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HTTP streaming subscription request (PR 284)",
+  "description": "lws10-notifications-http-streaming, Creating an HTTP Streaming Subscription.",
+  "type": "object",
+  "required": ["@context", "type", "topic"],
+  "properties": {
+    "@context": { "$ref": "#/$defs/lwsContext" },
+    "type": { "const": "HttpStreamingSubscription" },
+    "topic": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
+  },
+  "$defs": {
+    "lwsContext": {
+      "anyOf": [
+        { "const": "https://www.w3.org/ns/lws/v1" },
+        { "type": "array", "contains": { "const": "https://www.w3.org/ns/lws/v1" } }
+      ]
+    }
+  }
+}

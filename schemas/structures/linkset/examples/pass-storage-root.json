@@ -1,0 +1,29 @@
+{
+  "linkset": [
+    {
+      "anchor": "/root/",
+      "linkset": [
+        {
+          "href": "/root/.meta",
+          "type": "application/linkset+json"
+        }
+      ],
+      "describedby": [
+        {
+          "href": "/root/.description",
+          "type": "text/turtle"
+        }
+      ],
+      "https://www.w3.org/ns/lws#storage": [
+        {
+          "href": "https://storage.example/"
+        }
+      ],
+      "type": [
+        {
+          "href": "https://www.w3.org/ns/lws#Container"
+        }
+      ]
+    }
+  ]
+}

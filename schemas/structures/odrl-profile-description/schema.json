@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LWS ODRL profile description",
+  "description": "lws10-odrl-profile/profile.jsonld: the profile and the terms it adds to ODRL.",
+  "type": "object",
+  "required": [
+    "@context",
+    "id",
+    "type",
+    "title",
+    "member"
+  ],
+  "properties": {
+    "@context": {
+      "type": "object"
+    },
+    "id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "type": {
+      "const": "skos:Collection"
+    },
+    "title": {
+      "type": "string"
+    },
+    "member": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/odrlClass"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "contains": {
+                  "$ref": "#/$defs/odrlClass"
+                }
+              }
+            ]
+          },
+          "includedIn": {
+            "type": "string"
+          }
+        },
+        "if": {
+          "properties": {
+            "type": {
+              "anyOf": [
+                {
+                  "const": "odrl:Action"
+                },
+                {
+                  "type": "array",
+                  "contains": {
+                    "const": "odrl:Action"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "includedIn"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "odrlClass": {
+      "enum": [
+        "odrl:Action",
+        "odrl:LeftOperand",
+        "odrl:PartyCollection"
+      ]
+    }
+  }
+}

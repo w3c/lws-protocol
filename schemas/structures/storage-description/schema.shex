@@ -1,0 +1,69 @@
+# LWS storage description resource (lws10-core, Storage Description Resource)
+PREFIX lws:     <https://www.w3.org/ns/lws#>
+PREFIX did:     <https://www.w3.org/ns/did#>
+PREFIX sec:     <https://w3id.org/security#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+start = @<#Storage>
+
+<#Storage> IRI AND EXTRA a {
+  a [ lws:Storage ] ;
+  lws:capability @<#Capability> * ;
+  did:service @<#StorageRoot> ;
+  did:service @<#Service> * ;
+  sec:verificationMethod @<#VerificationMethod> * ;
+  sec:authenticationMethod IRI *
+}
+
+<#Capability> @<#MoveResource> OR @<#ExposedMetadata> OR @<#ExtensionCapability>
+
+<#MoveResource> {
+  a [ lws:MoveResource ] ;
+  # the context maps these to strings rather than to class IRIs
+  lws:appliesTo xsd:string * ;
+  lws:preservesIdentifier xsd:boolean ? ;
+  dcterms:conformsTo IRI *
+}
+
+<#ExposedMetadata> {
+  a [ lws:ExposedMetadata ] ;
+  # The spec requires IRIs, but vocabulary.yml gives lws:properties a range
+  # of xsd:boolean, so the context yields e.g. "http://…"^^xsd:boolean.
+  lws:properties . + ;
+  dcterms:conformsTo IRI *
+}
+
+<#ExtensionCapability> {
+  a [ . - lws:MoveResource - lws:ExposedMetadata ] + ;
+  dcterms:conformsTo IRI *
+}
+
+<#Service> @<#StorageRoot> OR @<#NotificationService> OR @<#OtherService>
+
+<#StorageRoot> EXTRA dcterms:conformsTo {
+  a [ lws:StorageRoot ] ;
+  did:serviceEndpoint IRI ;
+  dcterms:conformsTo [ <https://www.w3.org/TR/lws10-core/> ]
+}
+
+<#NotificationService> {
+  a [ lws:NotificationService ] ;
+  did:serviceEndpoint IRI ;
+  lws:subscriptionType xsd:string + ;
+  dcterms:conformsTo IRI *
+}
+
+<#OtherService> {
+  a [ . - lws:StorageRoot - lws:NotificationService ] + ;
+  did:serviceEndpoint IRI ;
+  dcterms:conformsTo IRI *
+}
+
+<#VerificationMethod> IRI AND {
+  a IRI ;
+  sec:controller IRI ;
+  sec:publicKeyJwk rdf:JSON ? ;
+  sec:publicKeyMultibase sec:multibase ?
+}

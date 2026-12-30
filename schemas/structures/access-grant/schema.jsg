@@ -1,0 +1,58 @@
+# LWS access grant (lws10-access Data Model; policies from lws10-odrl-profile)
+
+AccessGrant {
+  "@context":[.* & LWS & ODRL]
+  id:URI?
+  type:("AccessGrant"|[@string* & "AccessGrant"])
+  storage:URI
+  inbox:URI?
+  access:[Policy+]
+  ...
+}
+
+Policy {
+  type:("Agreement"|[@string* & "Agreement"])
+  uid:URI
+  profile:"https://www.w3.org/TR/lws10-odrl-profile/"
+  permission:[Permission+]
+  ...
+}
+
+Permission {
+  action:[("read"|"modify"|"create"|"delete")+]
+  assigner:URI
+  assignee:URI
+  target:(URI|AssetCollection|[URI|AssetCollection+])
+  constraint:[constraint*]?
+  ...
+}
+
+AssetCollection {
+  type:("AssetCollection"|[@string* & "AssetCollection"])
+  source:URI
+  refinement:[constraint+]?
+  ...
+}
+
+constraint = TemporalConstraint | OtherConstraint ;
+TemporalConstraint {
+  leftOperand:"dateTime"
+  operator:OPERATOR
+  rightOperand:{ "@value":DATETIME type:"xsd:dateTime" }
+  ...
+}
+OtherConstraint {
+  leftOperand:("client"|"purpose"|"format"|"type")
+  operator:OPERATOR
+  rightOperand:(operand|[operand+])
+  ...
+}
+operand = @string | Node | Value ;
+Node  { id:URI }
+Value { "@value":@string type:@string }
+
+OPERATOR : 'eq' | 'neq' | 'lt' | 'gt' | 'lteq' | 'gteq' | 'isAnyOf' | 'isAllOf' | 'isNoneOf' ;
+LWS      : 'https://www.w3.org/ns/lws/v1' ;
+ODRL     : 'https://www.w3.org/ns/lws/odrl/v1' ;
+URI      : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;
+DATETIME : [0-9]{4} '-' [0-9]{2} '-' [0-9]{2} 'T' [0-9]{2} ':' [0-9]{2} ':' [0-9]{2} ('.' [0-9]+)? ('Z' | [+\u002D] [0-9]{2} ':' [0-9]{2}) ;

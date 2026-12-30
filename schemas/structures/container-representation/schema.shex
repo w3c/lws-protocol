@@ -1,0 +1,30 @@
+# LWS container representation (lws10-core, Container Representation)
+PREFIX lws:     <https://www.w3.org/ns/lws#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema:  <http://schema.org/>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+start = @<#Container>
+
+<#Container> IRI AND EXTRA a {
+  a [ lws:Container ] ;
+  lws:totalItems xsd:integer MININCLUSIVE 0 ;
+  # An empty "items" array leaves no trace in RDF, so zero is allowed.
+  lws:items ( @<#ContainedContainer> OR @<#DataResource> ) *
+}
+
+<#ContainedContainer> IRI AND EXTRA a {
+  a [ lws:Container ] ;
+  dcterms:modified xsd:dateTime ?
+}
+
+<#DataResource> IRI AND EXTRA a {
+  a [ lws:DataResource ] ;
+  lws:representations @<#Representation> + ;
+  dcterms:modified xsd:dateTime ?
+}
+
+<#Representation> {
+  dcterms:format xsd:string /^[^\/ ]+\/[^\/ ]+/ ;
+  schema:size xsd:long MININCLUSIVE 0 ?
+}

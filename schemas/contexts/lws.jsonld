@@ -1,0 +1,195 @@
+{
+  "@context": {
+    "@protected": true,
+    "AccessGrant": {
+      "@context": {
+        "@protected": true,
+        "access": "https://www.w3.org/ns/lws#access",
+        "id": "@id",
+        "inbox": {
+          "@id": "http://www.w3.org/ns/ldp#inbox",
+          "@type": "@id"
+        },
+        "storage": {
+          "@id": "https://www.w3.org/ns/lws#storage",
+          "@type": "@id"
+        },
+        "type": "@type"
+      },
+      "@id": "https://www.w3.org/ns/lws#AccessGrant"
+    },
+    "AccessGrantService": "https://www.w3.org/ns/lws#AccessGrantService",
+    "AccessRequest": {
+      "@context": {
+        "@protected": true,
+        "access": "https://www.w3.org/ns/lws#access",
+        "id": "@id",
+        "inbox": {
+          "@id": "http://www.w3.org/ns/ldp#inbox",
+          "@type": "@id"
+        },
+        "storage": {
+          "@id": "https://www.w3.org/ns/lws#storage",
+          "@type": "@id"
+        },
+        "type": "@type"
+      },
+      "@id": "https://www.w3.org/ns/lws#AccessRequest"
+    },
+    "AccessRequestService": "https://www.w3.org/ns/lws#AccessRequestService",
+    "Container": {
+      "@context": {
+        "@protected": true,
+        "id": "@id",
+        "items": "https://www.w3.org/ns/lws#items",
+        "totalItems": "https://www.w3.org/ns/lws#totalItems",
+        "type": "@type"
+      },
+      "@id": "https://www.w3.org/ns/lws#Container"
+    },
+    "Create": "https://www.w3.org/ns/activitystreams#Create",
+    "DataResource": {
+      "@context": {
+        "@protected": true,
+        "id": "@id",
+        "modified": {
+          "@id": "http://purl.org/dc/terms/modified",
+          "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+        },
+        "representations": {
+          "@context": {
+            "@protected": true,
+            "format": "http://purl.org/dc/terms/format",
+            "id": "@id",
+            "size": {
+              "@id": "http://schema.org/size",
+              "@type": "http://www.w3.org/2001/XMLSchema#long"
+            },
+            "type": "@type"
+          },
+          "@id": "https://www.w3.org/ns/lws#representations"
+        },
+        "type": "@type"
+      },
+      "@id": "https://www.w3.org/ns/lws#DataResource"
+    },
+    "Delete": "https://www.w3.org/ns/activitystreams#Delete",
+    "ExposedMetadata": {
+      "@context": {
+        "@protected": true,
+        "id": "@id",
+        "properties": {
+          "@id": "https://www.w3.org/ns/lws#properties",
+          "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+        },
+        "type": "@type"
+      },
+      "@id": "https://www.w3.org/ns/lws#ExposedMetadata"
+    },
+    "Move": "https://www.w3.org/ns/activitystreams#Move",
+    "MoveResource": {
+      "@context": {
+        "@protected": true,
+        "appliesTo": "https://www.w3.org/ns/lws#appliesTo",
+        "id": "@id",
+        "preservesIdentifier": {
+          "@id": "https://www.w3.org/ns/lws#preservesIdentifier",
+          "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+        },
+        "type": "@type"
+      },
+      "@id": "https://www.w3.org/ns/lws#MoveResource"
+    },
+    "Notification": {
+      "@context": {
+        "@protected": true,
+        "activity": {
+          "@context": {
+            "@protected": true,
+            "actor": {
+              "@id": "https://www.w3.org/ns/activitystreams#actor",
+              "@type": "@id"
+            },
+            "id": "@id",
+            "object": {
+              "@id": "https://www.w3.org/ns/activitystreams#object",
+              "@type": "@id"
+            },
+            "origin": {
+              "@id": "https://www.w3.org/ns/activitystreams#origin",
+              "@type": "@id"
+            },
+            "published": {
+              "@id": "https://www.w3.org/ns/activitystreams#published",
+              "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+            },
+            "target": {
+              "@id": "https://www.w3.org/ns/activitystreams#target",
+              "@type": "@id"
+            },
+            "type": "@type"
+          },
+          "@id": "https://www.w3.org/ns/lws#activity"
+        },
+        "id": "@id",
+        "storage": {
+          "@id": "https://www.w3.org/ns/lws#storage",
+          "@type": "@id"
+        },
+        "type": "@type"
+      },
+      "@id": "https://www.w3.org/ns/lws#Notification"
+    },
+    "NotificationService": {
+      "@context": {
+        "@protected": true,
+        "id": "@id",
+        "subscriptionType": "https://www.w3.org/ns/lws#subscriptionType",
+        "type": "@type"
+      },
+      "@id": "https://www.w3.org/ns/lws#NotificationService"
+    },
+    "OpenIdProvider": "https://www.w3.org/ns/lws#OpenIdProvider",
+    "PreferLinkRelations": "https://www.w3.org/ns/lws#PreferLinkRelations",
+    "Storage": {
+      "@context": {
+        "@protected": true,
+        "capability": "https://www.w3.org/ns/lws#capability",
+        "id": "@id",
+        "type": "@type"
+      },
+      "@id": "https://www.w3.org/ns/lws#Storage"
+    },
+    "StorageResource": "https://www.w3.org/ns/lws#StorageResource",
+    "StorageRoot": "https://www.w3.org/ns/lws#StorageRoot",
+    "Update": "https://www.w3.org/ns/activitystreams#Update",
+    "WebhookSubscription": {
+      "@context": {
+        "@protected": true,
+        "expires": {
+          "@id": "http://schema.org/expires",
+          "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+        },
+        "id": "@id",
+        "subscription": {
+          "@id": "https://www.w3.org/ns/lws#subscription",
+          "@type": "@id"
+        },
+        "type": "@type"
+      },
+      "@id": "https://www.w3.org/ns/lws#WebhookSubscription"
+    },
+    "client": "https://www.w3.org/ns/lws#client",
+    "conformsTo": {
+      "@id": "http://purl.org/dc/terms/conformsTo",
+      "@type": "@id"
+    },
+    "create": "https://www.w3.org/ns/lws#create",
+    "id": "@id",
+    "topic": {
+      "@id": "https://www.w3.org/ns/lws#topic",
+      "@type": "@id"
+    },
+    "type": "@type"
+  }
+}

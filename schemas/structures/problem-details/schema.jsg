@@ -1,0 +1,12 @@
+# Problem details (RFC 9457), as used by lws10-core, Moving resources.
+
+Problem {
+  type:URIREF?
+  title:@string?
+  status:100..599?
+  detail:@string?
+  instance:URIREF?
+  ...
+}
+
+URIREF : [^ ]* @string ;

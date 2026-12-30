@@ -1,0 +1,559 @@
+# Hand-maintained index of the JSON and RDF structures in the LWS specs and
+# open pull requests. tools/update.mjs reads this to extract examples from the
+# specs; tools/build.mjs reads it to write manifests/ and catalog.json.
+#
+# source   doc: path in the repository; ref: "main" or a pull request number;
+#          after: literal text that precedes the example; value: which JSON
+#          value after that text (default 0); url: the rendered section;
+#          merged: true reads GitHub's trial merge of the pull request with
+#          main instead of its head. That is only current while the pull
+#          request has no conflicts.
+# graft    puts a fragment from the spec at a path in another example.
+# of/set   derives an example from another one by editing it.
+# fails    examples in the specs that break the specs' own rules. Do not invent
+#          negative examples.
+# deviates validators whose verdict differs from the list the example is in,
+#          and why. The tests check these too.
+# authored true for examples that come from the spec's prose, not its examples.
+
+repository: w3c/lws-protocol
+site: https://w3c.github.io/lws-protocol/
+
+contexts:
+  lws: { url: https://www.w3.org/ns/lws/v1, vocabulary: { doc: lws10-vocab/vocabulary.yml, ref: main } }
+  lws-pr260: { url: https://www.w3.org/ns/lws/v1, vocabulary: { doc: lws10-vocab/vocabulary.yml, ref: 260, merged: true } }
+  lws-pr284: { url: https://www.w3.org/ns/lws/v1, vocabulary: { doc: lws10-vocab/vocabulary.yml, ref: 284 } }
+  lws-pr113: { url: https://www.w3.org/ns/lws/v1, source: { doc: lws10-core/jsonld-context.md, ref: 113, after: The context is defined as follows } }
+  odrl: { url: https://www.w3.org/ns/lws/odrl/v1, source: { doc: lws10-odrl-profile/context.jsonld, ref: main } }
+  cid: { url: https://www.w3.org/ns/cid/v1, fetch: https://www.w3.org/ns/cid/v1 }
+  as2: { url: https://www.w3.org/ns/activitystreams, fetch: https://www.w3.org/ns/activitystreams }
+  web-cid: { url: https://www.w3.org/ns/web-cid/v1, source: { doc: ident-cid-web/index.html, ref: 96, after: 'Web-CID JSON-LD Context Document:' } }
+  index-proposed: { url: urn:lws-index-proposed, authored: true }
+
+structures:
+
+# ---------------------------------------------------------------- core
+- id: container-representation
+  title: Container representation
+  group: Core
+  mediaType: application/ld+json; profile="https://www.w3.org/ns/lws/v1"
+  rdf: { base: https://storage.example/alice/notes/, focus: "{FOCUS <https://www.w3.org/ns/lws#items> _}" }
+  passes:
+  - id: two-resources
+    label: container with two data resources
+    source: { doc: lws10-core/container-representation.md, ref: main, after: "#### Example Container Representation", url: lws10-core/#container-representation }
+  - id: read-response
+    label: response to reading a container
+    source: { doc: lws10-core/Operations/read-resource.md, ref: main, after: "```json", url: lws10-core/#read-resource }
+  - id: page-1
+    label: first page of a paginated container
+    source: { doc: lws10-core/lws-media-type.md, ref: main, after: "Response (first page):", url: lws10-core/#pagination }
+  - id: page-2
+    label: middle page of a paginated container
+    source: { doc: lws10-core/lws-media-type.md, ref: main, after: "Response (middle page):", url: lws10-core/#pagination }
+  - id: empty
+    label: empty container
+    authored: true
+    basis: '"If the container is empty, this MUST be an empty array."'
+    of: two-resources
+    set: { /items: [], /totalItems: 0 }
+  - id: exposed-metadata
+    label: item with a property exposed from its description resource
+    authored: true
+    basis: 'Enriching contained resource descriptions: "The predicates MUST be serialized as full IRIs."'
+    of: two-resources
+    set: { "/items/0/http:~1~1www.w3.org~12000~101~1rdf-schema#label": Shopping list }
+
+- id: storage-description
+  title: Storage description resource
+  group: Core
+  mediaType: application/cid
+  rdf: { base: https://storage.example/, focus: "{FOCUS <https://www.w3.org/ns/did#service> _}" }
+  passes:
+  - id: minimal
+    label: minimum storage description
+    source: { doc: lws10-core/Discovery.html, ref: main, after: 'id="example-storage-description-minimal"', url: lws10-core/#example-storage-description-minimal }
+  - id: move-resource
+    label: advertises that clients may move resources
+    source: { doc: lws10-core/Discovery.html, ref: main, after: 'id="example-storage-description-move"', url: lws10-core/#example-storage-description-move }
+  - id: full
+    label: extension capabilities and services
+    source: { doc: lws10-core/Discovery.html, ref: main, after: 'id="example-storage-description-resource"', url: lws10-core/#example-storage-description-resource }
+  - id: notification-service
+    label: with a notification service
+    source: { doc: lws10-core/Notifications.html, ref: main, after: 'title="Storage description with notification service"', url: lws10-core/#notification-discovery }
+  - id: signing-key
+    label: with a key for signing webhook deliveries
+    source: { doc: lws10-notifications-webhook/index.html, ref: main, after: 'title="Storage description with verification method and authentication relationship"', url: lws10-notifications-webhook/#webhook-authentication }
+  - id: access-services
+    label: with access request and access grant services
+    source: { doc: lws10-access/index.html, ref: main, after: 'title="Storage Description with access request and grant services"', url: lws10-access/#access-discovery }
+  - id: exposed-metadata
+    label: with an ExposedMetadata capability
+    authored: true
+    basis: 'Capability ExposedMetadata, which has the note "Maybe include an example here?"'
+    of: minimal
+    set: { /capability: [ { type: ExposedMetadata, properties: ["http://www.w3.org/2000/01/rdf-schema#label", "http://purl.org/dc/terms/subject"] } ] }
+
+- id: linkset
+  title: Linkset resource
+  group: Core
+  mediaType: application/linkset+json
+  note: >-
+    RFC 9264 appendix A shows how a server can offer a JSON-LD context for a linkset, but LWS does
+    not define one, so there is no RDF here.
+  passes:
+  - id: data-resource
+    label: linkset of a data resource
+    authored: true
+    basis: 'Linkset resource, whose example is still "TODO put an example linkset here"'
+    json:
+      linkset:
+      - anchor: /alice/notes/shoppinglist.txt
+        linkset: [ { href: /alice/notes/shoppinglist.txt.meta, type: application/linkset+json } ]
+        describedby: [ { href: /alice/notes/shoppinglist.txt.description, type: text/turtle } ]
+        https://www.w3.org/ns/lws#storage: [ { href: "https://storage.example/" } ]
+        type: [ { href: "https://www.w3.org/ns/lws#DataResource" }, { href: "https://type.example/ShoppingList" } ]
+        up: [ { href: /alice/notes/ } ]
+        license: [ { href: "https://creativecommons.org/licenses/by/4.0/" } ]
+  - id: storage-root
+    label: linkset of the storage root, which has no up link
+    authored: true
+    basis: '"As an exception, the storage root''s linkset resource MUST NOT contain that link."'
+    json:
+      linkset:
+      - anchor: /root/
+        linkset: [ { href: /root/.meta, type: application/linkset+json } ]
+        describedby: [ { href: /root/.description, type: text/turtle } ]
+        https://www.w3.org/ns/lws#storage: [ { href: "https://storage.example/" } ]
+        type: [ { href: "https://www.w3.org/ns/lws#Container" } ]
+  fails:
+  - id: spec-before-update
+    label: linkset before an update
+    source: { doc: lws10-core/Operations/update-resource.md, ref: main, after: "A client first fetches the linkset.", url: lws10-core/#update-resource }
+    issue: "This spec example omits the linkset, storage, type and up links that the Linkset resource section requires in every linkset."
+  - id: spec-after-update
+    label: linkset after adding a license
+    source: { doc: lws10-core/Operations/update-resource.md, ref: main, after: "The client now wants to add a license.", url: lws10-core/#update-resource }
+    issue: "This spec example omits the linkset, storage, type and up links that the Linkset resource section requires in every linkset."
+  - id: spec-after-move
+    label: linkset after a move
+    source: { doc: lws10-core/Operations/moving-resources.md, ref: main, after: "It reports the resulting identifiers in the updated", url: lws10-core/#moving-resources }
+    issue: "This spec example omits the describedby, storage and type links that the Linkset resource section requires in every linkset."
+
+- id: linkset-move-patch
+  title: JSON Patch that moves a resource
+  group: Core
+  mediaType: application/json-patch+json
+  passes:
+  - id: opaque-identifiers
+    label: move between containers with opaque identifiers
+    source: { doc: lws10-core/Operations/moving-resources.md, ref: main, after: "**Example (move a data resource to another container):**", url: lws10-core/#moving-resources }
+  - id: new-identifier
+    label: move where the server assigns a new identifier
+    source: { doc: lws10-core/Operations/moving-resources.md, ref: main, after: "**Example (move where the server assigns a new identifier):**", url: lws10-core/#moving-resources }
+  - id: into-descendant
+    label: move a container into its own descendant
+    comment: Well formed; the server refuses it because of the state of the storage.
+    source: { doc: lws10-core/Operations/moving-resources.md, ref: main, after: "**Example (move a container into one of its own descendants):**", url: lws10-core/#moving-resources }
+
+- id: problem-details
+  title: Problem details
+  group: Core
+  mediaType: application/problem+json
+  passes:
+  - id: cycle
+    label: a move would create a cycle
+    source: { doc: lws10-core/Operations/moving-resources.md, ref: main, after: "The server refuses the update", url: lws10-core/#moving-resources }
+
+- id: notification
+  title: Notification
+  group: Core
+  mediaType: application/ld+json; profile="https://www.w3.org/ns/lws/v1"
+  note: >-
+    An activity's id is "a string uniquely identifying the activity", and the examples use bare
+    UUIDs. Read as JSON-LD those are relative references, so the RDF name of an activity depends on
+    where the notification was delivered. A urn:uuid: IRI would avoid that.
+  rdf: { base: https://receiver.example/hooks/lws, focus: "{FOCUS <https://www.w3.org/ns/lws#activity> _}" }
+  passes:
+  - id: delete
+    label: a resource was deleted
+    source: { doc: lws10-core/Notifications.html, ref: main, after: 'title="Notification envelope"', url: lws10-core/#envelope-properties }
+  - id: batch
+    label: two activities in one notification
+    source: { doc: lws10-core/Notifications.html, ref: main, after: 'title="Batched notification"', url: lws10-core/#batching }
+  - id: move
+    label: a resource was moved
+    authored: true
+    basis: 'Activity Types: Move, with origin and target'
+    of: delete
+    set: { /activity/type: [Move], /activity/object/id: "https://storage.example/alice/archive/shopping.txt", /activity/target: "https://storage.example/alice/archive/", /activity/actor: "https://id.example/alice" }
+
+- id: webhook-subscription-request
+  title: Webhook subscription request
+  group: Core
+  mediaType: application/ld+json; profile="https://www.w3.org/ns/lws/v1"
+  rdf: { base: https://notification.example/subscriptions, focus: "{FOCUS <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/lws#WebhookSubscription>}" }
+  issue: >-
+    The LWS context scopes "inbox" to AccessGrant and AccessRequest only, so the REQUIRED inbox of a
+    webhook subscription is dropped when the request is read as JSON-LD.
+  passes:
+  - id: core
+    label: subscription request in lws10-core
+    source: { doc: lws10-core/Notifications.html, ref: main, after: 'title="Subscription request"', url: lws10-core/#subscription-request }
+  - id: with-expiry
+    label: subscription request with an expiry
+    source: { doc: lws10-notifications-webhook/index.html, ref: main, after: 'title="Webhook subscription request"', url: lws10-notifications-webhook/#webhook-subscription }
+
+- id: webhook-subscription-response
+  title: Webhook subscription response
+  group: Core
+  mediaType: application/ld+json; profile="https://www.w3.org/ns/lws/v1"
+  rdf: { base: https://notification.example/subscriptions, focus: "{FOCUS <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/lws#WebhookSubscription>}" }
+  passes:
+  - id: created
+    label: subscription created
+    source: { doc: lws10-notifications-webhook/index.html, ref: main, after: 'title="Webhook subscription response"', url: lws10-notifications-webhook/#webhook-subscription }
+
+# ---------------------------------------------------------------- access
+- id: access-request
+  title: Access request
+  group: Access
+  mediaType: application/ld+json; profile="https://www.w3.org/ns/lws/v1"
+  rdf: { base: https://access.example/request/, focus: "{FOCUS <https://www.w3.org/ns/lws#access> _}" }
+  passes:
+  - id: read-create
+    label: request to read and create
+    source: { doc: lws10-access/index.html, ref: main, after: 'title="Access Request"', url: lws10-access/#access-data-model }
+  - id: odrl-profile
+    label: request in the ODRL profile
+    source: { doc: lws10-odrl-profile/index.html, ref: main, after: 'title="Access request using this profile"', url: lws10-odrl-profile/#introduction }
+  - id: purposes
+    label: any of several purposes
+    of: read-create
+    graft: { at: /access/0/permission/0/constraint, source: { doc: lws10-odrl-profile/index.html, ref: main, after: 'title="Purpose constraint"', url: lws10-odrl-profile/#constraint-purpose } }
+  - id: several-targets
+    label: a resource and a collection
+    of: read-create
+    graft: { at: /access/0/permission/0/target, source: { doc: lws10-odrl-profile/index.html, ref: main, after: 'title="target property with multiple values"', url: lws10-odrl-profile/#odrl-target } }
+
+- id: access-grant
+  title: Access grant
+  group: Access
+  mediaType: application/ld+json; profile="https://www.w3.org/ns/lws/v1"
+  rdf: { base: https://access.example/grant/, focus: "{FOCUS <https://www.w3.org/ns/lws#access> _}" }
+  passes:
+  - id: read
+    label: grant to read a project
+    source: { doc: lws10-access/index.html, ref: main, after: 'title="Access Grant"', url: lws10-access/#access-data-model }
+  - id: combined-constraints
+    label: one client, before a date
+    of: read
+    graft: { at: /access, source: { doc: lws10-odrl-profile/index.html, ref: main, after: 'title="Combined constraints"', url: lws10-odrl-profile/#constraint-combining } }
+  - id: time-window
+    label: within a time window
+    of: read
+    graft: { at: /access/0/permission/0/constraint, source: { doc: lws10-odrl-profile/index.html, ref: main, after: 'title="Temporal constraint"', url: lws10-odrl-profile/#constraint-temporal } }
+  - id: client
+    label: from one client
+    of: read
+    graft: { at: /access/0/permission/0/constraint, source: { doc: lws10-odrl-profile/index.html, ref: main, after: 'title="Client constraint"', url: lws10-odrl-profile/#constraint-client } }
+  - id: single-resource
+    label: on a single resource
+    of: read
+    graft: { at: /access/0/permission/0/target, source: { doc: lws10-odrl-profile/index.html, ref: main, after: 'title="target property with a single resource"', url: lws10-odrl-profile/#target-resource } }
+  - id: by-format
+    label: on images in a collection
+    of: read
+    graft: { at: /access/0/permission/0/target, source: { doc: lws10-odrl-profile/index.html, ref: main, after: 'title="Format refinement"', url: lws10-odrl-profile/#refinement-format } }
+  - id: by-type
+    label: on resources of given types in a collection
+    of: read
+    graft: { at: /access/0/permission/0/target, source: { doc: lws10-odrl-profile/index.html, ref: main, after: 'title="Resource type refinement"', url: lws10-odrl-profile/#refinement-type } }
+
+- id: odrl-profile-description
+  title: ODRL profile description
+  group: Access
+  mediaType: application/ld+json
+  rdf: { base: https://www.w3.org/TR/lws10-odrl-profile/, focus: "{FOCUS <http://www.w3.org/2004/02/skos/core#member> _}" }
+  passes:
+  - id: profile
+    label: profile.jsonld
+    source: { doc: lws10-odrl-profile/profile.jsonld, ref: main, url: lws10-odrl-profile/#profile-terms }
+
+# ---------------------------------------------------------------- index
+- id: type-index
+  title: Type index
+  group: Type index and search
+  mediaType: application/ld+json; profile="https://www.w3.org/ns/lws/v1"
+  rdf: { base: https://example.org/types/index, addContext: index-proposed, focus: "{FOCUS <https://www.w3.org/ns/lws#totalItems> _}" }
+  issue: >-
+    The LWS context does not define TypeIndex, and scopes items and totalItems to Container, so this
+    document yields no useful RDF. The Turtle here adds contexts/index-proposed.jsonld.
+  passes:
+  - id: three-types
+    label: page with three types
+    source: { doc: lws10-index/index.html, ref: main, after: 'id="type-index-get"', url: lws10-index/#type-index-get }
+  - id: two-types
+    label: page with two types
+    source: { doc: lws10-index/index.html, ref: main, after: 'title="GET TypeIndex (Discovering available types)"', url: lws10-index/#examples }
+
+- id: type-search-query
+  title: Type search filter
+  group: Type index and search
+  mediaType: application/lws-query+json
+  note: The spec says that a filter is plain JSON and not JSON-LD, so there is no RDF.
+  passes:
+  - id: or-group
+    label: (schema:Person OR foaf:Person) AND lws:DataResource
+    source: { doc: lws10-index/index.html, ref: main, after: 'title="QUERY request body (application/lws-query+json)"', url: lws10-index/#type-search-query }
+  - id: two-types
+    label: schema:Person AND lws:DataResource
+    source: { doc: lws10-index/index.html, ref: main, after: 'title="QUERY Search for instances', url: lws10-index/#examples }
+  - id: containers
+    label: containers
+    source: { doc: lws10-index/index.html, ref: main, after: 'title="QUERY Search for container resources', url: lws10-index/#examples }
+  - id: relation
+    label: with an indexed relation
+    source: { doc: lws10-index/index.html, ref: main, after: 'title="Filtering on an indexed relation (describedby)"', url: lws10-index/#examples }
+  - id: no-constraint
+    label: empty array, which is no constraint
+    authored: true
+    basis: '"A filter key whose entire value is an empty array expresses no constraint"'
+    of: containers
+    set: { /type: [] }
+  - id: ignored-context
+    label: with an "@context", which is ignored
+    authored: true
+    basis: '"A member whose name begins with @ … MUST be ignored"'
+    of: containers
+    set: { /@context: "https://www.w3.org/ns/lws/v1" }
+
+- id: type-search-result
+  title: Type search result
+  group: Type index and search
+  mediaType: application/ld+json; profile="https://www.w3.org/ns/lws/v1"
+  rdf: { base: https://example.org/types/search, addContext: index-proposed, focus: "{FOCUS <https://www.w3.org/ns/lws#totalItems> _}" }
+  issue: >-
+    The LWS context does not define ContainerPage, and scopes items and totalItems to Container, so
+    this document yields no useful RDF. The Turtle here adds contexts/index-proposed.jsonld.
+  passes:
+  - id: people
+    label: three people
+    source: { doc: lws10-index/index.html, ref: main, after: 'title="QUERY Search for instances', value: 1, url: lws10-index/#examples }
+  - id: containers
+    label: two containers
+    source: { doc: lws10-index/index.html, ref: main, after: 'title="QUERY Search for container resources', value: 1, url: lws10-index/#examples }
+  - id: or-group
+    label: matches for either of two types
+    source: { doc: lws10-index/index.html, ref: main, after: 'title="CNF Filter', value: 1, url: lws10-index/#examples }
+  - id: relation
+    label: matches for an indexed relation
+    source: { doc: lws10-index/index.html, ref: main, after: 'title="Filtering on an indexed relation (describedby)"', value: 1, url: lws10-index/#examples }
+
+# ---------------------------------------------------------------- OAuth
+- id: protected-resource-metadata
+  title: Protected resource metadata
+  group: Authorization
+  mediaType: application/json
+  passes:
+  - id: photo
+    label: metadata of a photo
+    source: { doc: lws10-oauth/Authorization.html, ref: main, after: 'id="example-protected-resource-metadata"', url: lws10-oauth/#example-protected-resource-metadata }
+
+- id: authorization-server-metadata
+  title: Authorization server metadata
+  group: Authorization
+  mediaType: application/json
+  passes:
+  - id: metadata
+    label: metadata of an authorization server
+    source: { doc: lws10-oauth/Authorization.html, ref: main, after: 'id="example-authorization-server-metadata"', url: lws10-oauth/#example-authorization-server-metadata }
+
+- id: token-response
+  title: Access token response
+  group: Authorization
+  mediaType: application/json
+  issue: >-
+    The example omits issued_token_type, which RFC 8693 section 2.2.1 requires in a token exchange
+    response. The schemas follow lws10-oauth, which refers only to RFC 6749 section 5.1.
+  passes:
+  - id: bearer
+    label: bearer token
+    source: { doc: lws10-oauth/Authorization.html, ref: main, after: 'id="example-authorization-token-exchange-successful-response"', url: lws10-oauth/#example-authorization-token-exchange-successful-response }
+
+- id: token-error
+  title: Token error response
+  group: Authorization
+  mediaType: application/json
+  passes:
+  - id: invalid-request
+    label: invalid request
+    source: { doc: lws10-oauth/Authorization.html, ref: main, after: 'id="example-authorization-token-exchange-error-response"', url: lws10-oauth/#example-authorization-token-exchange-error-response }
+  - id: invalid-target
+    label: resource outside the server's realms
+    authored: true
+    basis: 'Token Exchange Request: "using the invalid_target error code"'
+    of: invalid-request
+    set: { /error: invalid_target }
+
+- id: access-token-claims
+  title: Access token claims
+  group: Authorization
+  mediaType: application/at+jwt (payload)
+  passes:
+  - id: agent
+    label: access token for an agent
+    source: { doc: lws10-oauth/Authorization.html, ref: main, after: 'id="example-authorization-access-token"', value: 1, url: lws10-oauth/#example-authorization-access-token }
+
+- id: jose-header
+  title: JOSE header
+  group: Authorization
+  mediaType: application/jwt (header)
+  passes:
+  - id: access-token
+    label: of an access token
+    source: { doc: lws10-oauth/Authorization.html, ref: main, after: 'id="example-authorization-access-token"', url: lws10-oauth/#example-authorization-access-token }
+  - id: openid
+    label: of an OpenID Connect ID Token
+    source: { doc: lws10-authn-openid/index.html, ref: main, after: 'id="example-id-token"', url: lws10-authn-openid/#example-id-token }
+  - id: ssi-cid
+    label: of a self-issued credential
+    source: { doc: lws10-authn-ssi-cid/index.html, ref: main, after: 'id="example-authentication-token"', url: lws10-authn-ssi-cid/#example-authentication-token }
+  - id: did-key
+    label: of a did:key credential
+    source: { doc: lws10-authn-ssi-did-key/index.html, ref: main, after: 'id="example-authentication-token"', url: lws10-authn-ssi-did-key/#example-authentication-token }
+
+# ---------------------------------------------------------------- authentication
+- id: id-token-claims
+  title: OpenID Connect ID Token claims
+  group: Authentication
+  mediaType: application/jwt (payload)
+  passes:
+  - id: end-user
+    label: ID Token for an end user
+    source: { doc: lws10-authn-openid/index.html, ref: main, after: 'id="example-id-token"', value: 1, url: lws10-authn-openid/#example-id-token }
+
+- id: self-issued-claims
+  title: Self-issued credential claims
+  group: Authentication
+  mediaType: application/jwt (payload)
+  passes:
+  - id: agent
+    label: credential issued by an agent
+    source: { doc: lws10-authn-ssi-cid/index.html, ref: main, after: 'id="example-authentication-token"', value: 1, url: lws10-authn-ssi-cid/#example-authentication-token }
+
+- id: did-key-claims
+  title: did:key credential claims
+  group: Authentication
+  mediaType: application/jwt (payload)
+  passes:
+  - id: agent
+    label: credential issued by an agent
+    source: { doc: lws10-authn-ssi-did-key/index.html, ref: main, after: 'id="example-authentication-token"', value: 1, url: lws10-authn-ssi-did-key/#example-authentication-token }
+
+- id: agent-cid-document
+  title: Agent's controlled identifier document
+  group: Authentication
+  mediaType: application/cid
+  rdf: { base: https://id.example/agent, focus: "{FOCUS <https://w3id.org/security#authenticationMethod> _}" }
+  passes:
+  - id: openid-provider
+    label: names an OpenID provider
+    source: { doc: lws10-authn-openid/index.html, ref: main, after: 'id="example-cid"', url: lws10-authn-openid/#example-cid }
+    focus: "{FOCUS <https://www.w3.org/ns/did#service> _}"
+  - id: json-web-key
+    label: has an authentication key
+    source: { doc: lws10-authn-ssi-cid/index.html, ref: main, after: 'id="example-cid"', url: lws10-authn-ssi-cid/#example-cid }
+
+# ---------------------------------------------------------------- pull requests
+- id: pr96-web-cid-document
+  title: Web-CID Agent Document
+  group: Pull requests
+  pull: 96
+  mediaType: application/cid
+  rdf: { base: https://example.org/doc01, focus: "{FOCUS <https://w3id.org/security#authenticationMethod> _}" }
+  passes:
+  - id: simple
+    label: simple agent document
+    source: { doc: ident-cid-web/index.html, ref: 96, after: 'title="Simple Web-CID Agent Document"' }
+  - id: document-metadata
+    label: with metadata about the document
+    source: { doc: ident-cid-web/index.html, ref: 96, after: 'title="Web-CID Agent Document with document-related meta data."' }
+  - id: verification-method
+    label: with an authentication key
+    source: { doc: ident-cid-web/index.html, ref: 96, after: 'title="A Web-CID Agent Document providing a verification method for authentication."' }
+  - id: openid-provider
+    label: controlled by an OpenID provider
+    source: { doc: ident-cid-web/index.html, ref: 96, after: 'title="A Web-CID Agent Document that (a) lists authentication via an OpenID Provider' }
+    focus: "{FOCUS <https://www.w3.org/ns/did#service> _}"
+
+- id: pr113-container-manifest
+  title: Container manifest
+  group: Pull requests
+  pull: 113
+  mediaType: application/lws+json
+  note: >-
+    This PR has its own version of the LWS context, which maps totalItems, mediaType and modified to
+    Activity Streams terms. The Turtle here uses that version.
+  rdf: { base: https://storage.example/alice/notes/, contexts: { "https://www.w3.org/ns/lws/v1": lws-pr113 }, focus: "{FOCUS <https://www.w3.org/ns/lws#items> _}" }
+  passes:
+  - id: two-resources
+    label: manifest with two resources
+    source: { doc: lws10-core/manifest-representation.md, ref: 113, after: "#### Example Manifest Representation" }
+
+- id: pr260-type-services
+  title: Storage description with type services
+  group: Pull requests
+  pull: 260
+  mediaType: application/cid
+  note: >-
+    PR 260 adds TypeIndexService and TypeSearchService to the LWS context. The JSON is the example on
+    main; what the PR changes is its RDF.
+  rdf: { base: https://storage.example/, contexts: { "https://www.w3.org/ns/lws/v1": lws-pr260 }, focus: "{FOCUS <https://www.w3.org/ns/did#service> _}" }
+  passes:
+  - id: full
+    label: storage description, read with the PR's context
+    source: { doc: lws10-core/Discovery.html, ref: main, after: 'id="example-storage-description-resource"', url: lws10-core/#example-storage-description-resource }
+
+- id: pr284-streaming-subscription-request
+  title: HTTP streaming subscription request
+  group: Pull requests
+  pull: 284
+  mediaType: application/lws+json
+  rdf: { base: https://notification.example/subscriptions, contexts: { "https://www.w3.org/ns/lws/v1": lws-pr284 }, focus: "{FOCUS <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/lws#HttpStreamingSubscription>}" }
+  passes:
+  - id: one-topic
+    label: subscribe to one resource
+    source: { doc: lws10-notifications-http-streaming/index.html, ref: 284, after: 'title="HTTP streaming subscription request"' }
+
+- id: pr284-streaming-subscription-response
+  title: HTTP streaming subscription response
+  group: Pull requests
+  pull: 284
+  mediaType: application/lws+json
+  rdf: { base: https://notification.example/subscriptions, contexts: { "https://www.w3.org/ns/lws/v1": lws-pr284 }, focus: "{FOCUS <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/lws#HttpStreamingSubscription>}" }
+  passes:
+  - id: created
+    label: subscription created
+    source: { doc: lws10-notifications-http-streaming/index.html, ref: 284, after: 'title="HTTP streaming subscription response"' }
+
+- id: pr345-authorization-details
+  title: Authorization details stating a purpose
+  group: Pull requests
+  pull: 345
+  mediaType: application/json
+  passes:
+  - id: research
+    label: purpose of research
+    source: { doc: lws10-odrl-profile/index.html, ref: 345, after: 'title="Authorization details stating a purpose"' }
+
+- id: pr346-id-token-claims
+  title: ID Token claims with the server in the audience
+  group: Pull requests
+  pull: 346
+  mediaType: application/jwt (payload)
+  passes:
+  - id: end-user
+    label: ID Token for an end user
+    source: { doc: lws10-authn-openid/index.html, ref: 346, after: 'id="example-id-token"', value: 1 }

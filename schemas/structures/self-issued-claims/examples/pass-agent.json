@@ -1,0 +1,10 @@
+{
+  "sub": "https://id.example/agent",
+  "iss": "https://id.example/agent",
+  "client_id": "https://id.example/agent",
+  "aud": [
+    "https://as.example"
+  ],
+  "iat": 1761313600,
+  "exp": 1761313900
+}

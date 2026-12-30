@@ -1,0 +1,28 @@
+# Authorization server metadata (lws10-oauth; RFC 8414 plus two LWS parameters)
+
+Metadata {
+  issuer:ISSUER
+  authorization_endpoint:URI?
+  token_endpoint:URI
+  jwks_uri:URI?
+  registration_endpoint:URI?
+  scopes_supported:[@string*]?
+  response_types_supported:[@string*]
+  response_modes_supported:[@string*]?
+  grant_types_supported:[@string* & "urn:ietf:params:oauth:grant-type:token-exchange"]?
+  token_endpoint_auth_methods_supported:[@string*]?
+  token_endpoint_auth_signing_alg_values_supported:[@string*]?
+  claims_supported:[@string*]?
+  service_documentation:URI?
+  revocation_endpoint:URI?
+  introspection_endpoint:URI?
+  code_challenge_methods_supported:[@string*]?
+  authorization_details_types_supported:[@string*]?
+  subject_token_types_supported:[URI*]?
+  subject_identifier_types_supported:[SUBJECT_TYPE* & "https"]?
+  ...
+}
+
+ISSUER       : 'https://' [^?# ]+ ;
+SUBJECT_TYPE : 'did:' [a-z0-9]+ | [a-zA-Z] [a-zA-Z0-9+.\u002D]* @string ;
+URI          : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;

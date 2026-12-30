@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Authorization details stating a purpose (PR 345)",
+  "description": "lws10-odrl-profile, Stating a Purpose: an RFC 9396 authorization_details value.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["type"],
+    "properties": { "type": { "type": "string" } },
+    "if": { "$ref": "#/$defs/lwsType" },
+    "then": {
+      "required": ["purpose"],
+      "properties": { "purpose": { "type": "string", "format": "uri" } }
+    }
+  },
+  "contains": { "$ref": "#/$defs/lwsType" },
+  "maxContains": 1,
+  "$defs": {
+    "lwsType": {
+      "type": "object",
+      "properties": { "type": { "const": "https://www.w3.org/TR/lws10-odrl-profile/" } }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "@context": {
+    "isPrimaryTopicOf": {
+      "@id": "http://xmlns.com/foaf/0.1/isPrimaryTopicOf",
+      "@type": "@id"
+    }
+  }
+}

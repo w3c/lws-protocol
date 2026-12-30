@@ -1,0 +1,16 @@
+# Self-issued credential claims (lws10-authn-ssi-cid)
+# sub, iss and client_id have to be equal.
+
+Claims {
+  sub:URI
+  iss:$sub
+  client_id:$sub
+  aud:(@string|[@string+])?
+  exp:@number
+  iat:@number
+  nbf:@number?
+  jti:@string?
+  ...
+}
+
+URI : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;

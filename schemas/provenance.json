@@ -1,0 +1,758 @@
+{
+  "checked": "2026-12-28T20:26:00.283Z",
+  "documents": {
+    "113:lws10-core/jsonld-context.md": {
+      "doc": "lws10-core/jsonld-context.md",
+      "ref": 113,
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/refs/pull/113/head/lws10-core/jsonld-context.md",
+      "etag": "\"dcd000232d8a88b0ba726a3eb9473f5f1340651a538597539db938c4d362bc13\"",
+      "sha256": "0df32d701740346123dfb6aaa2a56d3d732a3c41d2a3a6036454dec37f83eb2c",
+      "commit": "f79d1c4c97b1660d950ea3302dda9ac052e6d025",
+      "modified": "2026-04-01T07:26:34Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/f79d1c4c97b1660d950ea3302dda9ac052e6d025/lws10-core/jsonld-context.md",
+      "pull": {
+        "number": 113,
+        "title": "Support for auxiliary resources and manifest (#67)",
+        "url": "https://github.com/w3c/lws-protocol/pull/113",
+        "state": "open",
+        "head": "f79d1c4c97b1660d950ea3302dda9ac052e6d025"
+      }
+    },
+    "113:lws10-core/manifest-representation.md": {
+      "doc": "lws10-core/manifest-representation.md",
+      "ref": 113,
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/refs/pull/113/head/lws10-core/manifest-representation.md",
+      "etag": "\"5da601b8e612e198c3b9e95898711b085a8e38cd9465d2da7a1940a29ce45077\"",
+      "sha256": "a1bf8f9176f0f08b69a7965b79fe1246a91739d4b16045b0e55e033eefa356a8",
+      "commit": "f79d1c4c97b1660d950ea3302dda9ac052e6d025",
+      "modified": "2026-04-01T07:26:34Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/f79d1c4c97b1660d950ea3302dda9ac052e6d025/lws10-core/manifest-representation.md",
+      "pull": {
+        "number": 113,
+        "title": "Support for auxiliary resources and manifest (#67)",
+        "url": "https://github.com/w3c/lws-protocol/pull/113",
+        "state": "open",
+        "head": "f79d1c4c97b1660d950ea3302dda9ac052e6d025"
+      }
+    },
+    "260/merge:lws10-vocab/vocabulary.yml": {
+      "doc": "lws10-vocab/vocabulary.yml",
+      "ref": 260,
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/refs/pull/260/merge/lws10-vocab/vocabulary.yml",
+      "etag": "\"ef1ba8960295c989e699443c9d6501115aa4cb791138cb7096e77e65104c4ce0\"",
+      "sha256": "1e8932a41253bba6f88cc44804f41cca197e6cf9d5863b27b3322c3f2b2579ff",
+      "commit": "60cf59986dab000b2c9b972e03271abbc6c616a4",
+      "modified": "2026-10-23T00:43:31Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/60cf59986dab000b2c9b972e03271abbc6c616a4/lws10-vocab/vocabulary.yml",
+      "pull": {
+        "number": 260,
+        "title": "add index services types to JSON-LD context",
+        "url": "https://github.com/w3c/lws-protocol/pull/260",
+        "state": "open",
+        "head": "bf27253c0d5ee905bcb35fddb95ebbffd0d70a7c"
+      }
+    },
+    "284:lws10-notifications-http-streaming/index.html": {
+      "doc": "lws10-notifications-http-streaming/index.html",
+      "ref": 284,
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/refs/pull/284/head/lws10-notifications-http-streaming/index.html",
+      "etag": "\"d7ad8dedc7507abd147119761b6e2998ba72bb170c989e8e0c4ac49023d14191\"",
+      "sha256": "a77d5a07bc47d0b4ded91cef296dae52205ae1ad779b5b30a8b6b271391db4bc",
+      "commit": "d345d1982c04f13c48c11543f08965991cd67364",
+      "modified": "2026-10-24T18:22:36Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/d345d1982c04f13c48c11543f08965991cd67364/lws10-notifications-http-streaming/index.html",
+      "pull": {
+        "number": 284,
+        "title": "LWS 1.0 Notification Suite: HTTP Streaming",
+        "url": "https://github.com/w3c/lws-protocol/pull/284",
+        "state": "open",
+        "head": "d345d1982c04f13c48c11543f08965991cd67364"
+      }
+    },
+    "284:lws10-vocab/vocabulary.yml": {
+      "doc": "lws10-vocab/vocabulary.yml",
+      "ref": 284,
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/refs/pull/284/head/lws10-vocab/vocabulary.yml",
+      "etag": "\"81785078653710db22dd76a76c836201f9fe9fe5d02e8c531b6c84265ca2035b\"",
+      "sha256": "b8672c107d872dae099f4f961654903557c61b6c2b80a2dbfc5970892d0bb42e",
+      "commit": "f0d9aa0ce6ece45072727e33da84ff6da356c955",
+      "modified": "2026-10-24T18:20:41Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/f0d9aa0ce6ece45072727e33da84ff6da356c955/lws10-vocab/vocabulary.yml",
+      "pull": {
+        "number": 284,
+        "title": "LWS 1.0 Notification Suite: HTTP Streaming",
+        "url": "https://github.com/w3c/lws-protocol/pull/284",
+        "state": "open",
+        "head": "d345d1982c04f13c48c11543f08965991cd67364"
+      }
+    },
+    "345:lws10-odrl-profile/index.html": {
+      "doc": "lws10-odrl-profile/index.html",
+      "ref": 345,
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/refs/pull/345/head/lws10-odrl-profile/index.html",
+      "etag": "\"3f3971e396f63ff866f1c4d40ea39ef9154169befb28d1f40ed6e85a5992bfe3\"",
+      "sha256": "7b122ba727f8acf495699a220d5c41c716d66a0be76a1f8925d884931b32d247",
+      "commit": "269483e2c29aa8aa8962955adc2e918e6919133c",
+      "modified": "2026-12-25T07:51:56Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/269483e2c29aa8aa8962955adc2e918e6919133c/lws10-odrl-profile/index.html",
+      "pull": {
+        "number": 345,
+        "title": "[AI agent draft, pending human review] [lws10-odrl-profile] Define how a client states a purpose",
+        "url": "https://github.com/w3c/lws-protocol/pull/345",
+        "state": "open",
+        "head": "269483e2c29aa8aa8962955adc2e918e6919133c"
+      }
+    },
+    "346:lws10-authn-openid/index.html": {
+      "doc": "lws10-authn-openid/index.html",
+      "ref": 346,
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/refs/pull/346/head/lws10-authn-openid/index.html",
+      "etag": "\"7d40f3d23d44a24743db207d0dd8b7e93d12b90387325a15f2294f0556fa061a\"",
+      "sha256": "519dd4c6b362c29b36259d6d0831a8890a2c201276e61b680fef7651cfef1318",
+      "commit": "35ce7d143a3c6501037a6a7f9c9c0545cc0d1fc2",
+      "modified": "2026-12-25T07:51:56Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/35ce7d143a3c6501037a6a7f9c9c0545cc0d1fc2/lws10-authn-openid/index.html",
+      "pull": {
+        "number": 346,
+        "title": "[AI agent draft, pending human review] [lws-authn-openid] Require the authorization server in the ID Token audience",
+        "url": "https://github.com/w3c/lws-protocol/pull/346",
+        "state": "open",
+        "head": "35ce7d143a3c6501037a6a7f9c9c0545cc0d1fc2"
+      }
+    },
+    "96:ident-cid-web/index.html": {
+      "doc": "ident-cid-web/index.html",
+      "ref": 96,
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/refs/pull/96/head/ident-cid-web/index.html",
+      "etag": "\"3e99f053a100bcd77768a0f1d968fce7539f8b62fe89a5753d4ba29785df485a\"",
+      "sha256": "c0cc11a651014b2f494429254960e9a00a5688b2d2960284d8b001dc4d795498",
+      "commit": "63c6deda07b3ce8976233916917af00c0d42751f",
+      "modified": "2026-07-08T08:13:07Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/63c6deda07b3ce8976233916917af00c0d42751f/ident-cid-web/index.html",
+      "pull": {
+        "number": 96,
+        "title": "Propose Web-CID Profile for Agent Identification",
+        "url": "https://github.com/w3c/lws-protocol/pull/96",
+        "state": "open",
+        "head": "64b92b38d30e185f5dc1e6cfec0ad385d619f06a"
+      }
+    },
+    "main:lws10-access/index.html": {
+      "doc": "lws10-access/index.html",
+      "ref": "main",
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/main/lws10-access/index.html",
+      "etag": "\"1aa41d6935a71e6f9c68beeb2443316b351d6d2a16eb31a254ae90b4439b874c\"",
+      "sha256": "3e87ff91890ba54d7c98d4394b895b1e9e5b4d667281ab3d88e533ea9c2dbe62",
+      "commit": "e72696caa5fe3b2d06b166f0f68080a79d7e8da0",
+      "modified": "2026-12-18T09:19:21Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/e72696caa5fe3b2d06b166f0f68080a79d7e8da0/lws10-access/index.html",
+      "published": {
+        "url": "https://w3c.github.io/lws-protocol/lws10-access/index.html",
+        "etag": "\"6b297456-4e79\"",
+        "lastModified": "Mon, 21 Dec 2026 18:47:50 GMT"
+      }
+    },
+    "main:lws10-authn-openid/index.html": {
+      "doc": "lws10-authn-openid/index.html",
+      "ref": "main",
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/main/lws10-authn-openid/index.html",
+      "etag": "\"1c64210db982c69492e1cfc3f53d773b62491510c8476817814fb84d2152f219\"",
+      "sha256": "aaa0d06bd1ebb1cf04c70eb5acabc4039c82c35cdf57f5a5afe997f858f2151a",
+      "commit": "061fb81b2b46c9a32da3facaacd3f2b7105705c0",
+      "modified": "2026-12-03T21:25:26Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/061fb81b2b46c9a32da3facaacd3f2b7105705c0/lws10-authn-openid/index.html",
+      "published": {
+        "url": "https://w3c.github.io/lws-protocol/lws10-authn-openid/index.html",
+        "etag": "\"6b297456-2c9c\"",
+        "lastModified": "Mon, 21 Dec 2026 18:47:50 GMT"
+      }
+    },
+    "main:lws10-authn-ssi-cid/index.html": {
+      "doc": "lws10-authn-ssi-cid/index.html",
+      "ref": "main",
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/main/lws10-authn-ssi-cid/index.html",
+      "etag": "\"69b66ea79f13fee3b7d471f5933a6cdc8dd745ef4166baac98240d1223e17ac2\"",
+      "sha256": "60c16cd428f1217c0415f4cf246a63182f70181e32f3b8bd840e98d4d0355cf7",
+      "commit": "c3538e8d5b2c5091497eb82b3fda2d74b530cb43",
+      "modified": "2026-11-16T18:53:38Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/c3538e8d5b2c5091497eb82b3fda2d74b530cb43/lws10-authn-ssi-cid/index.html",
+      "published": {
+        "url": "https://w3c.github.io/lws-protocol/lws10-authn-ssi-cid/index.html",
+        "etag": "\"6b297456-28be\"",
+        "lastModified": "Mon, 21 Dec 2026 18:47:50 GMT"
+      }
+    },
+    "main:lws10-authn-ssi-did-key/index.html": {
+      "doc": "lws10-authn-ssi-did-key/index.html",
+      "ref": "main",
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/main/lws10-authn-ssi-did-key/index.html",
+      "etag": "\"b334ccf8b833d136fa89a543c963bd019b0593e94471402a1906c28619d630e5\"",
+      "sha256": "d6dcf471c323255812c2096aa419fc1d9dd64fe784baf9d45d96751c0e5d2d6d",
+      "commit": "a97805d8376686224a30a6a7b98904aa3c5c2e8e",
+      "modified": "2026-09-18T15:06:42Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/a97805d8376686224a30a6a7b98904aa3c5c2e8e/lws10-authn-ssi-did-key/index.html",
+      "published": {
+        "url": "https://w3c.github.io/lws-protocol/lws10-authn-ssi-did-key/index.html",
+        "etag": "\"6b297456-214e\"",
+        "lastModified": "Mon, 21 Dec 2026 18:47:50 GMT"
+      }
+    },
+    "main:lws10-core/Discovery.html": {
+      "doc": "lws10-core/Discovery.html",
+      "ref": "main",
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/main/lws10-core/Discovery.html",
+      "etag": "\"c4e06a79484f8ae3cfed6b271f79422b943b8f21894406ca7c5fc8052f702f94\"",
+      "sha256": "94374ca6cfe5d811ff6894ebca420daff81ed9e78a885db845100d915ea8cb00",
+      "commit": "e72696caa5fe3b2d06b166f0f68080a79d7e8da0",
+      "modified": "2026-12-18T09:19:21Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/e72696caa5fe3b2d06b166f0f68080a79d7e8da0/lws10-core/Discovery.html",
+      "published": {
+        "url": "https://w3c.github.io/lws-protocol/lws10-core/Discovery.html",
+        "etag": "\"6b297456-2f93\"",
+        "lastModified": "Mon, 21 Dec 2026 18:47:50 GMT"
+      }
+    },
+    "main:lws10-core/Notifications.html": {
+      "doc": "lws10-core/Notifications.html",
+      "ref": "main",
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/main/lws10-core/Notifications.html",
+      "etag": "\"1ce8a5cdc7026808abb84005c2c8ac849c9d74334c8a1ec3cebbacd4b5ed5553\"",
+      "sha256": "b62de8a00d39ae20eeb0683a4fffc85569a609c00fa22226b0a7286700ba891e",
+      "commit": "e72696caa5fe3b2d06b166f0f68080a79d7e8da0",
+      "modified": "2026-12-18T09:19:21Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/e72696caa5fe3b2d06b166f0f68080a79d7e8da0/lws10-core/Notifications.html",
+      "published": {
+        "url": "https://w3c.github.io/lws-protocol/lws10-core/Notifications.html",
+        "etag": "\"6b297456-339a\"",
+        "lastModified": "Mon, 21 Dec 2026 18:47:50 GMT"
+      }
+    },
+    "main:lws10-core/Operations/moving-resources.md": {
+      "doc": "lws10-core/Operations/moving-resources.md",
+      "ref": "main",
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/main/lws10-core/Operations/moving-resources.md",
+      "etag": "\"a943903b0b102ee067e1e13c4c061bad99ce71e999744ea25eca80642fa0fe48\"",
+      "sha256": "59d6ac3a1a9cbd57de3e8b86a1b6bf1bb070b69e613bd55e5d4e80323363fe4a",
+      "commit": "9a08ff65a6670cc5d308ed5e531032f23af30fcc",
+      "modified": "2026-10-19T13:36:50Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/9a08ff65a6670cc5d308ed5e531032f23af30fcc/lws10-core/Operations/moving-resources.md",
+      "published": {
+        "url": "https://w3c.github.io/lws-protocol/lws10-core/Operations/moving-resources.md",
+        "etag": "\"6b297456-2f51\"",
+        "lastModified": "Mon, 21 Dec 2026 18:47:50 GMT"
+      }
+    },
+    "main:lws10-core/Operations/read-resource.md": {
+      "doc": "lws10-core/Operations/read-resource.md",
+      "ref": "main",
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/main/lws10-core/Operations/read-resource.md",
+      "etag": "\"e1553fffe9d662f6a9d097429489fbfd7d3a038bfa2758f3e078a383b8be39c8\"",
+      "sha256": "e99bba58f1b35564a8a7314fbe7a420b4beaee0c0e277a55151bd403d8afd3f4",
+      "commit": "dee55ccbd009cb61687545012442b2d91b7e80ba",
+      "modified": "2026-12-14T17:46:07Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/dee55ccbd009cb61687545012442b2d91b7e80ba/lws10-core/Operations/read-resource.md",
+      "published": {
+        "url": "https://w3c.github.io/lws-protocol/lws10-core/Operations/read-resource.md",
+        "etag": "\"6b297456-1cac\"",
+        "lastModified": "Mon, 21 Dec 2026 18:47:50 GMT"
+      }
+    },
+    "main:lws10-core/Operations/update-resource.md": {
+      "doc": "lws10-core/Operations/update-resource.md",
+      "ref": "main",
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/main/lws10-core/Operations/update-resource.md",
+      "etag": "\"63cc27ebd8ed06a7f7047d9995c8f51a0768590edb0c4627ddda7dbd8badc2f9\"",
+      "sha256": "2821bff35938f9177340784b624f9f034a297d82ca386a53f118da7411df6c74",
+      "commit": "bf85b7b2ef4f2bcd3ec5c18e7cd5629c91035de3",
+      "modified": "2026-11-09T14:18:25Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/bf85b7b2ef4f2bcd3ec5c18e7cd5629c91035de3/lws10-core/Operations/update-resource.md",
+      "published": {
+        "url": "https://w3c.github.io/lws-protocol/lws10-core/Operations/update-resource.md",
+        "etag": "\"6b297456-18a2\"",
+        "lastModified": "Mon, 21 Dec 2026 18:47:50 GMT"
+      }
+    },
+    "main:lws10-core/container-representation.md": {
+      "doc": "lws10-core/container-representation.md",
+      "ref": "main",
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/main/lws10-core/container-representation.md",
+      "etag": "\"8624d7ebbc5f464be439613ce1a012f7599b678690fde8766e337045a856a605\"",
+      "sha256": "81183da78720e6f935b4442144ad7a36ca74cce5d74a4faf3ce0f1731d447149",
+      "commit": "dee55ccbd009cb61687545012442b2d91b7e80ba",
+      "modified": "2026-12-14T17:46:07Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/dee55ccbd009cb61687545012442b2d91b7e80ba/lws10-core/container-representation.md",
+      "published": {
+        "url": "https://w3c.github.io/lws-protocol/lws10-core/container-representation.md",
+        "etag": "\"6b297456-1bd1\"",
+        "lastModified": "Mon, 21 Dec 2026 18:47:50 GMT"
+      }
+    },
+    "main:lws10-core/lws-media-type.md": {
+      "doc": "lws10-core/lws-media-type.md",
+      "ref": "main",
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/main/lws10-core/lws-media-type.md",
+      "etag": "\"1285e1485c633ba1b6fd18b8496b8690cee0fede27fa63c93e1708ea34232e86\"",
+      "sha256": "fa96a6d40d02f516ee024504ebd6c6362bbfe3b108a855485f8731292e5f7e6b",
+      "commit": "b8cfdde8b1b95d8625998af8ea3ee4739e7011dd",
+      "modified": "2026-11-23T18:45:58Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/b8cfdde8b1b95d8625998af8ea3ee4739e7011dd/lws10-core/lws-media-type.md",
+      "published": {
+        "url": "https://w3c.github.io/lws-protocol/lws10-core/lws-media-type.md",
+        "etag": "\"6b297456-1c5c\"",
+        "lastModified": "Mon, 21 Dec 2026 18:47:50 GMT"
+      }
+    },
+    "main:lws10-index/index.html": {
+      "doc": "lws10-index/index.html",
+      "ref": "main",
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/main/lws10-index/index.html",
+      "etag": "\"bfbd56e3052a42c008583c91a54665c457679160412f35f4bdaef5f6a2badfb0\"",
+      "sha256": "7f18b1232cac21635eb4a4112bdc2bc65a71cf18f88ee8be03463bc286721ef7",
+      "commit": "fcea7648ebf921a4c4d1bf4d3860d6936ef3906e",
+      "modified": "2026-11-23T17:55:07Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/fcea7648ebf921a4c4d1bf4d3860d6936ef3906e/lws10-index/index.html",
+      "published": {
+        "url": "https://w3c.github.io/lws-protocol/lws10-index/index.html",
+        "etag": "\"6b297456-a6d0\"",
+        "lastModified": "Mon, 21 Dec 2026 18:47:50 GMT"
+      }
+    },
+    "main:lws10-notifications-webhook/index.html": {
+      "doc": "lws10-notifications-webhook/index.html",
+      "ref": "main",
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/main/lws10-notifications-webhook/index.html",
+      "etag": "\"7f9f13495d29406d926acfbabbd3e4765e5237dd76f3c9af5e9c8bc46cf91074\"",
+      "sha256": "152cd263934563f88c547ca58266d3dc593f8f287912ef90405455a670ac007d",
+      "commit": "e72696caa5fe3b2d06b166f0f68080a79d7e8da0",
+      "modified": "2026-12-18T09:19:21Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/e72696caa5fe3b2d06b166f0f68080a79d7e8da0/lws10-notifications-webhook/index.html",
+      "published": {
+        "url": "https://w3c.github.io/lws-protocol/lws10-notifications-webhook/index.html",
+        "etag": "\"6b297456-3bc2\"",
+        "lastModified": "Mon, 21 Dec 2026 18:47:50 GMT"
+      }
+    },
+    "main:lws10-oauth/Authorization.html": {
+      "doc": "lws10-oauth/Authorization.html",
+      "ref": "main",
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/main/lws10-oauth/Authorization.html",
+      "etag": "\"486d572b7194ac46157925ab7cd994e33275dcc76b546a7ade652f5468be1e8a\"",
+      "sha256": "7d14ed175c50fe9899da42329ece5f0a06ecf70b13777bc91271a6270a845887",
+      "commit": "44b065799c62401f29d87bd8af84f659760d2cc1",
+      "modified": "2026-12-15T13:58:43Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/44b065799c62401f29d87bd8af84f659760d2cc1/lws10-oauth/Authorization.html",
+      "published": {
+        "url": "https://w3c.github.io/lws-protocol/lws10-oauth/Authorization.html",
+        "etag": "\"6b297456-475b\"",
+        "lastModified": "Mon, 21 Dec 2026 18:47:50 GMT"
+      }
+    },
+    "main:lws10-odrl-profile/context.jsonld": {
+      "doc": "lws10-odrl-profile/context.jsonld",
+      "ref": "main",
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/main/lws10-odrl-profile/context.jsonld",
+      "etag": "\"97743bbcbbf378e003160a1e3ff70c26e021e98e339974b8f564e143bfbe9b78\"",
+      "sha256": "23807036ccec39867d523bc82a26a5df48178e72191448ce4b9b3597db6d2d42",
+      "commit": "c7e94f055ce0161971047e58751f711c9e3a2862",
+      "modified": "2026-12-15T15:18:33Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/c7e94f055ce0161971047e58751f711c9e3a2862/lws10-odrl-profile/context.jsonld",
+      "published": {
+        "url": "https://w3c.github.io/lws-protocol/lws10-odrl-profile/context.jsonld",
+        "etag": "\"6b297456-a43\"",
+        "lastModified": "Mon, 21 Dec 2026 18:47:50 GMT"
+      }
+    },
+    "main:lws10-odrl-profile/index.html": {
+      "doc": "lws10-odrl-profile/index.html",
+      "ref": "main",
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/main/lws10-odrl-profile/index.html",
+      "etag": "\"0c903b90a53d4eb68a996a3329079818641ac2ea66c188f713a34ccc40832769\"",
+      "sha256": "f8fd09c40b6552c632aacbbdb9da464e6307e37a604e31b905ceb1160339feb1",
+      "commit": "c7e94f055ce0161971047e58751f711c9e3a2862",
+      "modified": "2026-12-15T15:18:33Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/c7e94f055ce0161971047e58751f711c9e3a2862/lws10-odrl-profile/index.html",
+      "published": {
+        "url": "https://w3c.github.io/lws-protocol/lws10-odrl-profile/index.html",
+        "etag": "\"6b297456-8708\"",
+        "lastModified": "Mon, 21 Dec 2026 18:47:50 GMT"
+      }
+    },
+    "main:lws10-odrl-profile/profile.jsonld": {
+      "doc": "lws10-odrl-profile/profile.jsonld",
+      "ref": "main",
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/main/lws10-odrl-profile/profile.jsonld",
+      "etag": "\"37bba259cc5f3dfee4a9c5a86f5995925b27fd1fef6573ad1e5201ecf8285177\"",
+      "sha256": "38768dc60206b2fe927b5da72ae7f230f8c386b378f0a21669f7e98e0e4b87fc",
+      "commit": "c7e94f055ce0161971047e58751f711c9e3a2862",
+      "modified": "2026-12-15T15:18:33Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/c7e94f055ce0161971047e58751f711c9e3a2862/lws10-odrl-profile/profile.jsonld",
+      "published": {
+        "url": "https://w3c.github.io/lws-protocol/lws10-odrl-profile/profile.jsonld",
+        "etag": "\"6b297456-444\"",
+        "lastModified": "Mon, 21 Dec 2026 18:47:50 GMT"
+      }
+    },
+    "main:lws10-vocab/vocabulary.yml": {
+      "doc": "lws10-vocab/vocabulary.yml",
+      "ref": "main",
+      "raw": "https://raw.githubusercontent.com/w3c/lws-protocol/main/lws10-vocab/vocabulary.yml",
+      "etag": "\"5bef0f14fe9291f20494fdcfda3c59e2fa4fd6a74ccd48fc93d236d30036aaf9\"",
+      "sha256": "ad0bd2b8a3844d8914bc65cd3d15bc2daf6ffc72516fa8bc1f7e60292564e8c8",
+      "commit": "e72696caa5fe3b2d06b166f0f68080a79d7e8da0",
+      "modified": "2026-12-18T09:19:21Z",
+      "permalink": "https://github.com/w3c/lws-protocol/blob/e72696caa5fe3b2d06b166f0f68080a79d7e8da0/lws10-vocab/vocabulary.yml",
+      "published": {
+        "url": "https://w3c.github.io/lws-protocol/lws10-vocab/vocabulary.yml",
+        "etag": "\"6b297456-22a5\"",
+        "lastModified": "Mon, 21 Dec 2026 18:47:50 GMT"
+      }
+    }
+  },
+  "examples": {
+    "container-representation/two-resources": {
+      "document": "main:lws10-core/container-representation.md",
+      "sha256": "e06d6e3ba5f1764bb949781c1f7bd43931151808b885e8be0fd00cbde3ff1db7"
+    },
+    "container-representation/read-response": {
+      "document": "main:lws10-core/Operations/read-resource.md",
+      "sha256": "e06d6e3ba5f1764bb949781c1f7bd43931151808b885e8be0fd00cbde3ff1db7"
+    },
+    "container-representation/page-1": {
+      "document": "main:lws10-core/lws-media-type.md",
+      "sha256": "074154fecae5006630f191d8b521b190b5d0338b84f604a5dbb0fb6b30d53d03"
+    },
+    "container-representation/page-2": {
+      "document": "main:lws10-core/lws-media-type.md",
+      "sha256": "7b851af13e75418c254a48a9efffea3ceace06cda71c0cd044c1b09a5f60babf"
+    },
+    "container-representation/empty": {
+      "sha256": "4539767e321f0b4939e38848334768b74b379928958149972332c4d94f3ea16f"
+    },
+    "container-representation/exposed-metadata": {
+      "sha256": "3d5721714525b2966f888ea7fa6387ee9c8e8f032be56bc663fd50c0d2ace5c5"
+    },
+    "storage-description/minimal": {
+      "document": "main:lws10-core/Discovery.html",
+      "sha256": "25d9bdd058d2e2cb6ad040a8dff87486363607df6b726fde0718ecf410feaac2"
+    },
+    "storage-description/move-resource": {
+      "document": "main:lws10-core/Discovery.html",
+      "sha256": "068f3530f26fc43522d4c185266a82abd1cec99401e8a1f29963aae6d60b2fd2"
+    },
+    "storage-description/full": {
+      "document": "main:lws10-core/Discovery.html",
+      "sha256": "e6adda4b7e4d4be6260aba47c18d130c43ed829905eaf6207e72ec0f7705abf7"
+    },
+    "storage-description/notification-service": {
+      "document": "main:lws10-core/Notifications.html",
+      "sha256": "1e6023ad3d1d610fda0280344141a8373f9dae2092013732e6bfb8bf794fef6e"
+    },
+    "storage-description/signing-key": {
+      "document": "main:lws10-notifications-webhook/index.html",
+      "sha256": "65ddc5ce3d48ab0bef5cdaf878c0800bd37331e073b204fda5114640a9886fb1"
+    },
+    "storage-description/access-services": {
+      "document": "main:lws10-access/index.html",
+      "sha256": "bb2776b99e5b732b298b104ad8721fc140ec9cfb8bbfbf07644ae856d32d309d"
+    },
+    "storage-description/exposed-metadata": {
+      "sha256": "720e92d3bd76cd4e1bbaf1ac593241066d30e5b33c91a5cadc087355f47b2a9b"
+    },
+    "linkset/data-resource": {
+      "sha256": "7f56c66a166967e4a4a21ab959019c0ffd93250c8c8716917b8c946b2ca4b5aa"
+    },
+    "linkset/storage-root": {
+      "sha256": "3bda45348062d794bc14a0c6f7c402bda4e25d5490c32272825834b0e98bf290"
+    },
+    "linkset/spec-before-update": {
+      "document": "main:lws10-core/Operations/update-resource.md",
+      "sha256": "98bbb242b13a3e5e0cc3263ffea4cc0b63db59e418708528c806182e6f386d5a"
+    },
+    "linkset/spec-after-update": {
+      "document": "main:lws10-core/Operations/update-resource.md",
+      "sha256": "44d0f22bf7bcc0c8958b3218c26240f1e903dda01a160b720047207d29d6a42c"
+    },
+    "linkset/spec-after-move": {
+      "document": "main:lws10-core/Operations/moving-resources.md",
+      "sha256": "3dc527c63fd10bc1239c1be6ab20e772583633629f5ef30e6b28f6fdbff89765"
+    },
+    "linkset-move-patch/opaque-identifiers": {
+      "document": "main:lws10-core/Operations/moving-resources.md",
+      "sha256": "fddc8215c0666cd3bf992bc28425bd3838ebd00d6a0de12e9f201867e1790861"
+    },
+    "linkset-move-patch/new-identifier": {
+      "document": "main:lws10-core/Operations/moving-resources.md",
+      "sha256": "737d1f60966bdefd505a2214c7b0ce834dc8670b636be28d2b89f8ee6cd5bb3a"
+    },
+    "linkset-move-patch/into-descendant": {
+      "document": "main:lws10-core/Operations/moving-resources.md",
+      "sha256": "d75e849f3d62e22f19d3f9e47945f0f7ed9151657eb03b83b2410dba0c446e5f"
+    },
+    "problem-details/cycle": {
+      "document": "main:lws10-core/Operations/moving-resources.md",
+      "sha256": "7b304269a31c6bbd70dacd68f93462a8b7dc01a5c396ee9ec79359e9658fc968"
+    },
+    "notification/delete": {
+      "document": "main:lws10-core/Notifications.html",
+      "sha256": "34c6cb04d8d3defcca371944ee0d8bb54a645318746d490998e1c5a2e8ee9900"
+    },
+    "notification/batch": {
+      "document": "main:lws10-core/Notifications.html",
+      "sha256": "20ff61e1de034ac7927b1064d2a36af856a8df8db587cd0b4d214d38a862c39c"
+    },
+    "notification/move": {
+      "sha256": "1870edcafa6cf3d74d2481c41393f1258a3c5cea670f7a98486b33b584032ef4"
+    },
+    "webhook-subscription-request/core": {
+      "document": "main:lws10-core/Notifications.html",
+      "sha256": "b19c7371d44594772733a5410df278e1977a7277c1db1f9521b0dd6c87eb335a"
+    },
+    "webhook-subscription-request/with-expiry": {
+      "document": "main:lws10-notifications-webhook/index.html",
+      "sha256": "4b6495468de018757d706c0fc5bc6a1f859b03a056b141b5035a7e734613e418"
+    },
+    "webhook-subscription-response/created": {
+      "document": "main:lws10-notifications-webhook/index.html",
+      "sha256": "dda4a0faa0d82d8e898c210fb22426d5934b6e3b99749e41fe6c0f76f4675e40"
+    },
+    "access-request/read-create": {
+      "document": "main:lws10-access/index.html",
+      "sha256": "d363edb73d1267d95146ee696b8695701730a5cf36a82719e659ff125c39554b"
+    },
+    "access-request/odrl-profile": {
+      "document": "main:lws10-odrl-profile/index.html",
+      "sha256": "c125d2b97a37f3077c2e57ef24f032ea59fd5e6e6947f7cc45baf901ff71b451"
+    },
+    "access-request/purposes": {
+      "document": "main:lws10-odrl-profile/index.html",
+      "sha256": "fe4739ebb3a759a19a036e67c9bd2b8e9ace7936d8ce9fe2c0add0467e7cffc3"
+    },
+    "access-request/several-targets": {
+      "document": "main:lws10-odrl-profile/index.html",
+      "sha256": "403aaf81a7431418133d8e408683b804238ec69554603a780fa4ab6c2c7c1a34"
+    },
+    "access-grant/read": {
+      "document": "main:lws10-access/index.html",
+      "sha256": "5dfc8d9c9366844fadd82ce1280e2581c452f9a98c84b4c1237d0ee1382689a7"
+    },
+    "access-grant/combined-constraints": {
+      "document": "main:lws10-odrl-profile/index.html",
+      "sha256": "cbae57743100946ceb9379e7df53d683577daabccbc96a8e9a0c3bb9cfa8733b"
+    },
+    "access-grant/time-window": {
+      "document": "main:lws10-odrl-profile/index.html",
+      "sha256": "a94615be6a412a4fad4d993fcc41336e597570ca0ad0cd9089a7930eb80689ab"
+    },
+    "access-grant/client": {
+      "document": "main:lws10-odrl-profile/index.html",
+      "sha256": "08e0d42c31232c68748ef473cb8daca8c41f8f406bf24081a2ae2933d267cdd2"
+    },
+    "access-grant/single-resource": {
+      "document": "main:lws10-odrl-profile/index.html",
+      "sha256": "7d15bdd249ddd4465663903d85b5d6c0300b51320a9f27362c71a7831343445a"
+    },
+    "access-grant/by-format": {
+      "document": "main:lws10-odrl-profile/index.html",
+      "sha256": "f4c1cd6c1cbc53b74308704665420b1df1be55ac266d3ed9b9d750952f727967"
+    },
+    "access-grant/by-type": {
+      "document": "main:lws10-odrl-profile/index.html",
+      "sha256": "5e816beab14be5911528ea4cd37a05f0e1eeec7a895f4df6c9afd45851cc745c"
+    },
+    "odrl-profile-description/profile": {
+      "document": "main:lws10-odrl-profile/profile.jsonld",
+      "sha256": "8a59482fad2706cf499316337bd6dd8ec44df9d3aa73994b599776c985f32b19"
+    },
+    "type-index/three-types": {
+      "document": "main:lws10-index/index.html",
+      "sha256": "f0de6b56107cb0a756846e6385abadaee1b738f1fd1762cd6fddee58ce766c41"
+    },
+    "type-index/two-types": {
+      "document": "main:lws10-index/index.html",
+      "sha256": "85d1c8d7f96790e5ed1afd5a29dd0123ba60bb1767f297ca9eb77955b521b3d3"
+    },
+    "type-search-query/or-group": {
+      "document": "main:lws10-index/index.html",
+      "sha256": "bce5ecf94b5e077ef5bf4cef05dfba1ad30e61a540268899af0527e315fbd8fe"
+    },
+    "type-search-query/two-types": {
+      "document": "main:lws10-index/index.html",
+      "sha256": "5a5ea79907086fd04e06c3376e4a52179638b956856cc2ac9281d027d5cf3f51"
+    },
+    "type-search-query/containers": {
+      "document": "main:lws10-index/index.html",
+      "sha256": "d32e4843e9501c50a088547b68daaa424ddd1dc37ec01d90d4091f52d39d1e80"
+    },
+    "type-search-query/relation": {
+      "document": "main:lws10-index/index.html",
+      "sha256": "28b774afe3b6de983296198468da1e6749e442c832d88a3bf7d1227f2be5d5e6"
+    },
+    "type-search-query/no-constraint": {
+      "sha256": "73678221aad85a9b8cba334bfbb6abaf3c485b006e8556a0f7bd10f0bb607f00"
+    },
+    "type-search-query/ignored-context": {
+      "sha256": "1a5b16510e1b86f4a2897e35c0dff761be42d4d8a5ec80b472f874e7339c15fd"
+    },
+    "type-search-result/people": {
+      "document": "main:lws10-index/index.html",
+      "sha256": "298614f79e415d6f1edfe749f3ede29d9f7f6d789d8301f91e7f1561603d1ec4"
+    },
+    "type-search-result/containers": {
+      "document": "main:lws10-index/index.html",
+      "sha256": "1bd1fadfb9316f73ec03505d47d11bc2555d7e920baf78ac1ca7f15a13f97f17"
+    },
+    "type-search-result/or-group": {
+      "document": "main:lws10-index/index.html",
+      "sha256": "7d38e423f543ff19d6efb0616132d8f537ce40b5d3f54c52ac2147e46dce7dfb"
+    },
+    "type-search-result/relation": {
+      "document": "main:lws10-index/index.html",
+      "sha256": "320f18c9c7cdb622f6213fef8eaa5086d9e020ca007d130fc8ad48f670169ee8"
+    },
+    "protected-resource-metadata/photo": {
+      "document": "main:lws10-oauth/Authorization.html",
+      "sha256": "ae491a826abf8cad734c533969e42786e9c4e4e3b93f334f08bb293a02857e15"
+    },
+    "authorization-server-metadata/metadata": {
+      "document": "main:lws10-oauth/Authorization.html",
+      "sha256": "d0c265a2454e815c1141404e8879658649fcee85e3d84a8728c273ad89d3b342"
+    },
+    "token-response/bearer": {
+      "document": "main:lws10-oauth/Authorization.html",
+      "sha256": "ee30014a69aca27f6516a3bae3f7632c361fdbff1c388318852fa08e74ccd0a2"
+    },
+    "token-error/invalid-request": {
+      "document": "main:lws10-oauth/Authorization.html",
+      "sha256": "2a77bb3fbb64052e95568069f1891ce6b43b5da9328476b890d78bda9c169166"
+    },
+    "token-error/invalid-target": {
+      "sha256": "53adb118f902359030e9451756f12d221f05eb44c66691a0895a35717226755a"
+    },
+    "access-token-claims/agent": {
+      "document": "main:lws10-oauth/Authorization.html",
+      "sha256": "4f89387a8fda35a93b212cf403cd945072a67ed545e1dc7c08876b2b6083349d"
+    },
+    "jose-header/access-token": {
+      "document": "main:lws10-oauth/Authorization.html",
+      "sha256": "36998dc96f93abbcb6414a0e437468ba1b243601141f396e509ccde3c36a9f90"
+    },
+    "jose-header/openid": {
+      "document": "main:lws10-authn-openid/index.html",
+      "sha256": "33b06b185f468552f01a203daf7668dd8ddeb1809d697ca11810b18ac6d04e8c"
+    },
+    "jose-header/ssi-cid": {
+      "document": "main:lws10-authn-ssi-cid/index.html",
+      "sha256": "dfaf72139a93ad95144e4e486b71a5c9dd5ef8aec8de05cfe347b106afae2201"
+    },
+    "jose-header/did-key": {
+      "document": "main:lws10-authn-ssi-did-key/index.html",
+      "sha256": "b93f5c24f44d25902e65e18fade142ed1f736c4224fff810e12cf2b82c495e2d"
+    },
+    "id-token-claims/end-user": {
+      "document": "main:lws10-authn-openid/index.html",
+      "sha256": "39f60934a782c4a1b0ced75b5f434425d38ddd074bfe0210ac5d4dff5e6dace8"
+    },
+    "self-issued-claims/agent": {
+      "document": "main:lws10-authn-ssi-cid/index.html",
+      "sha256": "b57494384334a2f14f2fd88a705ba926410760c5018b4cfc17b8cec8625c74d2"
+    },
+    "did-key-claims/agent": {
+      "document": "main:lws10-authn-ssi-did-key/index.html",
+      "sha256": "0ef666c6520a8c83200fa91d8c2ef176cc88f9b87adcafe0e581d63a8271ccf5"
+    },
+    "agent-cid-document/openid-provider": {
+      "document": "main:lws10-authn-openid/index.html",
+      "sha256": "e41a66f9f91aced694447f82882f416972c0630de8951d659934fd0bc7190e16"
+    },
+    "agent-cid-document/json-web-key": {
+      "document": "main:lws10-authn-ssi-cid/index.html",
+      "sha256": "63f98c1c39649b023cd22309d820d2e6d98da504ea09e3764c6583982cae85ec"
+    },
+    "pr96-web-cid-document/simple": {
+      "document": "96:ident-cid-web/index.html",
+      "sha256": "5ca8392a355526ad5a860e56c0e4c4d8ab43398179e1abc4147d9bd77b23d291"
+    },
+    "pr96-web-cid-document/document-metadata": {
+      "document": "96:ident-cid-web/index.html",
+      "sha256": "d7e37461d13d1f07c6abb137eb7d008fe6945f00cceb4143336a22fef182945f"
+    },
+    "pr96-web-cid-document/verification-method": {
+      "document": "96:ident-cid-web/index.html",
+      "sha256": "634afb37b52d20e0bdfa704c14644c20df22c552de08d5bd5ea4bf0bae5afe15"
+    },
+    "pr96-web-cid-document/openid-provider": {
+      "document": "96:ident-cid-web/index.html",
+      "sha256": "afaadfd1795a90da38eee41a88f1e703ea5ffe6744c5bf474815427fd25ca676"
+    },
+    "pr113-container-manifest/two-resources": {
+      "document": "113:lws10-core/manifest-representation.md",
+      "sha256": "ccd6f56718c7dfabc408c0755f7aa936a47a01656af9e425b2feed16e74d07a9"
+    },
+    "pr260-type-services/full": {
+      "document": "main:lws10-core/Discovery.html",
+      "sha256": "e6adda4b7e4d4be6260aba47c18d130c43ed829905eaf6207e72ec0f7705abf7"
+    },
+    "pr284-streaming-subscription-request/one-topic": {
+      "document": "284:lws10-notifications-http-streaming/index.html",
+      "sha256": "95f39d6f170083a6a1116e61172d4134ad00763fc97c4c0cb6a17d2087ee69d7"
+    },
+    "pr284-streaming-subscription-response/created": {
+      "document": "284:lws10-notifications-http-streaming/index.html",
+      "sha256": "c6650e345e55a055cfa080988c850bb7786854abc1f73f46d85db2d6abbcf761"
+    },
+    "pr345-authorization-details/research": {
+      "document": "345:lws10-odrl-profile/index.html",
+      "sha256": "5a63e3268226dd5be05ce1aae08dd5b82662fdab1b19e4a9628b030fcdb5a3d8"
+    },
+    "pr346-id-token-claims/end-user": {
+      "document": "346:lws10-authn-openid/index.html",
+      "sha256": "39f60934a782c4a1b0ced75b5f434425d38ddd074bfe0210ac5d4dff5e6dace8"
+    }
+  },
+  "contexts": {
+    "as2": {
+      "url": "https://www.w3.org/ns/activitystreams",
+      "fetched": "https://www.w3.org/ns/activitystreams",
+      "etag": "W/\"1f31-63de9eb4568de;d7-63de9eb4568de\"",
+      "lastModified": "Wed, 03 Sep 2025 18:39:04 GMT",
+      "sha256": "a27b78b82f4980963127140d0cb74f0e8f21c0e2b8efd0368232bf9823edff5a"
+    },
+    "cid": {
+      "url": "https://www.w3.org/ns/cid/v1",
+      "fetched": "https://www.w3.org/ns/cid/v1",
+      "etag": "W/\"cb0-6301330e3a0c0\"",
+      "lastModified": "Tue, 11 Mar 2025 16:00:43 GMT",
+      "sha256": "7976d70067ef11ba9916e5ca49ec9706a66a2cb251130e93d42da69a0faead38"
+    },
+    "lws": {
+      "url": "https://www.w3.org/ns/lws/v1",
+      "document": "main:lws10-vocab/vocabulary.yml",
+      "sha256": "6c5b12d6d850354a60c6b92be548ba7eb61e74e926fc91c39c09e8f66362ff2a"
+    },
+    "lws-pr113": {
+      "url": "https://www.w3.org/ns/lws/v1",
+      "document": "113:lws10-core/jsonld-context.md",
+      "sha256": "4006ecab63d9d738d2dbe9f50ebdae0a9cbc12d8d27b59190f82c4ac4cf6dd29"
+    },
+    "lws-pr260": {
+      "url": "https://www.w3.org/ns/lws/v1",
+      "document": "260/merge:lws10-vocab/vocabulary.yml",
+      "sha256": "fdaeabc4942ddf4757d48f88b609e20d4808c313dcbed113d2a8d2ac74469e03"
+    },
+    "lws-pr284": {
+      "url": "https://www.w3.org/ns/lws/v1",
+      "document": "284:lws10-vocab/vocabulary.yml",
+      "sha256": "111ce144ef02ded38003dd78c3c00b4fd2efb7e80388a209411c39a37a090c2c"
+    },
+    "odrl": {
+      "url": "https://www.w3.org/ns/lws/odrl/v1",
+      "document": "main:lws10-odrl-profile/context.jsonld",
+      "sha256": "23807036ccec39867d523bc82a26a5df48178e72191448ce4b9b3597db6d2d42"
+    },
+    "web-cid": {
+      "url": "https://www.w3.org/ns/web-cid/v1",
+      "document": "96:ident-cid-web/index.html",
+      "sha256": "d8aa18d3e3565b4ba13409609e88b3121defed8b718296f45684a661abad1c38"
+    }
+  }
+}

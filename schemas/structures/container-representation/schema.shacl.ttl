@@ -1,0 +1,39 @@
+# LWS container representation (lws10-core, Container Representation)
+@prefix : <https://w3c.github.io/lws-protocol/schemas/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lws: <https://www.w3.org/ns/lws#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+
+# Not targeted by class: contained containers are lws:Containers too, but
+# their descriptions do not carry totalItems.
+:Container a sh:NodeShape ;
+  sh:targetSubjectsOf lws:items, lws:totalItems ;
+  sh:nodeKind sh:IRI ;
+  sh:property
+    [ sh:path rdf:type ; sh:hasValue lws:Container ],
+    [ sh:path lws:totalItems ; sh:datatype xsd:integer ; sh:minInclusive 0 ;
+      sh:minCount 1 ; sh:maxCount 1 ],
+    [ sh:path lws:items ;
+      sh:or ( [ sh:node :ContainedContainer ] [ sh:node :DataResource ] ) ] .
+
+:ContainedContainer a sh:NodeShape ;
+  sh:nodeKind sh:IRI ;
+  sh:property
+    [ sh:path rdf:type ; sh:hasValue lws:Container ],
+    [ sh:path dcterms:modified ; sh:datatype xsd:dateTime ; sh:maxCount 1 ] .
+
+:DataResource a sh:NodeShape ;
+  sh:nodeKind sh:IRI ;
+  sh:property
+    [ sh:path rdf:type ; sh:hasValue lws:DataResource ],
+    [ sh:path lws:representations ; sh:node :Representation ; sh:minCount 1 ],
+    [ sh:path dcterms:modified ; sh:datatype xsd:dateTime ; sh:maxCount 1 ] .
+
+:Representation a sh:NodeShape ;
+  sh:property
+    [ sh:path dcterms:format ; sh:datatype xsd:string ; sh:pattern "^[^/ ]+/[^/ ]+" ;
+      sh:minCount 1 ; sh:maxCount 1 ],
+    [ sh:path schema:size ; sh:datatype xsd:long ; sh:minInclusive 0 ; sh:maxCount 1 ] .

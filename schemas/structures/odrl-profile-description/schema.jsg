@@ -1,0 +1,17 @@
+# LWS ODRL profile description (lws10-odrl-profile/profile.jsonld)
+
+Profile {
+  "@context":@object
+  id:URI
+  type:"skos:Collection"
+  title:@string
+  member:[Action|Term+]
+  ...
+}
+
+Action { id:CURIE type:("odrl:Action"|[@string* & "odrl:Action"]) includedIn:CURIE ... }
+Term   { id:CURIE type:(TERM_TYPE|[@string - "odrl:Action"* & TERM_TYPE]) ... }
+
+TERM_TYPE : 'odrl:LeftOperand' | 'odrl:PartyCollection' ;
+CURIE     : [a-zA-Z]+ ':' [^ ]+ ;
+URI       : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;

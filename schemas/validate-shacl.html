@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHACL validator</title>
+<link rel="stylesheet" href="style.css">
+<script type="module">
+import { start } from "./validate.js";
+import * as engine from "./lib/shacl.js";
+start(engine);
+</script>
+</head>
+<body>
+<header>
+  <h1>SHACL validator</h1>
+  <p>Takes the same kind of <code>?manifestURL=</code> as the JSG and ShEx validators. Add <code>schemaURL</code> and <code>dataURL</code> to open one example. <a href="./">LWS schemas and examples</a></p>
+</header>
+<div class="layout">
+  <nav aria-label="Manifest"></nav>
+  <main>
+    <div class="columns">
+      <label>SHACL schema <textarea id="schema" spellcheck="false"></textarea></label>
+      <label>Turtle data <textarea id="data" spellcheck="false"></textarea></label>
+    </div>
+    <p><button id="run">Validate</button> <button id="run-all" hidden>Validate all in manifest</button></p>
+    <div id="result" role="status"></div>
+  </main>
+</div>
+</body>
+</html>

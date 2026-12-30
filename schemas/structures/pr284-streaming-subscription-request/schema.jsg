@@ -1,0 +1,11 @@
+# HTTP streaming subscription request (PR 284, lws10-notifications-http-streaming)
+
+HttpStreamingSubscription {
+  "@context":(LWS|[.* & LWS])
+  type:"HttpStreamingSubscription"
+  topic:[URI+]
+  ...
+}
+
+LWS : 'https://www.w3.org/ns/lws/v1' ;
+URI : [a-zA-Z] [a-zA-Z0-9+.\u002D]* ':' [^ ]* ;

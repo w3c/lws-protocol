@@ -1,0 +1,14 @@
+# LWS type index (lws10-index, Type Index Service)
+# The published LWS context does not define TypeIndex, and scopes items and
+# totalItems to Container, so today this document yields no useful RDF. These
+# shapes describe it as read with contexts/index-proposed.jsonld.
+PREFIX lws: <https://www.w3.org/ns/lws#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+start = @<#TypeIndex>
+
+<#TypeIndex> {
+  a [ lws:TypeIndex ] ;
+  lws:totalItems xsd:integer MININCLUSIVE 0 ;
+  lws:items IRI *
+}
