@@ -58,10 +58,9 @@ validators give a different verdict on an example and why, and the tests check t
 - Only JSG compares two values, such as the `sub` and `iss` of a self-issued credential.
 - Only JSG checks that the properties a container listing exposes have full IRIs as names.
 
-The JSG uses features (`...`, `&`, `$name`, `@string` etc.) that are proposed in
-[ericprud/jsg#57](https://github.com/ericprud/jsg/pull/57). `tools/package.json` refers to that pull
-request, and the links to the online JSG validator only work once it is merged. After its release,
-change `json-grammar` back to a version number.
+The JSG uses features (`...`, `&`, `$name`, `@string` etc.) that need
+[json-grammar 0.4.0](https://github.com/ericprud/jsg/tree/v0.4.0). `tools/package.json` refers to its tag
+on GitHub until it is on npm.
 
 ## Publishing outside w3c
 
