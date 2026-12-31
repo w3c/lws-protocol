@@ -75,7 +75,7 @@ Links with any relation type that is not server-managed MAY be freely added or r
 
 The role of the [=auxiliary description resource=] is to allow clients to attach arbitrary metadata to a [=primary resource=].
 
-Every [=container=] or [=data resource=] MUST have an associated [=description resource=], which is created at the same time as the [=primary resource=] itself, and is only deleted when the primary resource is deleted. The descripton resource MUST be available as `text/turtle` [[RDF12-TURTLE]], and MAY be available in other media types via content-negotiation.
+Every [=container=] or [=data resource=] MUST have an associated [=description resource=], which is created at the same time as the [=primary resource=] itself, and is only deleted when the primary resource is deleted. The description resource MUST be available as `text/turtle` [[RDF12-TURTLE]], and MAY be available in other media types via content-negotiation.
 
 Implementations MAY conflate a [=data resource=] and its [=description resource=] if the data resource is guaranteed to always have a representation with the `text/turtle` media type.
 
@@ -87,7 +87,7 @@ if the server implementation supports this feature.
 
 Implementations supporting this feature MUST declare a list of <dfn>exposed properties</dfn> (a list of IRIs) in its storage description with an [`ExposedMetadata` capability ](#capability-exposedmetadata).
 
-The `text/turtle` representation of the [=description resource=] conveys an RDF graph [[RDF-CONCEPTS]], which is a set of triples of the form *subject* *predicate* *object*. The subset of those triples that have the [=primary resource=] IRI as subject, and one of the [=exposed properties=] as predicate, MAY be included in the the [=container=]'s representation, under the contained resource description for the [=primary resource=]. The predicates MUST be serialized as full IRIs. The objects MUST be serialized in a way that, in JSON-LD processing, results in the same RDF object (See Section [[[JSON-LD11-API#object-to-rdf-conversion]]] of [[JSON-LD11-API]]).
+The `text/turtle` representation of the [=description resource=] conveys an RDF graph [[RDF-CONCEPTS]], which is a set of triples of the form *subject* *predicate* *object*. The subset of those triples that have the [=primary resource=] IRI as subject, and one of the [=exposed properties=] as predicate, MAY be included in the [=container=]'s representation, under the contained resource description for the [=primary resource=]. The predicates MUST be serialized as full IRIs. The objects MUST be serialized in a way that, in JSON-LD processing, results in the same RDF object (See Section [[[JSON-LD11-API#object-to-rdf-conversion]]] of [[JSON-LD11-API]]).
 
 ### Example
 
